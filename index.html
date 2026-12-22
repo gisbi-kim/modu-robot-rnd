@@ -471,6 +471,72 @@ footer b{color:var(--navy)}
   .row,.band,.detail,.mcard,.ana-sec{break-inside:avoid}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* Funding directory */
+.nav-tabs{max-width:100%;min-width:0}
+.ntab .nav-mini,.fund-only{display:none}
+main.is-funding .gov-only,main.is-funding #kpis,main.is-funding #urgentBar,main.is-funding .nav-hint,main.is-funding footer{display:none}
+main.is-funding .fund-only{display:block}
+main.is-funding .hero-top>div:first-child{flex:1;min-width:min(100%,340px)}
+#panelFunding{overflow-wrap:anywhere;padding-top:20px}
+.f-head,.f-actions,.f-tools,.f-meta,.f-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f-head,.f-meta{justify-content:space-between;gap:10px}
+.f-head h2{font-size:18px;margin:0;color:var(--navy);letter-spacing:-.02em}
+.f-head p,.f-meta{font-size:12.5px;color:var(--muted);margin:3px 0}
+.f-actions button{background:white;padding:0 12px}
+#fCsv{color:white;background:#0f766e;border-color:#0f766e}
+#fCsv:disabled{opacity:.5;cursor:default}
+.f-states{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0 12px}
+.f-states button{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 15px;color:var(--ink-2);font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:5px;box-shadow:var(--shadow)}
+.f-states button:hover{border-color:var(--teal)}
+.f-states button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}
+.f-states button[aria-pressed=true] b{color:#5eead4}
+.f-states b{font-size:22px;color:var(--navy);line-height:1.22}
+.f-tools{padding:12px;border:1px solid var(--line);background:#fff;border-radius:10px}
+#fQuery{max-width:none;min-width:170px}
+.f-tools :is(input,select,button){font-size:13px;height:38px;padding:0 12px}
+.f-meta{margin:14px 1px 8px}
+.f-meta strong{color:var(--navy);font-size:14px}
+.f-list{background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+.f-row{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr) minmax(0,1.55fr);gap:22px;padding:18px 20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);line-height:1.6;align-items:start}
+.f-row:hover{background:#fbfefd}
+.f-heading{border:0;background:#edf2f6!important;padding-block:10px;font-weight:700;font-size:12px;color:#475569}
+.f-row h3{font-size:16px;line-height:1.42;margin:6px 0 0;letter-spacing:-.02em;color:var(--navy)}
+.f-row strong{color:var(--navy);display:block}
+.f-tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.8px;font-weight:700;color:#475569}
+.f-status{padding:2px 8px;border-radius:6px;background:#edf2f6;color:#475569}
+.f-dated{background:#ccfbf1;color:#115e59}
+.f-rolling{background:#dbeafe;color:#1e40af}
+.f-verify{background:#fef3c7;color:#92400e}
+.f-when{display:block;margin-bottom:5px;font-weight:700;font-size:12.8px;color:#475569}
+.f-when em{display:inline-block;font-style:normal;color:#0f766e;margin-right:6px}
+.f-links{margin-top:8px;gap:15px}
+.f-links a{color:#0f766e;font-weight:700;font-size:12.6px;text-decoration:none}
+.f-links a:hover{text-decoration:underline}
+.f-terms{color:#92400e;margin:4px 0}
+.f-empty{text-align:center;padding:40px 14px}
+.f-note{font-size:12.5px;line-height:1.65;color:#475569;padding:14px 0}
+.nav-hint{display:none}
+@media(max-width:1330px){
+  .nav-tabs{width:100%}.ntab{flex:1;justify-content:center;padding:11px 6px}
+  .ntab .nav-full,.ntab .ntab-sub{display:none}.ntab .nav-mini{display:inline}
+  .f-states button{padding:12px 9px;font-size:13px}
+}
+@media(max-width:850px){
+ .f-states{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.f-states b{font-size:19px}
+ .f-heading{display:none}.f-row{grid-template-columns:1fr;gap:9px;padding:16px}
+ .f-row:first-of-type{border-top:none}.f-row h3{font-size:16px}
+ .f-when{margin:0}.f-tools{gap:6px;padding:9px}#fQuery{flex-basis:100%}
+ .f-tools select{flex:1;min-width:0}
+ .is-funding .hero-counter{display:none}
+ .f-meta{gap:2px}.f-meta span{width:100%;font-size:11.8px}
+}
+@media(max-width:540px){
+ .workspace-nav{padding-inline:6px}.nav-tabs{gap:2px}.ntab{font-size:12px;padding:12px 3px;min-width:0}
+ .f-states button{padding:10px 8px;font-size:12px}
+}
+@media(max-width:360px){.f-states button{flex-direction:column}.ntab{font-size:11px;min-width:0;padding-inline:1px}}
+@media print{.f-states,.f-tools,.f-actions{display:none}.f-row{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -480,11 +546,13 @@ footer b{color:var(--navy)}
       <div>
         <div class="eyebrow">
           <span>MODU-ROBOT-RND · 2027 ROBOTICS &amp; PHYSICAL AI R&amp;D GUIDE</span>
-          <span class="badge-ver">2026.12.22 원문·확정예산 전수검증</span>
+          <span class="badge-ver gov-only">2026.12.22 원문·확정예산 전수검증</span>
           <a class="gh-pill" href="https://github.com/gisbi-kim/modu-robot-rnd" target="_blank" rel="noopener">GitHub · modu-robot-rnd ↗</a>
         </div>
-        <h1>모두의 로봇 R&amp;D — 2027 정부 연구과제 캘린더 &amp; 예산 분석</h1>
-        <p class="hero-sub">25개 사업군 248건(로봇·AI 핵심 131건)을 원문 공고문·국회 확정예산 기준으로 검증하고, <b>산단 D-3 마감 · 타 부처 블루오션 · 로봇·AI 7대 세부 전공 · 39.4조 예산 및 심층 EDA</b>까지 통합한 로봇·AI 교수·연구자 공유 플랫폼입니다.</p>
+        <h1 class="fund-only">모두의 로봇 R&amp;D — 민간 펀드</h1>
+        <p class="hero-sub fund-only">국내외 기업과 재단이 지원하는 로봇·AI 연구비, 컴퓨팅 자원, 학생 프로그램을 비교합니다.</p>
+        <h1 class="gov-only">모두의 로봇 R&amp;D — 2027 정부 연구과제 캘린더 &amp; 예산 분석</h1>
+        <p class="hero-sub gov-only">25개 사업군 248건(로봇·AI 핵심 131건)을 원문 공고문·국회 확정예산 기준으로 검증하고, <b>산단 D-3 마감 · 타 부처 블루오션 · 로봇·AI 7대 세부 전공 · 39.4조 예산 및 심층 EDA</b>까지 통합한 로봇·AI 교수·연구자 공유 플랫폼입니다.</p>
       </div>
       <div class="hero-counter">
         <div class="big" id="number">248 / 248건</div>
@@ -498,10 +566,11 @@ footer b{color:var(--navy)}
 
   <nav class="workspace-nav" aria-label="주요 화면 탭">
     <div class="nav-tabs" id="mainTabs">
-      <button type="button" class="ntab on" data-tab="calendar">📅 과제 캘린더 · 탐색 <span class="ntab-sub">248건</span></button>
-      <button type="button" class="ntab" data-tab="budget">💰 2027 정부 예산 · 피지컬AI 분석 <span class="ntab-sub">39.4조 확정</span></button>
-      <button type="button" class="ntab" data-tab="eda">📊 캘린더 심층 EDA · 블루오션 <span class="ntab-sub">131건 해부</span></button>
-      <button type="button" class="ntab" data-tab="strategy">🎯 전공별 수주 전략 · 탐색기 <span class="ntab-sub">7대 연구트랙</span></button>
+      <button type="button" class="ntab on" data-tab="calendar"><span class="nav-full">📅 과제 캘린더 · 탐색</span><span class="nav-mini">캘린더</span> <span class="ntab-sub">248건</span></button>
+      <button type="button" class="ntab" data-tab="budget"><span class="nav-full">💰 2027 정부 예산 · 피지컬AI 분석</span><span class="nav-mini">정부 예산</span> <span class="ntab-sub">39.4조 확정</span></button>
+      <button type="button" class="ntab" data-tab="eda"><span class="nav-full">📊 캘린더 심층 EDA · 블루오션</span><span class="nav-mini">분석</span> <span class="ntab-sub">131건 해부</span></button>
+      <button type="button" class="ntab" data-tab="strategy"><span class="nav-full">🎯 전공별 수주 전략 · 탐색기</span><span class="nav-mini">전공 전략</span> <span class="ntab-sub">7대 연구트랙</span></button>
+      <button type="button" class="ntab" data-tab="funding"><span class="nav-full">🤝 민간 펀드</span><span class="nav-mini">민간 펀드</span> <span class="ntab-sub">37건</span></button>
     </div>
     <div class="nav-hint">분석 차트·ID를 클릭하면 <b>캘린더 해당 조건</b>으로 즉시 연동됩니다.</div>
   </nav>
@@ -644,6 +713,31 @@ footer b{color:var(--navy)}
 
   <!-- ==================== TAB 4: 7-TRACK STRATEGY & DATA EXPLORER ==================== -->
   <section id="panelStrategy" class="ana-wrap" hidden></section>
+
+  <!-- ==================== TAB 5: FUNDING ==================== -->
+  <section id="panelFunding" class="ana-wrap" aria-labelledby="fTitle" hidden>
+    <div class="f-head">
+      <div><h2 id="fTitle">민간 펀드 탐색</h2>
+        <p>공개 자료 기준 2026.12.22 · 같은 기관의 세부 공모는 트랙별로 집계합니다.</p>
+      </div>
+      <div class="f-actions">
+        <button class="btn-sec" type="button" id="fShare">링크 복사</button>
+        <button class="btn-sec" type="button" id="fCsv">결과 CSV ↓</button>
+      </div>
+    </div>
+    <div class="f-states" role="group" aria-label="공모 상태" id="fStates"></div>
+    <div class="f-tools" role="search" aria-label="민간 펀드 검색">
+      <input type="search" id="fQuery" aria-label="기관명 또는 연구 주제" placeholder="기관명, 연구 주제 검색 (예: Amazon, 로봇, GPU)" maxlength="120">
+      <select id="fKind" aria-label="지원 유형"><option value="">모든 지원 유형</option></select>
+      <button class="btn-sec" type="button" id="fReset">초기화</button>
+    </div>
+    <div class="f-meta"><strong id="fTotal" aria-live="polite"></strong><span>마감된 회차의 지원액은 당시 기준입니다. 크레딧은 지정 서비스에서만 사용할 수 있습니다.</span></div>
+    <div class="f-list">
+      <div class="f-row f-heading" aria-hidden="true"><span>프로그램 · 유형</span><span>일정 · 지원 규모</span><span>지원 대상 · 주요 조건</span></div>
+      <div id="fResults"></div>
+    </div>
+    <div class="f-note">기업·재단 주도의 연구비, 산학 공모, 컴퓨팅 지원과 학생 프로그램을 모았습니다. 민관 공동 공모는 해당 항목에 표시했습니다. ‘대상 외’는 한국 대학 단독 주관, 로봇·AI 분야 또는 사업 존속 조건이 맞지 않는 사례입니다. 날짜만 공개된 마감은 현지 시각을 원문에서 확인하세요. 지원 요건과 모집 상태는 변경될 수 있습니다.</div>
+  </section>
 
   <footer>
     <div class="disclaimer">
@@ -1308,6 +1402,11 @@ function syncURL() {
   try {
     const p = new URLSearchParams();
     if (state.tab !== 'calendar') p.set('tab', state.tab);
+    if (state.tab === 'funding') {
+      fundingDirectory.setParams(p);
+      history.replaceState(null,'',location.pathname+'?'+p.toString());
+      return;
+    }
     if (state.groupBy !== 'g') p.set('gb', state.groupBy);
     if (state.preset !== 'all') p.set('preset', state.preset);
     if (state.month) p.set('m', state.month);
@@ -1329,7 +1428,7 @@ function syncURL() {
 function restoreFromURL() {
   try {
     const p = new URLSearchParams(location.search);
-    if (p.has('tab') && ['calendar','budget','eda','strategy'].includes(p.get('tab'))) state.tab = p.get('tab');
+    if (p.has('tab') && ['calendar','budget','eda','strategy','funding'].includes(p.get('tab'))) state.tab = p.get('tab');
     if (p.has('gb') && ['g','flat','lead','sizeBand','durBand'].includes(p.get('gb'))) state.groupBy = p.get('gb');
     if (p.has('preset')) state.preset = p.get('preset');
     if (p.has('m')) state.month = p.get('m');
@@ -1635,7 +1734,7 @@ function render() {
   renderActiveChips();
   syncURL();
 
-  const tabLabels = {calendar:'캘린더', budget:'정부예산 분석', eda:'심층 EDA', strategy:'전공별 수주전략'};
+  const tabLabels = {calendar:'캘린더', budget:'정부예산 분석', eda:'심층 EDA', strategy:'전공별 수주전략', funding:'민간 펀드'};
   const gbLabels = {g:'사업군별', flat:'전체 통합 랭킹', lead:'주관 자격별', sizeBand:'규모별', durBand:'기간별'};
   $('number').textContent = `${filteredRows.length} / ${data.length}건`;
   $('viewLabel').textContent = state.tab === 'calendar'
@@ -1782,18 +1881,29 @@ function exportICS(items, filename) {
 /* ==================== DEEP LINKING & TAB SWITCHING ==================== */
 let analysisBuilt = false;
 function switchTab(tabName, shouldScroll=false) {
+  const leavingFunding = state.tab === 'funding' && tabName !== 'funding';
   state.tab = tabName;
   document.querySelectorAll('.ntab').forEach(b => b.classList.toggle('on', b.dataset.tab === tabName));
   $('panelCalendar').hidden = (tabName !== 'calendar');
   $('panelBudget').hidden = (tabName !== 'budget');
   $('panelEda').hidden = (tabName !== 'eda');
   $('panelStrategy').hidden = (tabName !== 'strategy');
+  $('panelFunding').hidden = (tabName !== 'funding');
+  document.title = tabName==='funding' ? '민간 펀드 · 모두의 로봇 R&D' : originalSiteTitle;
+  document.querySelector('main').classList.toggle('is-funding', tabName === 'funding');
+  for(const b of $('mainTabs').children) b.setAttribute('aria-pressed',String(b.dataset.tab===tabName));
+  if (tabName === 'funding') {
+    fundingDirectory.draw();
+    if (shouldScroll) document.querySelector('.workspace-nav').scrollIntoView({block:'start'});
+    return;
+  }
+  if (leavingFunding && tabName !== 'calendar') render();
   if (tabName !== 'calendar' && !analysisBuilt) {
     buildAnalysisPanels();
     analysisBuilt = true;
   }
   syncURL();
-  const tabLabels = {calendar:'캘린더', budget:'정부예산 분석', eda:'심층 EDA', strategy:'전공별 수주전략'};
+  const tabLabels = {calendar:'캘린더', budget:'정부예산 분석', eda:'심층 EDA', strategy:'전공별 수주전략', funding:'민간 펀드'};
   if (tabName !== 'calendar') {
     $('viewLabel').textContent = `${tabLabels[tabName]} 보기 중`;
   } else {
@@ -2981,6 +3091,125 @@ document.addEventListener('click', e => {
   }
 });
 
+const originalSiteTitle = document.title;
+/* Public calls and eligibility notes. Government project totals are independent. */
+const fundingDirectory = (() => {
+  const entries = [
+    {"kind":"연구비","title":"Research Software Catalyst · Exploratory Fund","group":"dated","until":"2026-12-31","deadline":"2026.12.31 · 마감 시각 확인 필요","amount":"최대 $50,000 · 3~6개월","detail":"AI로 작성·수정한 연구 소프트웨어의 검증 도구, 교육 자료, 공개 워크숍 등을 지원합니다. 전 세계 개인·팀·기관·비영리 단체가 지원할 수 있습니다. 5쪽 이내 제안서와 예산·일정, 공개 라이선스 결과물이 필요합니다. 간접비는 총예산의 10% 이내입니다.","links":["https://researchsoftwarecatalyst.fund/apply/","https://www.schmidtsciences.org/opportunities/"]},
+    {"kind":"연구비","title":"삼성미래기술육성사업 · 소재·ICT","group":"dated","until":"2027-06-18","end":"2027-06-18T10:00:00+09:00","deadline":"2027.06.18 10:00 KST","amount":"연구비 자율 제안 · 최대 5년","detail":"국내 대학 교원과 공공 연구기관 연구원 등이 소재·ICT 분야에 지원할 수 있습니다. 하반기 심사 대상의 서면 결과는 7월 16일, 최종 발표는 10월 1일, 착수는 12월 예정입니다.","links":["https://www.samsungstf.org/ssrfPr/newsroom/viewSchedule.do?idx=930&pageIndex=&searchCondition=&searchKeyword=&searchMonth=&searchYear=","https://www.samsungstf.org/ssrfPr/mobile/program/material.do"]},
+    {"kind":"컴퓨팅","title":"Nebius Research Grants","group":"rolling","deadline":"매월 말 접수분을 익월 심사","amount":"GPU 크레딧·토큰 등 개별 산정","detail":"피지컬 AI와 에이전트 연구 등을 지원합니다. 대학원생·박사후연구원·교원 등이 신청할 수 있습니다. 매월 말까지 제출한 제안서를 다음 달에 심사합니다. 국가별 이용 조건을 확인하세요.","links":["https://nebius.com/nebius-research-grants","https://nebius.science/stories/grant-priorities"]},
+    {"kind":"컴퓨팅","title":"AMD University Program · AI & HPC Cluster","group":"rolling","deadline":"매년 2·5·8·11월 15일 기준","amount":"최대 1년 · 노드 시간 할당","detail":"전 세계 대학과 연구기관의 공개 AI·HPC 연구에 AMD Instinct GPU를 제공합니다. 회원 등록 승인 후 제안서를 제출합니다. 사용하려는 소프트웨어의 ROCm 호환성을 확인하세요.","links":["https://www.amd.com/en/corporate/university-program/ai-hpc-cluster.html"]},
+    {"kind":"컴퓨팅","title":"AWS Cloud Credit for Research","group":"rolling","deadline":"상시 · 심사 보통 90~120일","amount":"AWS 크레딧 · 교원 한도 미설정, 학생 최대 $5,000","detail":"한국을 포함한 여러 국가의 연구자가 신규 연구나 공개 연구 도구 개발에 신청할 수 있습니다. 기존 연구의 일반 운영비는 제외합니다.","links":["https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/","https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/"]},
+    {"kind":"컴퓨팅","title":"Modal for Academics","group":"verify","deadline":"신청 안내 공개 · 기한 확인 필요","amount":"최대 $20,000 크레딧","detail":"학술 연구용 GPU와 서버리스 컴퓨팅 크레딧을 지원합니다. 신청 전 소속 기관과 국가별 이용 조건을 확인하세요.","links":["https://modal.com/academics"]},
+    {"kind":"컴퓨팅","title":"Anthropic · AI for Science","group":"verify","deadline":"신청 안내 공개 · 기한 확인 필요","amount":"프로젝트당 최대 $50,000 크레딧","detail":"Claude를 활용한 과학 연구를 지원합니다. 기관의 동의가 필요한 경우 사전에 받아야 합니다. 무료 구독과 프로젝트별 크레딧의 신청 조건이 다릅니다.","links":["https://www.anthropic.com/news/expanding-support-for-scientists","https://www.anthropic.com/ai-for-science-program-rules"]},
+    {"kind":"컴퓨팅","title":"OpenAI · Researcher Access Program","group":"rolling","deadline":"3·6·9·12월 심사","amount":"API 크레딧 최대 $1,000 · 12개월","detail":"API 지원 국가의 연구자가 AI의 사회적 영향과 위험 완화, 책임 있는 배포를 연구할 때 신청할 수 있습니다. 크레딧 연장·갱신은 불가합니다.","links":["https://openai.com/form/researcher-access-program/"]},
+    {"kind":"컴퓨팅","title":"Google · TPU Research Cloud","group":"verify","deadline":"수시 관심 등록·초청","amount":"한시적 Cloud TPU 할당","detail":"누구나 관심 등록을 할 수 있습니다. 초청을 받은 연구자에게 일정 기간 Cloud TPU 사용량을 할당합니다. 국가별 이용 조건을 확인하세요.","links":["https://sites.research.google/trc/faq/","https://sites.research.google/trc/"]},
+    {"kind":"컴퓨팅","title":"Google Cloud Research Credits","group":"verify","deadline":"신청 조건 확인 필요","amount":"최대 $5,000 크레딧","detail":"대학 연구자를 위한 클라우드 크레딧입니다. 소속 기관, 국가별 지원 범위와 재신청 조건을 확인하세요.","links":["https://cloud.google.com/edu/researchers"]},
+    {"kind":"개발 지원","title":"GitHub Secure Open Source Fund","group":"rolling","deadline":"상시 신청 · 기수별 선발","amount":"프로젝트당 $10,000 분할 지급","detail":"활용 실적이 있는 오픈소스 프로젝트의 유지관리자 1~2명이 신청할 수 있습니다. 한국은 GitHub Sponsors 지원 지역입니다. 공개 라이선스와 운영 체계가 필요합니다.","links":["https://github.com/open-source/github-secure-open-source-fund","https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"]},
+    {"kind":"연구비","title":"EA Funds · Transformative AI Fund","group":"rolling","deadline":"상시 · 주제 제한","amount":"통상 $10,000~150,000","detail":"첨단 AI가 초래할 수 있는 대규모 위험을 줄이는 초기 연구와 신규 프로젝트가 주요 대상입니다. 해외 기관의 수령 조건은 별도 확인이 필요합니다.","links":["https://funds.effectivealtruism.org/funds/transformative-ai"]},
+    {"kind":"산학","title":"현대자동차그룹 · 미래기술공모과제","group":"closed","deadline":"2025.11.24 종료 · 2026년 과제","amount":"6,000만 원 · 8개월","detail":"국내외 대학 전임 교원이 직접 제안하는 기술 타당성 검증 과제입니다. 자율주행 등 모빌리티 분야를 포함하며 후속 연구는 별도 심사를 거칩니다.","links":["https://research.uos.ac.kr/sites/default/files/2025-11/2026_%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9_%EB%AF%B8%EB%9E%98%EA%B8%B0%EC%88%A0%EA%B3%B5%EB%AA%A8%EA%B3%BC%EC%A0%9C_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf#page=1","https://oasis.hyundai-ngv.com"]},
+    {"kind":"산학","title":"Samsung SAIT · Global Research Outreach","group":"closed","deadline":"2026.08.23 UTC 종료","amount":"1년 단위 · 금액 별도 확인","detail":"대학 교수·연구자 대상입니다. 2026년에는 피지컬 AI 컴퓨팅을 포함했습니다. 대학의 연구협약 수용이 필요하며 한국 기관 참여 조건은 주관사 확인이 필요합니다.","links":["https://semiconductor.samsung.com/sait/event/global-research-outreach/"]},
+    {"kind":"연구비","title":"Amazon Research Awards · Robotics","group":"closed","deadline":"2026.05.13 종료","amount":"연구비 평균 $50,000 이하 + AWS 크레딧 평균 $50,000 이하","detail":"인간과 로봇이 공유하는 공간에서의 장기 물체 변화, 언어·제스처 이해, 자율주행, 조작과 월드모델 등을 다룹니다.","links":["https://www.amazon.science/research-awards/robotics-call-for-proposals-spring-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다."},
+    {"kind":"연구비","title":"Amazon Research Awards · Amazon 2030","group":"closed","deadline":"2026.05.13 종료","amount":"연구비 최대 $100,000 + AWS 크레딧 평균 $70,000 이하","detail":"로보틱스를 포함해 향후 3~5년 안에 기술적 파급력을 보일 수 있는 연구가 대상입니다. 시스템 규모가 커질 때 발생하는 문제를 다룹니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/amazon-2030-call-for-proposals-spring-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다."},
+    {"kind":"연구비","title":"Amazon Research Awards · On-Device Multimodal Perception","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $80,000 이하 + AWS 크레딧 평균 $40,000 이하","detail":"기기에서 실행하는 멀티모달 인지 기술과 효율적인 시각 인식이 주제입니다. 연구비와 AWS 크레딧의 금액 기준이 다릅니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/on-device-multimodal-perception-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다."},
+    {"kind":"연구비","title":"Amazon Research Awards · Synthetic Data Generation","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $80,000 이하 + AWS 크레딧 평균 $40,000 이하","detail":"멀티모달 인지 모델의 학습과 평가에 필요한 합성 데이터를 생성하는 기술을 다룹니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/synthetic-data-generation-for-multimodal-perception-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다."},
+    {"kind":"연구비","title":"Amazon Research Awards · AWS Agentic AI","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $70,000 이하 + AWS 크레딧 평균 $50,000 이하","detail":"다중 에이전트 협업, 행동 경로의 대규모 검증, 과학 연구를 위한 에이전트 활용 등이 주제입니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/aws-agentic-ai-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다."},
+    {"kind":"인재 지원","title":"Microsoft Research Fellowship","group":"closed","deadline":"2025.11 종료 · 2026년 선발","amount":"한국 기관 기준 $17,000","detail":"한국이 대상 지역에 포함됩니다. 교원으로 지원할 때는 함께 연구할 박사과정 등 학생을 지정합니다. 지원금은 대학 또는 소속기관에 지급됩니다.","links":["https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/","https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/research-challenges/"]},
+    {"kind":"인재 지원","title":"Google PhD Fellowship · East Asia","group":"closed","deadline":"2026 회차 종료","amount":"지역별 펠로십","detail":"동아시아 지역의 대학은 최대 3명까지 추천할 수 있습니다. 박사과정 교과 이수 요건과 연구 기간, 교내 추천 일정을 확인하세요.","links":["https://research.google/programs-and-events/phd-fellowship/"]},
+    {"kind":"인재 지원","title":"NVIDIA Graduate Fellowship","group":"closed","deadline":"2026.10.30 종료 · 2027–28년 선발","amount":"최대 $60,000","detail":"가속 컴퓨팅 분야의 박사과정 연구를 지원합니다. 수혜 연도 전 여름에 대면 인턴십을 수행해야 합니다. 근무 지역과 취업 자격을 확인하세요.","links":["https://research.nvidia.com/graduate-fellowships"]},
+    {"kind":"인재 지원","title":"Qualcomm Innovation Fellowship Korea","group":"closed","deadline":"2026 회차 종료","amount":"모집 보도 기준 선정 논문당 400만 원","detail":"국내 지정 대학의 석·박사과정 학생 대상 논문 경연입니다. 자율주행과 엣지 AI 등이 주제였습니다. 차기 참여 대학 목록을 확인하세요.","links":["https://www.qualcomm.com/research/university-relations/innovation-fellowship/2026-south-korea","https://zdnet.co.kr/view/?no=20260701102155"]},
+    {"kind":"인재 지원","title":"Apple Scholars in AIML","group":"closed","deadline":"2026 수혜자 발표","amount":"박사과정 지원·멘토링","detail":"대학이 추천한 AI·머신러닝 분야 박사과정 학생에게 연구비와 멘토링을 제공합니다. 소속 대학의 추천 가능 여부를 확인하세요.","links":["https://machinelearning.apple.com/updates/apple-scholars-aiml-2026"]},
+    {"kind":"경진대회","title":"현대모비스 · MOBIS Robotics Challenge","group":"closed","deadline":"2026.12.04 종료 · 2027년 대회","amount":"제작 키트·교육·멘토링","detail":"국내 대학·대학원 재학생과 졸업예정자를 대상으로 액추에이터를 이용한 그리퍼 설계와 제작을 지원합니다.","links":["https://www.mobis-robotics-challenge.com/web/overview","https://www.mobis-robotics-challenge.com/web/board_view/142?board=notice"]},
+    {"kind":"경진대회","title":"KSME–LG 퓨처 홈테크 챌린지","group":"closed","deadline":"2026.08.12 접수 종료","amount":"대상 1,600만 원 · 상금","detail":"교수 또는 선임연구원급 이상을 포함한 팀이 대상입니다. 홈로봇과 공간 인지 등 가전 기술을 다룹니다. 공모전 재게시 자료 기준입니다.","links":["https://gcontest.co.kr/front/m/comp/view/36129"]},
+    {"kind":"개발 지원","title":"Epic MegaGrants","group":"closed","deadline":"2026.09.04 종료 · 2차","amount":"프로젝트별 지원","detail":"Unreal Engine 기반 공개 도구와 실시간 3D 프로젝트 등을 지원합니다. 후속 공모에서 연구용 시뮬레이터의 지원 조건을 확인하세요.","links":["https://www.unrealengine.com/megagrants?lang=en-US"]},
+    {"kind":"연구비","title":"Google DeepMind 등 · Multi-Agent AI Safety","group":"closed","deadline":"2026.08.08 종료","amount":"민간·공공 공동 공모","detail":"민간재단·기업·공공기관이 공동으로 참여한 공모입니다. 다중 에이전트의 상호작용과 집단적 위험 관리가 주제입니다.","links":["https://deepmind.google/blog/investing-in-multi-agent-ai-safety-research/"]},
+    {"kind":"연구비","title":"Foresight Institute · AI for Science & Safety Nodes","group":"closed","deadline":"2026.10.31 PDT 종료","amount":"통상 $30,000~100,000","detail":"과학 연구와 AI 안전을 위한 기술을 주제별로 지원합니다. 세부 분야마다 신청 요건과 지원 범위가 다릅니다.","links":["https://foresight.org/grants/ai-science-safety-nodes-rfp/"]},
+    {"kind":"연구비","title":"Cooperative AI Foundation · Sandboxes and Testbeds","group":"verify","deadline":"연구 의제 공개 · 접수 미확인","amount":"공모별 확인","detail":"장기 기억과 통신 제약을 갖는 다중 에이전트 실험 환경을 연구 의제로 제시했습니다. 별도의 접수 일정과 지원 자격은 확인이 필요합니다.","links":["https://www.cooperativeai.com/grant-research-areas/sandboxes-and-testbeds"]},
+    {"kind":"컴퓨팅","title":"NVIDIA Academic Grant Program","group":"verify","deadline":"신규 신청 중단 안내","amount":"하드웨어·컴퓨팅 지원","detail":"공식 페이지에서 신규 신청 중단을 안내하고 있습니다. 프로그램 재개 시 하드웨어와 클라우드 지원 조건을 확인하세요.","links":["https://www.nvidia.com/en-eu/industries/higher-education-research/academic-grant-program/"]},
+    {"kind":"연구비","title":"Cisco Research Gifts","group":"verify","deadline":"관련 주제 대기","amount":"통상 1년","detail":"미국 외 기관은 비영리 동등성 증명이 필요합니다. 확인일 기준 공개 모집 주제에서 로봇·AI 연구에 직접 맞는 과제를 확인하지 못했습니다.","links":["https://research.cisco.com/open-rfps","https://research.cisco.com/research-funding"]},
+    {"kind":"연구비","title":"Google Academic Research Awards","group":"limited","deadline":"2026년 공모 분야 제한","amount":"대상 외","detail":"확인한 2026년 공모는 양자컴퓨팅 중심입니다. 로보틱스 연구 주제가 포함되는지 회차별로 확인하세요.","links":["https://research.google/programs-and-events/google-academic-research-awards/"]},
+    {"kind":"연구비","title":"Sony Research Award Program","group":"limited","deadline":"2026년 대상 국가 제한","amount":"대상 외","detail":"미국·캐나다·인도와 일부 유럽 국가의 대학을 대상으로 합니다. 2026년 지원 국가 목록에 한국은 포함되지 않았습니다.","links":["https://www.sony.com/en/SonyInfo/research-award-program/"]},
+    {"kind":"산학","title":"Honda Research Institute USA · University Projects","group":"limited","deadline":"2026 미국 대학 대상","amount":"대상 외","detail":"사람 중심의 로봇 조작 연구를 위한 미국 대학 연구팀 대상 공모입니다. 국내 대학 단독 신청은 대상에 포함되지 않습니다.","links":["https://usa.honda-ri.com/job-position-detail/-/asset_publisher/SgMsVAEFxU9G/content/join-our-research-call-for-university-projects-2026"]},
+    {"kind":"연구비","title":"포스코청암재단 · 포스코사이언스펠로십","group":"limited","deadline":"2026년 공모 분야 제한","amount":"대상 외","detail":"2026년 발표한 7개 분야에 로봇·AI 전공이 독립된 지원 분야로 포함되지 않았습니다.","links":["https://www.postf.org/news/press/view.do/2001325?fnSeq=914&p=1"]},
+    {"kind":"연구비","title":"LG연암문화재단 · 연암국제공동연구","group":"limited","deadline":"사업 종료 공지","amount":"대상 외","detail":"재단이 사업 종료를 공지했습니다. 과거 대학 모집 안내를 참고할 때 공지 시점을 확인하세요.","links":["https://foundation.lg.or.kr/%EC%97%B0%EC%95%94%EA%B5%AD%EC%A0%9C%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC-%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85-%EC%A2%85%EB%A3%8C%EC%95%88%EB%82%B4/"]}
+  ];
+  const labels = {all:'전체',dated:'마감 예정',rolling:'상시·정기',verify:'확인 필요',closed:'회차 마감',limited:'대상 외'};
+  const statuses = Object.keys(labels);
+  const query = $('fQuery'), kind = $('fKind'), buttons = $('fStates');
+  const kinds = [...new Set(entries.map(row => row.kind))];
+  for (const title of kinds) kind.add(new Option(title, title));
+  const params = new URLSearchParams(location.search);
+  let group = statuses.includes(params.get('fs')) ? params.get('fs') : 'all';
+  kind.value = kinds.includes(params.get('fk')) ? params.get('fk') : '';
+  query.value = (params.get('fq') || '').slice(0,120);
+  const normalize = x => x.toLowerCase().replace(/[\s.·-]/g,'');
+  const rows = () => {
+    const today = params.has("today") ? TODAY_ISO : getTodayKST();
+    return entries.map(f => {
+      if(!f.until) return f;
+      const expired = today > f.until || (today === f.until && f.end && Date.now() >= Date.parse(f.end));
+      const days = Math.round((Date.parse(f.until)-Date.parse(today))/86400000);
+      return {...f,group:expired?'closed':'dated',dDay:expired?'':(days?'D-'+days:'오늘 마감')};
+    }).sort((a,b) => statuses.indexOf(a.group)-statuses.indexOf(b.group));
+  };
+  const select = list => {
+    const terms = query.value.trim().split(/\s+/).map(normalize);
+    return list.filter(f => (group==='all'||f.group===group) && (!kind.value||kind.value===f.kind)
+      && terms.every(t=>normalize([f.title,f.kind,f.detail,f.amount,f.deadline].join(' ')).includes(t)));
+  };
+  const source = (url,i) => '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(i?'추가 자료':'출처')+' ↗</a>';
+  function card(f) {
+    return '<article class="f-row"><div><div class="f-tags"><span class="f-status f-'+f.group+'">'+labels[f.group]+'</span>'+esc(f.kind)+'</div><h3>'+esc(f.title)+'</h3></div>'
+      +'<div><span class="f-when">'+(f.dDay?'<em>'+esc(f.dDay)+'</em> ':'')+esc(f.deadline)+'</span>'
+      +(f.group==='limited'?'':'<strong>'+esc(f.amount)+'</strong>')+'</div>'
+      +'<div>'+esc(f.detail)+(f.terms?'<p class="f-terms">'+esc(f.terms)+'</p>':'')
+      +'<div class="f-links">'+f.links.map(source).join('')+'</div></div></article>';
+  }
+  for(const key of statuses) {
+    const button = document.createElement('button');
+    button.type='button';
+    button.dataset.fStatus=key;
+    button.innerHTML='<span>'+labels[key]+'</span><b></b>';
+    button.onclick=()=>{group=key;draw()};
+    buttons.append(button);
+  }
+  function draw(){
+    if(state.tab!=='funding') return;
+    const all=rows(), list=select(all);
+    for(const btn of buttons.children) {
+      const key=btn.dataset.fStatus;
+      btn.setAttribute('aria-pressed',String(group===key));
+      btn.querySelector('b').textContent=all.filter(d=>key==='all'||key===d.group).length;
+    }
+    $('fResults').innerHTML=list.map(card).join('')||'<div class="f-empty">조건에 맞는 항목이 없습니다. 검색어나 지원 유형을 바꾸거나 초기화를 눌러 주세요.</div>';
+    $('fCsv').disabled=!list.length;
+    $('fTotal').textContent=labels[group]+' · '+(kind.value||'모든 유형')+' '+list.length+'건';
+    $('number').textContent=list.length+' / '+all.length+'건';
+    $('viewLabel').textContent='민간 펀드 · '+labels[group];
+    syncURL();
+  }
+  function setParams(p){
+    if(group!=='all') p.set('fs',group);
+    if(kind.value) p.set('fk',kind.value);
+    if(query.value.trim()) p.set('fq',query.value.trim());
+  }
+  query.oninput=kind.onchange=draw;
+  $('fReset').onclick=()=>{query.value=kind.value='';group='all';draw()};
+  $('fShare').onclick=()=>$('shareBtn').click();
+  $('fCsv').onclick=()=>{
+    const records=[['프로그램','유형','상태','일정','지원 규모','대상 및 조건','출처','추가 자료','자료 기준일'],
+      ...select(rows()).map(f=>[f.title,f.kind,labels[f.group],f.deadline,f.amount,[f.detail,f.terms].filter(Boolean).join(' '),f.links[0],f.links[1]||'','2026-12-22'])];
+    const csv=records.map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+    a.download='모두의로봇RnD_민간펀드.csv';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+  return {draw,setParams};
+})();
+
 buildStaticUI();
 restoreFromURL();
 booting = false;
@@ -2989,7 +3218,11 @@ booting = false;
 $('mainTabs').onclick = e => {
   const b = e.target.closest('.ntab');
   if (!b) return;
+  const wasFunding = state.tab === 'funding';
   switchTab(b.dataset.tab, false);
+  if(wasFunding && state.tab !== 'funding' && document.querySelector('.workspace-nav').getBoundingClientRect().bottom > innerHeight) {
+    document.querySelector('.workspace-nav').scrollIntoView({block:'start'});
+  }
 };
 
 $('sandanHubBtn').onclick = toggleSandan;
