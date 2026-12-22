@@ -473,6 +473,25 @@ footer b{color:var(--navy)}
 }
 
 /* Funding directory */
+.scope-row{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:14px 0 0}
+.scope-row .gear-switch{margin:0}
+.reg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#panelChallenges .reg-bar{margin-top:12px}
+.reg-switch{display:inline-flex;gap:3px;border-radius:10px;background:#e3ebf2;padding:3px;max-width:100%}
+.reg-switch button{cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border:0;border-radius:7px;color:#334155;font:inherit;font-size:13px;font-weight:700;background:transparent;white-space:nowrap}
+.reg-switch button:hover:not([aria-pressed=true]){background:rgba(255,255,255,.65)}
+.reg-switch button b{font-size:12px;color:#475569;margin-left:2px;font-variant-numeric:tabular-nums}
+.reg-switch button[aria-pressed=true]{background:white;color:var(--navy);box-shadow:var(--shadow)}
+.reg-switch button[aria-pressed=true] b{color:#0e766e}
+.reg-switch button[data-reg="국내"][aria-pressed=true]{background:#2563eb;color:#fff}
+.reg-switch button[data-reg="국내"][aria-pressed=true] b{color:#dbeafe}
+.reg-switch button[data-reg="해외"][aria-pressed=true]{background:#6d28d9;color:#fff}
+.reg-switch button[data-reg="해외"][aria-pressed=true] b{color:#ede9fe}
+.split-btn{cursor:pointer;height:36px;padding:0 12px;border-radius:9px;border:1px solid #cbd5e1;background:white;color:#334155;font:inherit;font-size:12.5px;font-weight:700;white-space:nowrap}
+.split-btn:hover:enabled:not([aria-pressed=true]){border-color:var(--navy);color:var(--navy)}
+.split-btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.split-btn[aria-pressed=true]:hover:enabled{opacity:.92;color:#fff}
+.split-btn:disabled{opacity:.48;cursor:default}
 .gear-switch{display:flex;gap:4px;margin:14px 0 0;border-radius:11px;background:#e3ebf2;padding:4px;width:fit-content;max-width:100%}
 .gear-switch button{cursor:pointer;padding:9px 16px;border:0;border-radius:8px;color:#405668;font:inherit;font-size:14px;font-weight:700;background:transparent}
 .gear-switch button[aria-pressed=true]{background:white;color:var(--navy);box-shadow:var(--shadow)}
@@ -486,9 +505,9 @@ footer b{color:var(--navy)}
 .f-methods{font-size:12px;color:#0b6b64;font-weight:700;margin-top:7px}
 .c-mode-pill{display:inline-block;margin-top:8px;background:#eef2f7;color:#334155;border-radius:5px;font-size:11.5px;padding:2px 7px;font-weight:650}
 @media(max-width:540px){.gear-switch{display:grid;grid-template-columns:1fr 1.25fr;width:100%}.gear-switch button{font-size:12.5px;padding:9px 1px}.gear-tools select{flex:1 1 42%;padding:0 5px}}
-@media print{.gear-switch,#gearBar,#cBar{display:none}}
+@media print{.scope-row,.reg-bar,.gear-switch,#gearBar,#cBar{display:none}}
 .f-states button:disabled{opacity:.54;cursor:default}
-@media(max-width:540px){.gear-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gear-tools select{width:100%}.gear-tools label{font-size:12px}}
+@media(max-width:540px){.scope-row{flex-direction:column;align-items:stretch}.reg-bar{width:100%}.reg-switch{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.reg-switch button{justify-content:center;padding:8px 4px;font-size:12px}.split-btn{width:100%}.gear-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gear-tools select{width:100%}.gear-tools label{font-size:12px}}
 
 .nav-tabs{max-width:100%;min-width:0}
 .ntab .nav-mini,.fund-only,.chal-only{display:none}
@@ -515,9 +534,21 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
 .f-meta{margin:14px 1px 8px}
 .f-meta strong{color:var(--navy);font-size:14px}
 .f-list{background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
-.f-row{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr) minmax(0,1.55fr);gap:22px;padding:18px 20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);line-height:1.6;align-items:start}
+.f-row{display:grid;grid-template-columns:86px minmax(0,1.03fr) minmax(0,1fr) minmax(0,1.52fr);gap:18px;padding:18px 20px;border-top:1px solid var(--line);border-left:4px solid transparent;font-size:13.5px;color:var(--ink-2);line-height:1.6;align-items:start}
 .f-row:hover{background:#fbfefd}
-.f-heading{border:0;background:#edf2f6!important;padding-block:10px;font-weight:700;font-size:12px;color:#475569}
+.f-row.is-kr{border-left-color:#2563eb;background:#fbfdff}
+.f-row.is-kr:hover{background:#f3f8ff}
+.f-row.is-global{border-left-color:#7c3aed}
+.f-row.is-global:hover{background:#faf8ff}
+.f-heading{border-left:4px solid #cbd5e1;border-top:0;background:#edf2f6!important;padding-block:10px;font-weight:700;font-size:12px;color:#475569}
+.f-reg-cell{display:flex;align-items:flex-start;padding-top:2px}
+.reg-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.15;white-space:nowrap;border:1px solid transparent;letter-spacing:-.01em}
+.reg-kr{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+.reg-global{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.f-reg-divider{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 18px;font-size:13.5px;font-weight:800;border-top:1px solid var(--line);border-left:4px solid transparent}
+.f-reg-divider.is-kr{background:#eff6ff;color:#1e40af;border-left-color:#2563eb}
+.f-reg-divider.is-global{background:#f5f3ff;color:#5b21b6;border-left-color:#7c3aed}
+.f-reg-divider b{font-variant-numeric:tabular-nums}
 .f-row h3{font-size:16px;line-height:1.42;margin:6px 0 0;letter-spacing:-.02em;color:var(--navy)}
 .f-row strong{color:var(--navy);display:block}
 .f-tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.8px;font-weight:700;color:#475569}
@@ -541,7 +572,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
 }
 @media(max-width:850px){
  .f-states{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.f-states b{font-size:19px}
- .f-heading{display:none}.f-row{grid-template-columns:1fr;gap:9px;padding:16px}
+ .f-heading{display:none}.f-row{grid-template-columns:1fr;gap:8px;padding:15px 15px 15px 13px}
  .f-row:first-of-type{border-top:none}.f-row h3{font-size:16px}
  .f-when{margin:0}.f-tools{gap:6px;padding:9px}#fQuery,#cQuery{flex-basis:100%}
  .f-tools select{flex:1;min-width:0}
@@ -558,10 +589,38 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
 .f-insights{padding:14px 16px;background:white;border:1px solid var(--line);border-radius:12px;margin-top:10px;color:var(--ink-2);font-size:13px}
 #fTypes,#cTypes,.f-badges,.f-sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .f-insights button{font:inherit;font-weight:650;color:var(--navy);border:1px solid #dbe3eb;background:white;border-radius:7px;padding:6px 9px;cursor:pointer}
-#fTypes b,#cTypes b{color:#10766e;margin-left:6px}
 .f-insights button:hover:enabled{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 .f-insights button[aria-pressed=true]{color:white!important;background:#0f766e!important;border-color:#0f766e}
-#fTypes button[aria-pressed=true] b,#cTypes button[aria-pressed=true] b{color:#ccfbf1}
+.tag-pill i,.tag-chip i{font-style:normal;font-size:12.5px;line-height:1}
+.f-insights button.tag-chip{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:5px 9px;font-weight:700;transition:box-shadow .12s,background .12s}
+.f-insights button.tag-chip b{margin-left:3px;font-variant-numeric:tabular-nums}
+.f-insights button.tag-chip:hover:enabled{box-shadow:inset 0 0 0 1px currentColor}
+.f-insights button.tag-chip[aria-pressed=true]{color:#fff!important}
+.f-insights button.tag-chip[aria-pressed=true] b{color:rgba(255,255,255,.92)!important}
+.tag-pill.t-cash,.f-insights button.tag-chip.t-cash{background:#dcfce7;border-color:#86efac;color:#166534}
+.f-insights button.tag-chip.t-cash b{color:#15803d}
+.f-insights button.tag-chip.t-cash[aria-pressed=true]{background:#15803d!important;border-color:#15803d!important}
+.tag-pill.t-prize,.f-insights button.tag-chip.t-prize{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.f-insights button.tag-chip.t-prize b{color:#b45309}
+.f-insights button.tag-chip.t-prize[aria-pressed=true]{background:#b45309!important;border-color:#b45309!important}
+.tag-pill.t-gpu,.f-insights button.tag-chip.t-gpu{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6}
+.f-insights button.tag-chip.t-gpu b{color:#6d28d9}
+.f-insights button.tag-chip.t-gpu[aria-pressed=true]{background:#6d28d9!important;border-color:#6d28d9!important}
+.tag-pill.t-cloud,.f-insights button.tag-chip.t-cloud{background:#e0f2fe;border-color:#7dd3fc;color:#075985}
+.f-insights button.tag-chip.t-cloud b{color:#0369a1}
+.f-insights button.tag-chip.t-cloud[aria-pressed=true]{background:#0369a1!important;border-color:#0369a1!important}
+.tag-pill.t-api,.f-insights button.tag-chip.t-api{background:#cffafe;border-color:#67e8f9;color:#155e75}
+.f-insights button.tag-chip.t-api b{color:#0e7490}
+.f-insights button.tag-chip.t-api[aria-pressed=true]{background:#0e7490!important;border-color:#0e7490!important}
+.tag-pill.t-robot,.f-insights button.tag-chip.t-robot{background:#ffedd5;border-color:#fdba74;color:#9a3412}
+.f-insights button.tag-chip.t-robot b{color:#c2410c}
+.f-insights button.tag-chip.t-robot[aria-pressed=true]{background:#c2410c!important;border-color:#c2410c!important}
+.tag-pill.t-fellow,.f-insights button.tag-chip.t-fellow{background:#fce7f3;border-color:#f9a8d4;color:#9d174d}
+.f-insights button.tag-chip.t-fellow b{color:#be185d}
+.f-insights button.tag-chip.t-fellow[aria-pressed=true]{background:#be185d!important;border-color:#be185d!important}
+.tag-pill.t-soft,.f-insights button.tag-chip.t-soft{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+.f-insights button.tag-chip.t-soft b{color:#475569}
+.f-insights button.tag-chip.t-soft[aria-pressed=true]{background:#475569!important;border-color:#475569!important}
 .f-sub{gap:4px 12px;margin:14px 0 7px}
 .f-sub b{font-size:14px;color:var(--navy)}
 .f-sub span,.f-help,.f-dim{font-size:12px;color:#526478;line-height:1.55}
@@ -574,7 +633,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
 .f-month button:last-child{background:#e9f0fc;color:#1e4281}
 .f-month button:disabled{background:#f6f8fa;color:#798697;cursor:default}
 .f-badges{gap:5px;margin-top:9px}
-.f-badges span{border-radius:5px;font-size:12px;padding:2px 7px;color:#075b55;background:#e1f5f0;font-weight:650}
+.f-badges span.tag-pill{display:inline-flex;align-items:center;gap:4px;border-radius:6px;font-size:12px;padding:2px 8px;font-weight:700;border:1px solid transparent;line-height:1.35}
 .f-round,.f-stat{margin-top:7px;font-size:12.5px;line-height:1.6}
 .f-round div{padding:3px 0;border-top:1px solid #e7edf1}
 .f-round b,.f-stat b{color:#0f675f}
@@ -626,7 +685,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
       <button type="button" class="ntab" data-tab="budget"><span class="nav-full">💰 2027 정부 예산 · 피지컬AI 분석</span><span class="nav-mini">정부 예산</span> <span class="ntab-sub">39.4조 확정</span></button>
       <button type="button" class="ntab" data-tab="eda"><span class="nav-full">📊 캘린더 심층 EDA · 블루오션</span><span class="nav-mini">분석</span> <span class="ntab-sub">131건 해부</span></button>
       <button type="button" class="ntab" data-tab="strategy"><span class="nav-full">🎯 전공별 수주 전략 · 탐색기</span><span class="nav-mini">전공 전략</span> <span class="ntab-sub">7대 연구트랙</span></button>
-      <button type="button" class="ntab" data-tab="funding"><span class="nav-full">🤝 민간 펀드</span><span class="nav-mini">민간 펀드</span> <span class="ntab-sub" id="fNavCount">100건</span></button>
+      <button type="button" class="ntab" data-tab="funding"><span class="nav-full">🤝 민간 펀드</span><span class="nav-mini">민간 펀드</span> <span class="ntab-sub" id="fNavCount">129건</span></button>
       <button type="button" class="ntab" data-tab="challenges"><span class="nav-full">🏆 글로벌 챌린지</span><span class="nav-mini">챌린지</span> <span class="ntab-sub" id="cNavCount">61건</span></button>
     </div>
     <div class="nav-hint">분석 차트·ID를 클릭하면 <b>캘린더 해당 조건</b>으로 즉시 연동됩니다.</div>
@@ -782,14 +841,23 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
         <button class="btn-sec" type="button" id="fCsv">결과 CSV ↓</button>
       </div>
     </div>
-    <div class="gear-switch" role="group" aria-label="탐색 범위">
-      <button type="button" id="fMain">민간 펀드 <b></b></button>
-      <button type="button" id="fGear">로봇·GPU 장비 <b></b></button>
+    <div class="scope-row">
+      <div class="gear-switch" role="group" aria-label="탐색 범위">
+        <button type="button" id="fMain">민간 펀드 <b></b></button>
+        <button type="button" id="fGear">로봇·GPU 장비 <b></b></button>
+      </div>
+      <div class="reg-bar">
+        <div class="reg-switch" id="fRegSwitch" role="group" aria-label="권역 구분">
+          <button type="button" data-reg="" aria-pressed="true">전체 <b></b></button>
+          <button type="button" data-reg="국내" aria-pressed="false">🇰🇷 국내 <b></b></button>
+          <button type="button" data-reg="해외" aria-pressed="false">🌐 국제 <b></b></button>
+        </div>
+        <button type="button" class="split-btn" id="fSplit" aria-pressed="false">📂 국내·국제 나눠보기</button>
+      </div>
     </div>
     <div id="gearBar" hidden>
       <div class="gear-tools">
         <select id="gAsset" aria-label="장비 종류"><option value="">장비 전체</option><option value="robot">로봇</option><option value="gpu">GPU</option><option value="other">NPU·TPU 등</option></select>
-        <select id="gRegion" aria-label="주관 기관 지역"><option value="">국내·해외 전체</option><option>국내</option><option>해외</option></select>
         <select id="gRoute" aria-label="공급 경로"><option value="">모든 공급 경로</option><option>민간·협력</option><option>공공·대학</option><option>학회·국제대회</option><option>기본 이용량</option><option>행사 추첨</option></select>
         <label><input type="checkbox" id="gActive">마감·대상 외 숨기기</label>
       </div>
@@ -810,10 +878,10 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
     </div>
     <div class="f-meta"><strong id="fTotal" aria-live="polite"></strong><span>과거 회차와 접수 전 공모도 포함합니다. 실물 경품·원격 사용권·크레딧은 지급 조건이 다릅니다.</span></div>
     <div class="f-list">
-      <div class="f-row f-heading" aria-hidden="true"><span>프로그램 · 지원 형태</span><span>일정 · 지원 규모 · 회차별 기록</span><span>지원 대상 · 조건 · 경쟁률</span></div>
+      <div class="f-row f-heading" aria-hidden="true"><span>권역</span><span>프로그램 · 지원 형태</span><span>일정 · 지원 규모 · 회차별 기록</span><span>지원 대상 · 조건 · 경쟁률</span></div>
       <div id="fResults"></div>
     </div>
-    <div class="f-note" id="fFoot">기업·재단 주도의 연구비, 산학 공모, 컴퓨팅 지원과 학생 프로그램을 모았습니다. 민관 공동 공모는 해당 항목에 표시했습니다. ‘대상 외’는 한국 대학 단독 주관, 로봇·AI 분야 또는 사업 존속 조건이 맞지 않는 사례입니다. 날짜만 공개된 마감은 현지 시각을 원문에서 확인하세요. 지원 요건과 모집 상태는 변경될 수 있습니다.</div>
+    <div class="f-note" id="fFoot">기업·재단 주도의 연구비, 산학 공모, 컴퓨팅 지원과 학생 프로그램을 모았습니다. 민관 공동 공모는 해당 항목에 표시했습니다. 권역은 ‘국내’(한국 기업·재단·기관 주관)와 ‘국제’(해외 기관 및 국제학회 주관)로 나뉘며, ‘대상 외’는 한국 대학 단독 주관, 로봇·AI 분야 또는 사업 존속 조건이 맞지 않는 사례입니다. 날짜만 공개된 마감은 현지 시각을 원문에서 확인하세요. 지원 요건과 모집 상태는 변경될 수 있습니다.</div>
   </section>
 
   <!-- ==================== TAB 6: GLOBAL CHALLENGES ==================== -->
@@ -826,6 +894,14 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
         <button class="btn-sec" type="button" id="cShare">링크 복사</button>
         <button class="btn-sec" type="button" id="cCsv">결과 CSV ↓</button>
       </div>
+    </div>
+    <div class="reg-bar">
+      <div class="reg-switch" id="cRegSwitch" role="group" aria-label="권역 구분">
+        <button type="button" data-reg="" aria-pressed="true">전체 <b></b></button>
+        <button type="button" data-reg="국내" aria-pressed="false">🇰🇷 국내 <b></b></button>
+        <button type="button" data-reg="해외" aria-pressed="false">🌐 국제 <b></b></button>
+      </div>
+      <button type="button" class="split-btn" id="cSplit" aria-pressed="false">📂 국내·국제 나눠보기</button>
     </div>
     <div id="cBar">
       <div class="gear-tools">
@@ -852,11 +928,6 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
           <option>국제 로봇 대회·우주기관</option>
           <option>국내 대회</option>
         </select>
-        <select id="cRegion" aria-label="국내·해외">
-          <option value="">국내·해외 전체</option>
-          <option>해외</option>
-          <option>국내</option>
-        </select>
         <label><input type="checkbox" id="cActive">마감·대상 외 숨기기</label>
       </div>
       <p>기업·재단 주최 챌린지는 ‘민간 펀드’ 탭에도, GPU·로봇 지원이 포함된 챌린지는 ‘로봇·GPU 장비’ 탭에도 함께 수록됩니다. 한국 팀 참가 제한이 불명확하거나 배송·비자 조건이 있는 대회는 ‘확인 필요’ 또는 각 항목 주의 문구에 표시했습니다.</p>
@@ -874,7 +945,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
     </div>
     <div class="f-meta"><strong id="cTotal" aria-live="polite"></strong><span>진행·예정 대회와 연례 핵심 벤치마크를 함께 수록했습니다. 미국 COMPETES Act 등 국적·참가 제한은 각 항목에서 확인하세요.</span></div>
     <div class="f-list">
-      <div class="f-row f-heading" aria-hidden="true"><span>챌린지 · 분야 · 보상 형태</span><span>일정 · 상금·장비 규모 · 회차 기록</span><span>참가 대상 · 조건 · 공식 링크</span></div>
+      <div class="f-row f-heading" aria-hidden="true"><span>권역</span><span>챌린지 · 분야 · 보상 형태</span><span>일정 · 상금·장비 규모 · 회차 기록</span><span>참가 대상 · 조건 · 공식 링크</span></div>
       <div id="cResults"></div>
     </div>
     <div class="f-note">ICRA 2027 공식 챌린지, RoboCup, Kaggle, Devpost, GPU MODE, ESA, NASA, 국내 주요 로봇·AI 경진대회 등 공개 자료를 기준으로 정리했습니다. 대회 일정, 상금, 하드웨어 제공 조건, 국적·소속 제한은 예고 없이 변경될 수 있으므로 참가 전 반드시 각 공식 안내 페이지를 확인하세요.</div>
@@ -3273,55 +3344,55 @@ const FUNDING_ENTRIES = [
     {"kind":"컴퓨팅","title":"Hanzo · Academic & PhD Research Grants","group":"rolling","deadline":"매주 신청서 검토","amount":"GPU·클라우드·API 크레딧 및 협업 도구","detail":"대학 연구실과 박사과정 연구자를 대상으로 파운데이션 모델, 후학습, ML 컴파일러, 에이전트 연구 등을 지원합니다. 공개 연구 성과와 연계되므로 공개 범위와 이용 조건을 확인하세요.","support":["원격 GPU","클라우드 크레딧","API·서비스"],"rounds":[],"links":["https://hanzo.ai/grants/"],"note":"매주 심사하며 지급 한도와 통보일은 미확인입니다.","region":"해외","method":["원격 GPU"]},
     {"kind":"컴퓨팅","title":"Hugging Face Spaces · Community GPU Grants","group":"verify","deadline":"Space 설정에서 신청 · 심사일 미확인","amount":"Space 데모용 원격 GPU 비용 지원","detail":"공개 시연용 Space에서 GPU가 필요한 경우 하드웨어 설정에서 신청합니다. GPU 지원은 해당 데모 실행용입니다. 장기 학습용 서버 사용권이나 GPU 소유권은 포함되지 않습니다.","support":["원격 GPU"],"rounds":[],"links":["https://huggingface.co/docs/hub/spaces-gpus"],"terms":"신규 연산용 Space 생성 시 유료 플랜 요건과 계정별 신청 메뉴를 확인하세요.","region":"해외","method":["원격 GPU"]},
     {"kind":"컴퓨팅","title":"Oracle for Research · Project Award","group":"verify","deadline":"프로젝트 신청 양식 공개 · 지역 제한","amount":"OCI 크레딧 · 연구계획과 사용량에 따라 결정","detail":"연구책임자가 연구 파급력과 클라우드 활용 계획을 제안합니다. 신청서에서 GPU Compute를 요청할 수 있습니다. 승인 전 한국 기관의 계약 가능 여부와 리전별 GPU 할당량을 확인하세요.","support":["클라우드 크레딧","GPU 요청 가능"],"rounds":[],"links":["https://go.oracle.com/research-project-award"],"terms":"GPU는 요청 항목이며 할당은 보장되지 않습니다. 크레딧을 활성화하려면 별도 계약 동의가 필요합니다.","region":"해외","method":["GPU 요청 가능"]},
-    {"kind":"컴퓨팅","title":"fal Research Grants","group":"verify","deadline":"이메일로 프로젝트 제안 · 마감일 미확인","amount":"오픈소스 AI 연산 자원 · 규모 개별 결정","detail":"학위 요건 없이 연구자와 개발자가 지원할 수 있습니다. 영상·이미지 생성 등 공개 프로젝트의 목표와 기존 작업, GitHub 링크를 제출합니다. 전용 GPU 서버 할당 여부는 별도 확인이 필요합니다.","support":["연산 자원"],"rounds":[],"links":["https://fal.ai/grants"]},
-    {"kind":"컴퓨팅","title":"Inference.net · AI Compute Grants","group":"rolling","deadline":"상시 접수·심사","amount":"오픈소스 AI 연산 자원 최대 $10,000","detail":"오픈소스 AI 프로젝트를 만드는 연구자·개발자가 대상입니다. LLM 추론 최적화, 새로운 응용과 개발 도구 등을 제안할 수 있습니다. 직접 결제하는 API 체험 혜택과 별도로 심사합니다.","support":["연산 자원"],"rounds":[],"links":["https://inference.net/grants/"],"note":"고정 마감일이 없습니다. 승인 후 지원되는 모델과 연산 방식은 확인이 필요합니다."},
-    {"kind":"컴퓨팅","title":"Together AI · Research Credits Program","group":"verify","deadline":"초청제 · 신청 가능 여부 확인","amount":"학생 연구용 수백 달러 규모 크레딧","detail":"정규 수업 외에 독립적인 연구를 진행하는 학생을 위한 소액 지원입니다. 연구 결과물에 지원 사실을 표기하도록 요청합니다. 초청 요건과 사용 가능한 서비스를 확인하세요.","support":["API·서비스"],"rounds":[],"links":["https://www.together.ai/research-credits-program-request"]},
-    {"kind":"컴퓨팅","title":"Amazon Research Awards · Build on Trainium","group":"closed","deadline":"2026.05.13 PT 종료 · Accelerating Post-Training","amount":"AWS 크레딧 · $50,000 이하 또는 대규모 요청","detail":"모델 후학습을 AWS Trainium에서 수행하는 연구를 지원합니다. AWS 전용 가속기 연구로 GPU 실물 지급에 해당하지 않습니다. 규모에 따라 크레딧 요청 구간이 다릅니다.","support":["클라우드 크레딧","원격 Trainium"],"rounds":[["2026.03.25~05.13 PT",5,"2026.08 통보",8]],"links":["https://www.amazon.science/research-awards/call-for-proposals/build-on-trainium-accelerating-post-training-call-for-proposals-spring-2026"],"terms":"대규모 과제는 $250,000까지 또는 그 이상도 요청 가능합니다. 실제 지원액은 심사로 정합니다."},
+    {"kind":"컴퓨팅","title":"fal Research Grants","group":"verify","deadline":"이메일로 프로젝트 제안 · 마감일 미확인","amount":"오픈소스 AI 연산 자원 · 규모 개별 결정","detail":"학위 요건 없이 연구자와 개발자가 지원할 수 있습니다. 영상·이미지 생성 등 공개 프로젝트의 목표와 기존 작업, GitHub 링크를 제출합니다. 전용 GPU 서버 할당 여부는 별도 확인이 필요합니다.","support":["연산 자원"],"rounds":[],"links":["https://fal.ai/grants"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"Inference.net · AI Compute Grants","group":"rolling","deadline":"상시 접수·심사","amount":"오픈소스 AI 연산 자원 최대 $10,000","detail":"오픈소스 AI 프로젝트를 만드는 연구자·개발자가 대상입니다. LLM 추론 최적화, 새로운 응용과 개발 도구 등을 제안할 수 있습니다. 직접 결제하는 API 체험 혜택과 별도로 심사합니다.","support":["연산 자원"],"rounds":[],"links":["https://inference.net/grants/"],"note":"고정 마감일이 없습니다. 승인 후 지원되는 모델과 연산 방식은 확인이 필요합니다.","region":"해외"},
+    {"kind":"컴퓨팅","title":"Together AI · Research Credits Program","group":"verify","deadline":"초청제 · 신청 가능 여부 확인","amount":"학생 연구용 수백 달러 규모 크레딧","detail":"정규 수업 외에 독립적인 연구를 진행하는 학생을 위한 소액 지원입니다. 연구 결과물에 지원 사실을 표기하도록 요청합니다. 초청 요건과 사용 가능한 서비스를 확인하세요.","support":["API·서비스"],"rounds":[],"links":["https://www.together.ai/research-credits-program-request"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"Amazon Research Awards · Build on Trainium","group":"closed","deadline":"2026.05.13 PT 종료 · Accelerating Post-Training","amount":"AWS 크레딧 · $50,000 이하 또는 대규모 요청","detail":"모델 후학습을 AWS Trainium에서 수행하는 연구를 지원합니다. AWS 전용 가속기 연구로 GPU 실물 지급에 해당하지 않습니다. 규모에 따라 크레딧 요청 구간이 다릅니다.","support":["클라우드 크레딧","원격 Trainium"],"rounds":[["2026.03.25~05.13 PT",5,"2026.08 통보",8]],"links":["https://www.amazon.science/research-awards/call-for-proposals/build-on-trainium-accelerating-post-training-call-for-proposals-spring-2026"],"terms":"대규모 과제는 $250,000까지 또는 그 이상도 요청 가능합니다. 실제 지원액은 심사로 정합니다.","region":"해외"},
     {"kind":"인재 지원","title":"로보티즈 · OH! GYM! 휴머노이드 트레이너 3기","group":"closed","deadline":"2026.12.20 접수 종료","amount":"휴머노이드 이용·개발 환경·멘토링","detail":"대학생과 대학원생이 AI Sapiens로 모션 설계, 실데이터 수집, 시뮬레이션 및 실제 로봇 강화학습을 수행하는 인턴십입니다. 장비 소유권 이전은 확인되지 않았습니다.","support":["장비 이용","소프트웨어"],"rounds":[["2026.11.30 공고~12.20",12,"2026.12.28 예정",12]],"links":["https://robotis.com/ko/library/186","https://robotis.com/ko/project/ohgym"],"note":"활동 기간은 2027.01.04~02.26입니다.","region":"국내","method":["로봇 현장 사용"]},
-    {"kind":"연구비","title":"Trace Labs · Research Partner Program","group":"closed","deadline":"2026.11.20 23:59 ET 정규 접수 종료","amount":"소속기관 연구비 최대 $100,000 · 최대 12개월","detail":"대학에서 연구책임자를 맡을 수 있는 교원이 지원합니다. 사람의 1인칭 작업 데이터, 로봇으로의 전이, 실세계 평가가 주제입니다. 한국 기관의 기부금 수령 조건을 확인하세요.","support":["현금·연구비"],"rounds":[["2026.11.20 마감",11,"접수 순 심사",null]],"links":["https://www.tracelabs.ai/research-partner-program"],"terms":"주최 측은 잔여 예산에 한해 기한 이후 제안도 검토할 수 있다고 안내합니다. 추가 접수 여부는 미확인입니다."},
-    {"kind":"컴퓨팅","title":"Cerebras Inference Research Grant","group":"closed","deadline":"2025년 회차 종료","amount":"추론 서비스 크레딧 최대 $50,000","detail":"박사학위 수여 대학의 전임 교원이 책임자로 신청하는 생성 AI 연구 공모입니다. Cerebras 추론 서비스를 사용하며 소속 대학의 연구계약 수용이 필요합니다.","support":["API·서비스"],"rounds":[["2024.12.10~2025.01.31 PT 공고 기준",1,"2025.02 통보 예정 공지",2]],"links":["https://www.cerebras.ai/blog/grantfrp"],"note":"2025.02.17 접수 종료 안내가 추가됐습니다. 차기 공모는 미확인입니다."},
+    {"kind":"연구비","title":"Trace Labs · Research Partner Program","group":"closed","deadline":"2026.11.20 23:59 ET 정규 접수 종료","amount":"소속기관 연구비 최대 $100,000 · 최대 12개월","detail":"대학에서 연구책임자를 맡을 수 있는 교원이 지원합니다. 사람의 1인칭 작업 데이터, 로봇으로의 전이, 실세계 평가가 주제입니다. 한국 기관의 기부금 수령 조건을 확인하세요.","support":["현금·연구비"],"rounds":[["2026.11.20 마감",11,"접수 순 심사",null]],"links":["https://www.tracelabs.ai/research-partner-program"],"terms":"주최 측은 잔여 예산에 한해 기한 이후 제안도 검토할 수 있다고 안내합니다. 추가 접수 여부는 미확인입니다.","region":"해외"},
+    {"kind":"컴퓨팅","title":"Cerebras Inference Research Grant","group":"closed","deadline":"2025년 회차 종료","amount":"추론 서비스 크레딧 최대 $50,000","detail":"박사학위 수여 대학의 전임 교원이 책임자로 신청하는 생성 AI 연구 공모입니다. Cerebras 추론 서비스를 사용하며 소속 대학의 연구계약 수용이 필요합니다.","support":["API·서비스"],"rounds":[["2024.12.10~2025.01.31 PT 공고 기준",1,"2025.02 통보 예정 공지",2]],"links":["https://www.cerebras.ai/blog/grantfrp"],"note":"2025.02.17 접수 종료 안내가 추가됐습니다. 차기 공모는 미확인입니다.","region":"해외"},
     {"kind":"컴퓨팅","title":"Center for AI Safety · Compute Cluster","group":"closed","deadline":"외부 신규 신청 중단","amount":"A100 기반 연구 클러스터 이용","detail":"머신러닝 안전 연구를 위한 무상 연산 지원입니다. 공개된 80대는 전체 클러스터의 GPU 수이며 개별 과제 할당량은 확인되지 않았습니다.","support":["원격 GPU"],"rounds":[],"links":["https://safe.ai/work/compute-cluster"],"note":"운영기관이 외부 신규 접수 중단을 명시했습니다. 재개 일정은 미확인입니다.","region":"해외","method":["원격 GPU"]},
-    {"kind":"연구비","title":"Research Software Catalyst · Exploratory Fund","group":"dated","until":"2026-12-31","deadline":"2026.12.31 · 마감 시각 확인 필요","amount":"최대 $50,000 · 3~6개월","detail":"AI로 작성·수정한 연구 소프트웨어의 검증 도구, 교육 자료, 공개 워크숍 등을 지원합니다. 전 세계 개인·팀·기관·비영리 단체가 지원할 수 있습니다. 5쪽 이내 제안서와 예산·일정, 공개 라이선스 결과물이 필요합니다. 간접비는 총예산의 10% 이내입니다.","links":["https://researchsoftwarecatalyst.fund/apply/","https://www.schmidtsciences.org/opportunities/"],"support":["현금·연구비"],"rounds":[["2026.10.30~12.31",12,"발표일 미확인",null]]},
+    {"kind":"연구비","title":"Research Software Catalyst · Exploratory Fund","group":"dated","until":"2026-12-31","deadline":"2026.12.31 · 마감 시각 확인 필요","amount":"최대 $50,000 · 3~6개월","detail":"AI로 작성·수정한 연구 소프트웨어의 검증 도구, 교육 자료, 공개 워크숍 등을 지원합니다. 전 세계 개인·팀·기관·비영리 단체가 지원할 수 있습니다. 5쪽 이내 제안서와 예산·일정, 공개 라이선스 결과물이 필요합니다. 간접비는 총예산의 10% 이내입니다.","links":["https://researchsoftwarecatalyst.fund/apply/","https://www.schmidtsciences.org/opportunities/"],"support":["현금·연구비"],"rounds":[["2026.10.30~12.31",12,"발표일 미확인",null]],"region":"해외"},
     {"kind":"경진대회","title":"현대자동차그룹 · 자율주행챌린지 2027","group":"dated","until":"2027-01-29","deadline":"2027.01.29 · 마감 시각 확인 필요","amount":"시뮬레이션 환경·기술 지원 + 1위 상금 $20,000","detail":"국내 대학·대학원생이 지도교수를 포함해 팀당 6명 이내로 참가합니다. 대학 간 연합팀도 가능합니다. 현대차 주최 자율주행 알고리즘 대회로, 참가신청서와 개발계획서를 각 1부씩 이메일로 제출합니다. 2위 $15,000, 3위 $10,000, 장려상 $5,000이며 1~3위 팀에는 글로벌 AI 학회 연계 발표 기회가 주어집니다.","terms":"온라인 설명회는 2026.12.22 또는 12.23 오후 2시입니다. 모집요강에서 사전 신청하세요. 자료 2에 신청서·개발계획서 양식이 있습니다.","links":["https://semi.skku.edu/sco/community/notice.do?articleNo=230045&attachNo=207499&mode=download","https://www.yu.ac.kr/me/notice/notice.do?articleNo=232998289&mode=view","https://computing.sogang.ac.kr/ko/community/career/detail/3460"],"support":["상금","소프트웨어"],"rounds":[["2026.12.15~2027.01.29",1,"2027.02 말 참가팀 최종 선발",2]],"note":"서류 심사는 2월 19일까지 진행합니다. 3~7월에 알고리즘을 개발하고 7월 말에 예선과 본선을 치릅니다.","region":"국내","cDomain":"자율주행·모빌리티","cMode":"온라인·시뮬레이션","cHost":"국내 대회"},
-    {"kind":"연구비","title":"삼성미래기술육성사업 · 소재·ICT","group":"dated","until":"2027-06-18","end":"2027-06-18T10:00:00+09:00","deadline":"2027.06.18 10:00 KST","amount":"연구비 자율 제안 · 최대 5년","detail":"국내 대학 교원과 공공 연구기관 연구원 등이 소재·ICT 분야에 지원할 수 있습니다. 하반기 심사 대상의 서면 결과는 7월 16일, 최종 발표는 10월 1일, 착수는 12월 예정입니다.","links":["https://www.samsungstf.org/ssrfPr/newsroom/viewSchedule.do?idx=930&pageIndex=&searchCondition=&searchKeyword=&searchMonth=&searchYear=","https://www.samsungstf.org/ssrfPr/mobile/program/material.do","https://www.samsungstf.org/ssrfPr/mobile/newsroom/viewNewsroom.do?idx=877&pageIndex=&searchCondition=&searchGubun=&searchKeyword=&searchMonth=&searchYear="],"support":["현금·연구비"],"rounds":[["2027.06.18 마감",6,"2027.10.01",10],["2026.12.11 마감",12,"2027.04.09",4],["2026.06.19 마감",6,"2026.10.02",10],["2025.12.12 마감",12,"2026.04.10",4]],"note":"2026·2027년 공고 모두 6월 마감은 10월, 12월 마감은 이듬해 4월에 최종 발표합니다."},
+    {"kind":"연구비","title":"삼성미래기술육성사업 · 소재·ICT","group":"dated","until":"2027-06-18","end":"2027-06-18T10:00:00+09:00","deadline":"2027.06.18 10:00 KST","amount":"연구비 자율 제안 · 최대 5년","detail":"국내 대학 교원과 공공 연구기관 연구원 등이 소재·ICT 분야에 지원할 수 있습니다. 하반기 심사 대상의 서면 결과는 7월 16일, 최종 발표는 10월 1일, 착수는 12월 예정입니다.","links":["https://www.samsungstf.org/ssrfPr/newsroom/viewSchedule.do?idx=930&pageIndex=&searchCondition=&searchKeyword=&searchMonth=&searchYear=","https://www.samsungstf.org/ssrfPr/mobile/program/material.do","https://www.samsungstf.org/ssrfPr/mobile/newsroom/viewNewsroom.do?idx=877&pageIndex=&searchCondition=&searchGubun=&searchKeyword=&searchMonth=&searchYear="],"support":["현금·연구비"],"rounds":[["2027.06.18 마감",6,"2027.10.01",10],["2026.12.11 마감",12,"2027.04.09",4],["2026.06.19 마감",6,"2026.10.02",10],["2025.12.12 마감",12,"2026.04.10",4]],"note":"2026·2027년 공고 모두 6월 마감은 10월, 12월 마감은 이듬해 4월에 최종 발표합니다.","region":"국내"},
     {"kind":"컴퓨팅","title":"Nebius Research Grants","group":"rolling","deadline":"매월 말 접수분을 익월 심사","amount":"GPU 크레딧·토큰 등 개별 산정","detail":"피지컬 AI와 에이전트 연구 등을 지원합니다. 대학원생·박사후연구원·교원 등이 신청할 수 있습니다. 매월 말까지 제출한 제안서를 다음 달에 심사합니다. 국가별 이용 조건을 확인하세요.","links":["https://nebius.com/nebius-research-grants","https://nebius.science/stories/grant-priorities"],"support":["원격 GPU","클라우드 크레딧","API·서비스"],"rounds":[],"note":"매월 말 마감 후 다음 달 말까지 선정자에게 통보합니다.","region":"해외","method":["원격 GPU"]},
     {"kind":"컴퓨팅","title":"AMD University Program · AI & HPC Cluster","group":"rolling","deadline":"매년 2·5·8·11월 15일 기준","amount":"최대 1년 · 노드 시간 할당","detail":"전 세계 대학과 연구기관의 공개 AI·HPC 연구에 AMD Instinct GPU를 제공합니다. 회원 등록 승인 후 제안서를 제출합니다. 사용하려는 소프트웨어의 ROCm 호환성을 확인하세요.","links":["https://www.amd.com/en/corporate/university-program/ai-hpc-cluster.html"],"support":["원격 GPU"],"rounds":[["매년 2.15 마감",2,"3.15",3],["매년 5.15 마감",5,"6.15",6],["매년 8.15 마감",8,"9.15",9],["매년 11.15 마감",11,"12.15",12]],"note":"승인 후 다음 분기부터 원격 클러스터를 사용합니다.","region":"해외","method":["원격 GPU"]},
-    {"kind":"컴퓨팅","title":"AWS Cloud Credit for Research","group":"rolling","deadline":"상시 · 심사 보통 90~120일","amount":"AWS 크레딧 · 교원 한도 미설정, 학생 최대 $5,000","detail":"한국을 포함한 여러 국가의 연구자가 신규 연구나 공개 연구 도구 개발에 신청할 수 있습니다. 기존 연구의 일반 운영비는 제외합니다.","links":["https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/","https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/"],"support":["클라우드 크레딧"],"rounds":[],"note":"신청 후 통상 90~120일 심사합니다. GPU 사용 가능 여부는 서비스 조건을 확인하세요."},
+    {"kind":"컴퓨팅","title":"AWS Cloud Credit for Research","group":"rolling","deadline":"상시 · 심사 보통 90~120일","amount":"AWS 크레딧 · 교원 한도 미설정, 학생 최대 $5,000","detail":"한국을 포함한 여러 국가의 연구자가 신규 연구나 공개 연구 도구 개발에 신청할 수 있습니다. 기존 연구의 일반 운영비는 제외합니다.","links":["https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/","https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/"],"support":["클라우드 크레딧"],"rounds":[],"note":"신청 후 통상 90~120일 심사합니다. GPU 사용 가능 여부는 서비스 조건을 확인하세요.","region":"해외"},
     {"kind":"컴퓨팅","title":"Modal for Academics","group":"verify","deadline":"신청 안내 공개 · 기한 확인 필요","amount":"최대 $20,000 크레딧","detail":"학술 연구용 GPU와 서버리스 컴퓨팅 크레딧을 지원합니다. 신청 전 소속 기관과 국가별 이용 조건을 확인하세요.","links":["https://modal.com/academics"],"support":["원격 GPU","클라우드 크레딧"],"rounds":[],"note":"제출 기한과 결과 통보 시점은 미확인입니다.","region":"해외","method":["원격 GPU"]},
-    {"kind":"컴퓨팅","title":"Anthropic · AI for Science","group":"verify","deadline":"신청 안내 공개 · 기한 확인 필요","amount":"프로젝트당 최대 $50,000 크레딧","detail":"Claude를 활용한 과학 연구를 지원합니다. 기관의 동의가 필요한 경우 사전에 받아야 합니다. 무료 구독과 프로젝트별 크레딧의 신청 조건이 다릅니다.","links":["https://www.anthropic.com/news/expanding-support-for-scientists","https://www.anthropic.com/ai-for-science-program-rules"],"support":["API·서비스"],"rounds":[]},
-    {"kind":"컴퓨팅","title":"OpenAI · Researcher Access Program","group":"rolling","deadline":"3·6·9·12월 심사","amount":"API 크레딧 최대 $1,000 · 12개월","detail":"API 지원 국가의 연구자가 AI의 사회적 영향과 위험 완화, 책임 있는 배포를 연구할 때 신청할 수 있습니다. 크레딧 연장·갱신은 불가합니다.","links":["https://openai.com/form/researcher-access-program/"],"support":["API·서비스"],"rounds":[],"note":"분기별 심사 월과 결과 통보일은 다릅니다. 승인 통보 후 지급까지 4~6주가 걸릴 수 있습니다."},
+    {"kind":"컴퓨팅","title":"Anthropic · AI for Science","group":"verify","deadline":"신청 안내 공개 · 기한 확인 필요","amount":"프로젝트당 최대 $50,000 크레딧","detail":"Claude를 활용한 과학 연구를 지원합니다. 기관의 동의가 필요한 경우 사전에 받아야 합니다. 무료 구독과 프로젝트별 크레딧의 신청 조건이 다릅니다.","links":["https://www.anthropic.com/news/expanding-support-for-scientists","https://www.anthropic.com/ai-for-science-program-rules"],"support":["API·서비스"],"rounds":[],"region":"해외"},
+    {"kind":"컴퓨팅","title":"OpenAI · Researcher Access Program","group":"rolling","deadline":"3·6·9·12월 심사","amount":"API 크레딧 최대 $1,000 · 12개월","detail":"API 지원 국가의 연구자가 AI의 사회적 영향과 위험 완화, 책임 있는 배포를 연구할 때 신청할 수 있습니다. 크레딧 연장·갱신은 불가합니다.","links":["https://openai.com/form/researcher-access-program/"],"support":["API·서비스"],"rounds":[],"note":"분기별 심사 월과 결과 통보일은 다릅니다. 승인 통보 후 지급까지 4~6주가 걸릴 수 있습니다.","region":"해외"},
     {"kind":"컴퓨팅","title":"Google · TPU Research Cloud","group":"verify","deadline":"수시 관심 등록·초청","amount":"한시적 Cloud TPU 할당","detail":"누구나 관심 등록을 할 수 있습니다. 초청을 받은 연구자에게 일정 기간 Cloud TPU 사용량을 할당합니다. 국가별 이용 조건을 확인하세요.","links":["https://sites.research.google/trc/faq/","https://sites.research.google/trc/"],"support":["원격 TPU"],"rounds":[],"note":"관심 등록 후 초청 일정은 개별 안내합니다.","region":"해외","method":["원격 TPU"]},
-    {"kind":"컴퓨팅","title":"Google Cloud Research Credits","group":"verify","deadline":"신청 조건 확인 필요","amount":"최대 $5,000 크레딧","detail":"대학 연구자를 위한 클라우드 크레딧입니다. 소속 기관, 국가별 지원 범위와 재신청 조건을 확인하세요.","links":["https://cloud.google.com/edu/researchers"],"support":["클라우드 크레딧"],"rounds":[]},
-    {"kind":"개발 지원","title":"GitHub Secure Open Source Fund","group":"rolling","deadline":"상시 신청 · 기수별 선발","amount":"프로젝트당 $10,000 분할 지급 + Azure 크레딧 $10,000","detail":"활용 실적이 있는 오픈소스 프로젝트의 유지관리자 1~2명이 신청할 수 있습니다. 한국은 GitHub Sponsors 지원 지역입니다. 공개 라이선스와 운영 체계가 필요합니다.","links":["https://github.com/open-source/github-secure-open-source-fund","https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"],"support":["현금·연구비","클라우드 크레딧"],"rounds":[],"note":"상시 접수 후 기수별 선발 일정을 따릅니다."},
-    {"kind":"연구비","title":"EA Funds · Transformative AI Fund","group":"rolling","deadline":"상시 · 주제 제한","amount":"통상 $10,000~150,000","detail":"첨단 AI가 초래할 수 있는 대규모 위험을 줄이는 초기 연구와 신규 프로젝트가 주요 대상입니다. 해외 기관의 수령 조건은 별도 확인이 필요합니다.","links":["https://funds.effectivealtruism.org/funds/transformative-ai"],"support":["현금·연구비"],"rounds":[]},
-    {"kind":"산학","title":"현대자동차그룹 · 미래기술공모과제","group":"closed","deadline":"2025.11.24 종료 · 2026년 과제","amount":"6,000만 원 · 8개월","detail":"국내외 대학 전임 교원이 직접 제안하는 기술 타당성 검증 과제입니다. 자율주행 등 모빌리티 분야를 포함하며 후속 연구는 별도 심사를 거칩니다.","links":["https://research.uos.ac.kr/sites/default/files/2025-11/2026_%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9_%EB%AF%B8%EB%9E%98%EA%B8%B0%EC%88%A0%EA%B3%B5%EB%AA%A8%EA%B3%BC%EC%A0%9C_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf#page=1","https://oasis.hyundai-ngv.com"],"support":["현금·연구비"],"rounds":[["2025.11.03~11.24",11,"2025.12~2026.03 심사 후 개별 안내",null]]},
-    {"kind":"산학","title":"Samsung SAIT · Global Research Outreach","group":"closed","deadline":"2026.08.23 UTC 종료","amount":"1년 단위 · 금액 별도 확인","detail":"대학 교수·연구자 대상입니다. 2026년에는 피지컬 AI 컴퓨팅을 포함했습니다. 대학의 연구협약 수용이 필요하며 한국 기관 참여 조건은 주관사 확인이 필요합니다.","links":["https://semiconductor.samsung.com/sait/event/global-research-outreach/","https://download.semiconductor.samsung.com/resources/others/2025_GRO_Brochure.pdf#page=1"],"support":["현금·연구비"],"rounds":[["2026.06.22~08.23",8,"2026.11",11],["2025.06.23~08.29",8,"2025.11",11]],"note":"두 회차 모두 6월 접수 시작, 8월 마감, 11월 발표 일정입니다."},
-    {"kind":"연구비","title":"Amazon Research Awards · Robotics","group":"closed","deadline":"2026.05.13 종료","amount":"연구비 평균 $50,000 이하 + AWS 크레딧 평균 $50,000 이하","detail":"인간과 로봇이 공유하는 공간에서의 장기 물체 변화, 언어·제스처 이해, 자율주행, 조작과 월드모델 등을 다룹니다.","links":["https://www.amazon.science/research-awards/robotics-call-for-proposals-spring-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.03.25~05.13",5,"2026.08",8]]},
-    {"kind":"연구비","title":"Amazon Research Awards · Amazon 2030","group":"closed","deadline":"2026.05.13 종료","amount":"연구비 최대 $100,000 + AWS 크레딧 평균 $70,000 이하","detail":"로보틱스를 포함해 향후 3~5년 안에 기술적 파급력을 보일 수 있는 연구가 대상입니다. 시스템 규모가 커질 때 발생하는 문제를 다룹니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/amazon-2030-call-for-proposals-spring-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.03.25~05.13",5,"2026.08",8]]},
-    {"kind":"연구비","title":"Amazon Research Awards · On-Device Multimodal Perception","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $80,000 이하 + AWS 크레딧 평균 $40,000 이하","detail":"기기에서 실행하는 멀티모달 인지 기술과 효율적인 시각 인식이 주제입니다. 연구비와 AWS 크레딧의 금액 기준이 다릅니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/on-device-multimodal-perception-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.10.01~11.11",11,"2027.02 예정",2]]},
-    {"kind":"연구비","title":"Amazon Research Awards · Synthetic Data Generation","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $80,000 이하 + AWS 크레딧 평균 $40,000 이하","detail":"멀티모달 인지 모델의 학습과 평가에 필요한 합성 데이터를 생성하는 기술을 다룹니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/synthetic-data-generation-for-multimodal-perception-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.10.01~11.11",11,"2027.02 예정",2]]},
-    {"kind":"연구비","title":"Amazon Research Awards · AWS Agentic AI","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $70,000 이하 + AWS 크레딧 평균 $50,000 이하","detail":"다중 에이전트 협업, 행동 경로의 대규모 검증, 과학 연구를 위한 에이전트 활용 등이 주제입니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/aws-agentic-ai-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules","https://www.amazon.science/research-awards/call-for-proposals/aws-agentic-ai-call-for-proposals-fall-2025"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.10.01~11.11",11,"2027.02 예정",2],["2025.10.01~11.12",11,"2026.03",3]]},
-    {"kind":"인재 지원","title":"Microsoft Research Fellowship","group":"closed","deadline":"2025.12.16 종료 · 2026년 선발","amount":"한국 기관 기준 $17,000","detail":"한국이 대상 지역에 포함됩니다. 교원으로 지원할 때는 함께 연구할 박사과정 등 학생을 지정합니다. 지원금은 대학 또는 소속기관에 지급됩니다.","links":["https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/","https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/research-challenges/","https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/"],"support":["현금·연구비"],"rounds":[["2025.11.04~12.16 ET",12,"2026.02.27 통보",2]]},
-    {"kind":"인재 지원","title":"Google PhD Fellowship · East Asia","group":"closed","deadline":"2026 회차 종료","amount":"지역별 펠로십","detail":"동아시아 지역의 대학은 최대 3명까지 추천할 수 있습니다. 박사과정 교과 이수 요건과 연구 기간, 교내 추천 일정을 확인하세요.","links":["https://research.google/programs-and-events/phd-fellowship/"],"support":["장학·학생 연구비"],"rounds":[["2026.03.05~04.30",4,"2026.08.31까지 통보",8]],"note":"대외 발표는 10월 31일까지로 안내됐습니다."},
-    {"kind":"인재 지원","title":"NVIDIA Graduate Fellowship","group":"closed","deadline":"2026.10.30 종료 · 2027–28년 선발","amount":"최대 $60,000","detail":"가속 컴퓨팅 분야의 박사과정 연구를 지원합니다. 수혜 연도 전 여름에 대면 인턴십을 수행해야 합니다. 근무 지역과 취업 자격을 확인하세요.","links":["https://research.nvidia.com/graduate-fellowships","https://blogs.nvidia.com/blog/applications-open-graduate-fellowship-awards-2025/","https://blogs.nvidia.com/blog/graduate-fellowship-recipients-2026-2027/"],"support":["장학·학생 연구비"],"rounds":[["2026.09.30~10.30",10,"2027.01.15 예정",1],["2025.08.13~09.15",9,"2025.12.04 발표",12]],"note":"두 회차의 모집·발표 월이 달라졌습니다.","stats":[["2010년 · 과거 자료",268,10,"신청 → 선정","https://nvidianews.nvidia.com/_gallery/download_pdf/597a651aed6ae536c57b3751/#page=1"]]},
-    {"kind":"인재 지원","title":"Qualcomm Innovation Fellowship Korea","group":"closed","deadline":"2026 회차 종료","amount":"15편 각 400만 원 · 19편 각 100만 원","detail":"국내 지정 대학의 석·박사과정 학생 대상 논문 경연입니다. 자율주행과 엣지 AI 등이 주제였습니다. 차기 참여 대학 목록을 확인하세요.","links":["https://www.qualcomm.com/research/university-relations/innovation-fellowship/2026-south-korea","https://zdnet.co.kr/view/?no=20260701102155","https://biz.chosun.com/it-science/ict/2026/11/26/SAR5PG3YORGJXAT6CDURLP4M4Q/"],"support":["장학·학생 연구비"],"rounds":[["2026.07 공고~08.15",8,"2026.11.26 발표",11]],"note":"심사를 통과한 34편은 전체 지원 논문 수에 해당하지 않습니다."},
-    {"kind":"인재 지원","title":"Apple Scholars in AIML","group":"closed","deadline":"2026 수혜자 발표","amount":"박사과정 지원·멘토링","detail":"대학이 추천한 AI·머신러닝 분야 박사과정 학생에게 연구비와 멘토링을 제공합니다. 소속 대학의 추천 가능 여부를 확인하세요.","links":["https://machinelearning.apple.com/updates/apple-scholars-aiml-2026"],"support":["장학·학생 연구비"],"rounds":[["대학 추천 일정 미확인",null,"2026.04.21 발표",4]]},
+    {"kind":"컴퓨팅","title":"Google Cloud Research Credits","group":"verify","deadline":"신청 조건 확인 필요","amount":"최대 $5,000 크레딧","detail":"대학 연구자를 위한 클라우드 크레딧입니다. 소속 기관, 국가별 지원 범위와 재신청 조건을 확인하세요.","links":["https://cloud.google.com/edu/researchers"],"support":["클라우드 크레딧"],"rounds":[],"region":"해외"},
+    {"kind":"개발 지원","title":"GitHub Secure Open Source Fund","group":"rolling","deadline":"상시 신청 · 기수별 선발","amount":"프로젝트당 $10,000 분할 지급 + Azure 크레딧 $10,000","detail":"활용 실적이 있는 오픈소스 프로젝트의 유지관리자 1~2명이 신청할 수 있습니다. 한국은 GitHub Sponsors 지원 지역입니다. 공개 라이선스와 운영 체계가 필요합니다.","links":["https://github.com/open-source/github-secure-open-source-fund","https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"],"support":["현금·연구비","클라우드 크레딧"],"rounds":[],"note":"상시 접수 후 기수별 선발 일정을 따릅니다.","region":"해외"},
+    {"kind":"연구비","title":"EA Funds · Transformative AI Fund","group":"rolling","deadline":"상시 · 주제 제한","amount":"통상 $10,000~150,000","detail":"첨단 AI가 초래할 수 있는 대규모 위험을 줄이는 초기 연구와 신규 프로젝트가 주요 대상입니다. 해외 기관의 수령 조건은 별도 확인이 필요합니다.","links":["https://funds.effectivealtruism.org/funds/transformative-ai"],"support":["현금·연구비"],"rounds":[],"region":"해외"},
+    {"kind":"산학","title":"현대자동차그룹 · 미래기술공모과제","group":"closed","deadline":"2025.11.24 종료 · 2026년 과제","amount":"6,000만 원 · 8개월","detail":"국내외 대학 전임 교원이 직접 제안하는 기술 타당성 검증 과제입니다. 자율주행 등 모빌리티 분야를 포함하며 후속 연구는 별도 심사를 거칩니다.","links":["https://research.uos.ac.kr/sites/default/files/2025-11/2026_%ED%98%84%EB%8C%80%EC%B0%A8%EA%B7%B8%EB%A3%B9_%EB%AF%B8%EB%9E%98%EA%B8%B0%EC%88%A0%EA%B3%B5%EB%AA%A8%EA%B3%BC%EC%A0%9C_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf#page=1","https://oasis.hyundai-ngv.com"],"support":["현금·연구비"],"rounds":[["2025.11.03~11.24",11,"2025.12~2026.03 심사 후 개별 안내",null]],"region":"국내"},
+    {"kind":"산학","title":"Samsung SAIT · Global Research Outreach","group":"closed","deadline":"2026.08.23 UTC 종료","amount":"1년 단위 · 금액 별도 확인","detail":"대학 교수·연구자 대상입니다. 2026년에는 피지컬 AI 컴퓨팅을 포함했습니다. 대학의 연구협약 수용이 필요하며 한국 기관 참여 조건은 주관사 확인이 필요합니다.","links":["https://semiconductor.samsung.com/sait/event/global-research-outreach/","https://download.semiconductor.samsung.com/resources/others/2025_GRO_Brochure.pdf#page=1"],"support":["현금·연구비"],"rounds":[["2026.06.22~08.23",8,"2026.11",11],["2025.06.23~08.29",8,"2025.11",11]],"note":"두 회차 모두 6월 접수 시작, 8월 마감, 11월 발표 일정입니다.","region":"해외"},
+    {"kind":"연구비","title":"Amazon Research Awards · Robotics","group":"closed","deadline":"2026.05.13 종료","amount":"연구비 평균 $50,000 이하 + AWS 크레딧 평균 $50,000 이하","detail":"인간과 로봇이 공유하는 공간에서의 장기 물체 변화, 언어·제스처 이해, 자율주행, 조작과 월드모델 등을 다룹니다.","links":["https://www.amazon.science/research-awards/robotics-call-for-proposals-spring-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.03.25~05.13",5,"2026.08",8]],"region":"해외"},
+    {"kind":"연구비","title":"Amazon Research Awards · Amazon 2030","group":"closed","deadline":"2026.05.13 종료","amount":"연구비 최대 $100,000 + AWS 크레딧 평균 $70,000 이하","detail":"로보틱스를 포함해 향후 3~5년 안에 기술적 파급력을 보일 수 있는 연구가 대상입니다. 시스템 규모가 커질 때 발생하는 문제를 다룹니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/amazon-2030-call-for-proposals-spring-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.03.25~05.13",5,"2026.08",8]],"region":"해외"},
+    {"kind":"연구비","title":"Amazon Research Awards · On-Device Multimodal Perception","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $80,000 이하 + AWS 크레딧 평균 $40,000 이하","detail":"기기에서 실행하는 멀티모달 인지 기술과 효율적인 시각 인식이 주제입니다. 연구비와 AWS 크레딧의 금액 기준이 다릅니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/on-device-multimodal-perception-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.10.01~11.11",11,"2027.02 예정",2]],"region":"해외"},
+    {"kind":"연구비","title":"Amazon Research Awards · Synthetic Data Generation","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $80,000 이하 + AWS 크레딧 평균 $40,000 이하","detail":"멀티모달 인지 모델의 학습과 평가에 필요한 합성 데이터를 생성하는 기술을 다룹니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/synthetic-data-generation-for-multimodal-perception-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.10.01~11.11",11,"2027.02 예정",2]],"region":"해외"},
+    {"kind":"연구비","title":"Amazon Research Awards · AWS Agentic AI","group":"closed","deadline":"2026.11.11 종료","amount":"연구비 평균 $70,000 이하 + AWS 크레딧 평균 $50,000 이하","detail":"다중 에이전트 협업, 행동 경로의 대규모 검증, 과학 연구를 위한 에이전트 활용 등이 주제입니다.","links":["https://www.amazon.science/research-awards/call-for-proposals/aws-agentic-ai-call-for-proposals-fall-2026","https://www.amazon.science/research-awards/program-rules","https://www.amazon.science/research-awards/call-for-proposals/aws-agentic-ai-call-for-proposals-fall-2025"],"terms":"같은 공모 기간에 연구책임자 한 명당 제안서 한 건만 제출할 수 있습니다.","support":["현금·연구비","클라우드 크레딧"],"rounds":[["2026.10.01~11.11",11,"2027.02 예정",2],["2025.10.01~11.12",11,"2026.03",3]],"region":"해외"},
+    {"kind":"인재 지원","title":"Microsoft Research Fellowship","group":"closed","deadline":"2025.12.16 종료 · 2026년 선발","amount":"한국 기관 기준 $17,000","detail":"한국이 대상 지역에 포함됩니다. 교원으로 지원할 때는 함께 연구할 박사과정 등 학생을 지정합니다. 지원금은 대학 또는 소속기관에 지급됩니다.","links":["https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/","https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/research-challenges/","https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/"],"support":["현금·연구비"],"rounds":[["2025.11.04~12.16 ET",12,"2026.02.27 통보",2]],"region":"해외"},
+    {"kind":"인재 지원","title":"Google PhD Fellowship · East Asia","group":"closed","deadline":"2026 회차 종료","amount":"지역별 펠로십","detail":"동아시아 지역의 대학은 최대 3명까지 추천할 수 있습니다. 박사과정 교과 이수 요건과 연구 기간, 교내 추천 일정을 확인하세요.","links":["https://research.google/programs-and-events/phd-fellowship/"],"support":["장학·학생 연구비"],"rounds":[["2026.03.05~04.30",4,"2026.08.31까지 통보",8]],"note":"대외 발표는 10월 31일까지로 안내됐습니다.","region":"해외"},
+    {"kind":"인재 지원","title":"NVIDIA Graduate Fellowship","group":"closed","deadline":"2026.10.30 종료 · 2027–28년 선발","amount":"최대 $60,000","detail":"가속 컴퓨팅 분야의 박사과정 연구를 지원합니다. 수혜 연도 전 여름에 대면 인턴십을 수행해야 합니다. 근무 지역과 취업 자격을 확인하세요.","links":["https://research.nvidia.com/graduate-fellowships","https://blogs.nvidia.com/blog/applications-open-graduate-fellowship-awards-2025/","https://blogs.nvidia.com/blog/graduate-fellowship-recipients-2026-2027/"],"support":["장학·학생 연구비"],"rounds":[["2026.09.30~10.30",10,"2027.01.15 예정",1],["2025.08.13~09.15",9,"2025.12.04 발표",12]],"note":"두 회차의 모집·발표 월이 달라졌습니다.","stats":[["2010년 · 과거 자료",268,10,"신청 → 선정","https://nvidianews.nvidia.com/_gallery/download_pdf/597a651aed6ae536c57b3751/#page=1"]],"region":"해외"},
+    {"kind":"인재 지원","title":"Qualcomm Innovation Fellowship Korea","group":"closed","deadline":"2026 회차 종료","amount":"15편 각 400만 원 · 19편 각 100만 원","detail":"국내 지정 대학의 석·박사과정 학생 대상 논문 경연입니다. 자율주행과 엣지 AI 등이 주제였습니다. 차기 참여 대학 목록을 확인하세요.","links":["https://www.qualcomm.com/research/university-relations/innovation-fellowship/2026-south-korea","https://zdnet.co.kr/view/?no=20260701102155","https://biz.chosun.com/it-science/ict/2026/11/26/SAR5PG3YORGJXAT6CDURLP4M4Q/"],"support":["장학·학생 연구비"],"rounds":[["2026.07 공고~08.15",8,"2026.11.26 발표",11]],"note":"심사를 통과한 34편은 전체 지원 논문 수에 해당하지 않습니다.","region":"국내"},
+    {"kind":"인재 지원","title":"Apple Scholars in AIML","group":"closed","deadline":"2026 수혜자 발표","amount":"박사과정 지원·멘토링","detail":"대학이 추천한 AI·머신러닝 분야 박사과정 학생에게 연구비와 멘토링을 제공합니다. 소속 대학의 추천 가능 여부를 확인하세요.","links":["https://machinelearning.apple.com/updates/apple-scholars-aiml-2026"],"support":["장학·학생 연구비"],"rounds":[["대학 추천 일정 미확인",null,"2026.04.21 발표",4]],"region":"해외"},
     {"kind":"경진대회","title":"현대모비스 · MOBIS Robotics Challenge","group":"closed","deadline":"2026.12.04 종료 · 2027년 대회","amount":"제작 키트·멘토링 + 총상금 4,500만 원","detail":"국내 대학·대학원 재학생과 졸업예정자를 대상으로 액추에이터를 이용한 그리퍼 설계와 제작을 지원합니다.","links":["https://www.mobis-robotics-challenge.com/web/overview","https://www.mobis-robotics-challenge.com/web/board_view/142?board=notice","https://mobis-robotics-challenge.com/web/board_view/354?board=notice","https://www.mobis-robotics-challenge.com/web/prize"],"support":["장비·키트","상금"],"rounds":[["2026.11.09~12.04",12,"2026.12.17~21 예선 결과",null]],"note":"예선 발표는 최종 수상 월 집계에서 제외합니다.","region":"국내","method":["로봇 장비 지원"],"cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"국내 대회"},
     {"kind":"경진대회","title":"KSME–LG 퓨처 홈테크 챌린지","group":"closed","deadline":"2026.08.12 접수 종료","amount":"대상 1,600만 원 · 상금","detail":"교수 또는 선임연구원급 이상을 포함한 팀이 대상입니다. 홈로봇과 공간 인지 등 가전 기술을 다룹니다. 공모전 재게시 자료 기준입니다.","links":["https://gcontest.co.kr/front/m/comp/view/36129"],"support":["상금"],"rounds":[["2026.07.07~08.12",8,"2026.10.20 수상 통보",10]],"note":"서류 결과 9월 8일, 시상식 11월 12일로 공지됐습니다.","region":"국내","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"국내 대회"},
-    {"kind":"개발 지원","title":"Epic MegaGrants","group":"closed","deadline":"2026.09.04 종료 · 2차","amount":"프로젝트별 지원","detail":"Unreal Engine 기반 공개 도구와 실시간 3D 프로젝트 등을 지원합니다. 후속 공모에서 연구용 시뮬레이터의 지원 조건을 확인하세요.","links":["https://www.unrealengine.com/megagrants?lang=en-US"],"support":["현금·연구비"],"rounds":[["2026.06.29~09.04",9,"2026.12.07~11",12],["2026.01.12~03.20",3,"2026.06.15~19",6]]},
-    {"kind":"연구비","title":"Google DeepMind 등 · Multi-Agent AI Safety","group":"closed","deadline":"2026.08.08 종료","amount":"민간·공공 공동 공모","detail":"민간재단·기업·공공기관이 공동으로 참여한 공모입니다. 다중 에이전트의 상호작용과 집단적 위험 관리가 주제입니다.","links":["https://deepmind.google/blog/investing-in-multi-agent-ai-safety-research/"],"support":["현금·연구비"],"rounds":[["2026.06.11 공고~08.08",8,"2026년 가을",null]]},
-    {"kind":"연구비","title":"Foresight Institute · AI for Science & Safety Nodes","group":"closed","deadline":"2026.10.31 PDT 종료","amount":"통상 $30,000~100,000","detail":"과학 연구와 AI 안전을 위한 기술을 주제별로 지원합니다. 세부 분야마다 신청 요건과 지원 범위가 다릅니다.","links":["https://foresight.org/grants/ai-science-safety-nodes-rfp/"],"support":["현금·연구비"],"rounds":[["2026.10.31 마감",10,"약 3개월 심사",null]]},
-    {"kind":"연구비","title":"Cooperative AI Foundation · Sandboxes and Testbeds","group":"verify","deadline":"연구 의제 공개 · 접수 미확인","amount":"공모별 확인","detail":"장기 기억과 통신 제약을 갖는 다중 에이전트 실험 환경을 연구 의제로 제시했습니다. 별도의 접수 일정과 지원 자격은 확인이 필요합니다.","links":["https://www.cooperativeai.com/grant-research-areas/sandboxes-and-testbeds"],"support":["형태 미확인"],"rounds":[]},
+    {"kind":"개발 지원","title":"Epic MegaGrants","group":"closed","deadline":"2026.09.04 종료 · 2차","amount":"프로젝트별 지원","detail":"Unreal Engine 기반 공개 도구와 실시간 3D 프로젝트 등을 지원합니다. 후속 공모에서 연구용 시뮬레이터의 지원 조건을 확인하세요.","links":["https://www.unrealengine.com/megagrants?lang=en-US"],"support":["현금·연구비"],"rounds":[["2026.06.29~09.04",9,"2026.12.07~11",12],["2026.01.12~03.20",3,"2026.06.15~19",6]],"region":"해외"},
+    {"kind":"연구비","title":"Google DeepMind 등 · Multi-Agent AI Safety","group":"closed","deadline":"2026.08.08 종료","amount":"민간·공공 공동 공모","detail":"민간재단·기업·공공기관이 공동으로 참여한 공모입니다. 다중 에이전트의 상호작용과 집단적 위험 관리가 주제입니다.","links":["https://deepmind.google/blog/investing-in-multi-agent-ai-safety-research/"],"support":["현금·연구비"],"rounds":[["2026.06.11 공고~08.08",8,"2026년 가을",null]],"region":"해외"},
+    {"kind":"연구비","title":"Foresight Institute · AI for Science & Safety Nodes","group":"closed","deadline":"2026.10.31 PDT 종료","amount":"통상 $30,000~100,000","detail":"과학 연구와 AI 안전을 위한 기술을 주제별로 지원합니다. 세부 분야마다 신청 요건과 지원 범위가 다릅니다.","links":["https://foresight.org/grants/ai-science-safety-nodes-rfp/"],"support":["현금·연구비"],"rounds":[["2026.10.31 마감",10,"약 3개월 심사",null]],"region":"해외"},
+    {"kind":"연구비","title":"Cooperative AI Foundation · Sandboxes and Testbeds","group":"verify","deadline":"연구 의제 공개 · 접수 미확인","amount":"공모별 확인","detail":"장기 기억과 통신 제약을 갖는 다중 에이전트 실험 환경을 연구 의제로 제시했습니다. 별도의 접수 일정과 지원 자격은 확인이 필요합니다.","links":["https://www.cooperativeai.com/grant-research-areas/sandboxes-and-testbeds"],"support":["형태 미확인"],"rounds":[],"region":"해외"},
     {"kind":"컴퓨팅","title":"NVIDIA Academic Grant Program","group":"closed","deadline":"영문 안내 기준 신규 접수 중단","amount":"RTX PRO 6000 최대 8장 또는 H100 최대 30,000시간","detail":"한국어 안내의 시뮬레이션·모델링 분야 기준입니다. 실물 GPU와 원격 GPU 시간 중 지원 방식은 트랙별로 다릅니다.","links":["https://www.nvidia.com/en-eu/industries/higher-education-research/academic-grant-program/","https://www.nvidia.com/ko-kr/industries/higher-education-research/academic-grant-program/","https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/"],"support":["GPU 실물","원격 GPU"],"rounds":[],"note":"한국어 안내에 지원 유형이 남아 있으나 미국·유럽 페이지에서 신규 접수 중단을 명시합니다. 재개 여부를 확인하세요.","region":"해외","method":["GPU 실물 지원","원격 GPU"]},
-    {"kind":"연구비","title":"Cisco Research Gifts","group":"verify","deadline":"관련 주제 대기","amount":"통상 1년","detail":"미국 외 기관은 비영리 동등성 증명이 필요합니다. 확인일 기준 공개 모집 주제에서 로봇·AI 연구에 직접 맞는 과제를 확인하지 못했습니다.","links":["https://research.cisco.com/open-rfps","https://research.cisco.com/research-funding"],"support":["현금·연구비"],"rounds":[]},
-    {"kind":"연구비","title":"Google Academic Research Awards","group":"limited","deadline":"2026년 공모 분야 제한","amount":"대상 외","detail":"확인한 2026년 공모는 양자컴퓨팅 중심입니다. 로보틱스 연구 주제가 포함되는지 회차별로 확인하세요.","links":["https://research.google/programs-and-events/google-academic-research-awards/"],"support":["현금·연구비"],"rounds":[]},
-    {"kind":"연구비","title":"Sony Research Award Program","group":"limited","deadline":"2026년 대상 국가 제한","amount":"Faculty Innovation 최대 $100,000 · Focused 최대 $150,000","detail":"미국·캐나다·인도와 일부 유럽 국가의 대학을 대상으로 합니다. 2026년 지원 국가 목록에 한국은 포함되지 않았습니다.","links":["https://www.sony.com/en/SonyInfo/research-award-program/"],"support":["현금·연구비"],"rounds":[["2026.07.15~09.15",9,"결과 일정 미확인",null]]},
+    {"kind":"연구비","title":"Cisco Research Gifts","group":"verify","deadline":"관련 주제 대기","amount":"통상 1년","detail":"미국 외 기관은 비영리 동등성 증명이 필요합니다. 확인일 기준 공개 모집 주제에서 로봇·AI 연구에 직접 맞는 과제를 확인하지 못했습니다.","links":["https://research.cisco.com/open-rfps","https://research.cisco.com/research-funding"],"support":["현금·연구비"],"rounds":[],"region":"해외"},
+    {"kind":"연구비","title":"Google Academic Research Awards","group":"limited","deadline":"2026년 공모 분야 제한","amount":"대상 외","detail":"확인한 2026년 공모는 양자컴퓨팅 중심입니다. 로보틱스 연구 주제가 포함되는지 회차별로 확인하세요.","links":["https://research.google/programs-and-events/google-academic-research-awards/"],"support":["현금·연구비"],"rounds":[],"region":"해외"},
+    {"kind":"연구비","title":"Sony Research Award Program","group":"limited","deadline":"2026년 대상 국가 제한","amount":"Faculty Innovation 최대 $100,000 · Focused 최대 $150,000","detail":"미국·캐나다·인도와 일부 유럽 국가의 대학을 대상으로 합니다. 2026년 지원 국가 목록에 한국은 포함되지 않았습니다.","links":["https://www.sony.com/en/SonyInfo/research-award-program/"],"support":["현금·연구비"],"rounds":[["2026.07.15~09.15",9,"결과 일정 미확인",null]],"region":"해외"},
     {"kind":"산학","title":"Honda Research Institute USA · University Projects","group":"limited","deadline":"2026 미국 대학 대상","amount":"대상 외","detail":"사람 중심의 로봇 조작 연구를 위한 미국 대학 연구팀 대상 공모입니다. 국내 대학 단독 신청은 대상에 포함되지 않습니다.","links":["https://usa.honda-ri.com/job-position-detail/-/asset_publisher/SgMsVAEFxU9G/content/join-our-research-call-for-university-projects-2026"],"support":["장비 이용"],"rounds":[],"note":"연구 장비·소프트웨어 이용 조건은 주관기관 공고를 확인하세요.","region":"해외","method":["로봇 장비 지원"]},
-    {"kind":"연구비","title":"포스코청암재단 · 포스코사이언스펠로십","group":"limited","deadline":"2026년 공모 분야 제한","amount":"18기 2년간 1억 원","detail":"2026년 발표한 7개 분야에 로봇·AI 전공이 독립된 지원 분야로 포함되지 않았습니다.","links":["https://www.postf.org/news/press/view.do/2001325?fnSeq=914&p=1","https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%B2%AD%EC%95%94%EC%9E%AC%EB%8B%A8-%EC%A0%9C18%EA%B8%B0-%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%82%AC%EC%9D%B4%EC%96%B8%EC%8A%A4%ED%8E%A0%EB%A1%9C%EC%8B%AD-%EB%AA%A8%EC%A7%91/"],"support":["현금·연구비"],"rounds":[["2026.03.20~05.31",5,"2026.09 예정 공지",9]],"note":"18기 모집 공고의 일정입니다. 경쟁률 자료는 16·17기 기준입니다.","stats":[["17기",440,30,"지원자 → 선정자","https://www.postf.org/news/press/view.do/2001018?fnSeq=986"],["16기",407,30,"지원자 → 선정자","https://www.postf.org/news/press/view.do/200903?fnSeq=1000"]]},
-    {"kind":"연구비","title":"LG연암문화재단 · 연암국제공동연구","group":"limited","deadline":"사업 종료 공지","amount":"대상 외","detail":"재단이 사업 종료를 공지했습니다. 과거 대학 모집 안내를 참고할 때 공지 시점을 확인하세요.","links":["https://foundation.lg.or.kr/%EC%97%B0%EC%95%94%EA%B5%AD%EC%A0%9C%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC-%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85-%EC%A2%85%EB%A3%8C%EC%95%88%EB%82%B4/"],"support":["현금·연구비"],"rounds":[],"note":"과거 사업 기준입니다."},
+    {"kind":"연구비","title":"포스코청암재단 · 포스코사이언스펠로십","group":"limited","deadline":"2026년 공모 분야 제한","amount":"18기 2년간 1억 원","detail":"2026년 발표한 7개 분야에 로봇·AI 전공이 독립된 지원 분야로 포함되지 않았습니다.","links":["https://www.postf.org/news/press/view.do/2001325?fnSeq=914&p=1","https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%B2%AD%EC%95%94%EC%9E%AC%EB%8B%A8-%EC%A0%9C18%EA%B8%B0-%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%82%AC%EC%9D%B4%EC%96%B8%EC%8A%A4%ED%8E%A0%EB%A1%9C%EC%8B%AD-%EB%AA%A8%EC%A7%91/"],"support":["현금·연구비"],"rounds":[["2026.03.20~05.31",5,"2026.09 예정 공지",9]],"note":"18기 모집 공고의 일정입니다. 경쟁률 자료는 16·17기 기준입니다.","stats":[["17기",440,30,"지원자 → 선정자","https://www.postf.org/news/press/view.do/2001018?fnSeq=986"],["16기",407,30,"지원자 → 선정자","https://www.postf.org/news/press/view.do/200903?fnSeq=1000"]],"region":"국내"},
+    {"kind":"연구비","title":"LG연암문화재단 · 연암국제공동연구","group":"limited","deadline":"사업 종료 공지","amount":"대상 외","detail":"재단이 사업 종료를 공지했습니다. 과거 대학 모집 안내를 참고할 때 공지 시점을 확인하세요.","links":["https://foundation.lg.or.kr/%EC%97%B0%EC%95%94%EA%B5%AD%EC%A0%9C%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC-%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85-%EC%A2%85%EB%A3%8C%EC%95%88%EB%82%B4/"],"support":["현금·연구비"],"rounds":[],"note":"과거 사업 기준입니다.","region":"국내"},
     {"kind":"컴퓨팅","title":"AMD University Program · Donation Program","group":"verify","deadline":"AUP 등록 후 신청 · 접수 조건 확인","amount":"하드웨어 기증·소프트웨어 라이선스","detail":"대학의 비상업적 교육·연구용입니다. 신청 가능한 보드·장비 목록을 확인하세요. 특정 GPU 지급이 보장되지는 않습니다.","links":["https://www.amd.com/en/corporate/university-program/donation-program.html"],"support":["장비·키트","소프트웨어"],"rounds":[],"note":"첫 회신 목표는 1~2주입니다. 최종 승인 시점은 미확인입니다.","region":"해외","method":["장비 기증"]},
     {"kind":"경진대회","title":"CJ대한통운 · 미래기술챌린지","group":"closed","deadline":"2026.06.19 종료","amount":"대상 2팀 · 팀당 1,000만 원","detail":"대학·대학원생 팀이 물류 현장의 문제를 풉니다. 로봇 비전과 팔레타이징 등 과제는 해마다 달라집니다.","links":["https://www.cjlogistics.com/ko/newsroom/news/NR_00001351","https://www.cjlogistics.com/ko/newsroom/news/NR_00001250"],"support":["상금"],"rounds":[["2026.05.26~06.19",6,"2026.08 시상",8],["2025.05.26~06.20",6,"7.21 경진 시작",null]],"note":"두 해 모두 5월에 모집을 시작해 6월에 마감했습니다. 2026년 7월 20일은 리더보드 시작일입니다.","stats":[["2026년",208,2,"참가팀 → 대상팀","https://cjlogistics.com/ko/newsroom/news/NR_00001374"]],"region":"국내","cDomain":"피지컬 AI·Embodied AI","cMode":"데이터·알고리즘·해커톤","cHost":"국내 대회"},
-    {"kind":"인재 지원","title":"Cooperative AI PhD Fellowship","group":"closed","deadline":"2026.12.20 23:59 AoE 종료 · 2027년 선발","amount":"연간 학회·컴퓨팅 $7,000 + 복지·생산성 $600","detail":"다중 에이전트의 협력과 안전을 연구하는 전 세계 공인 대학 박사과정 재학생과 입학 예정자 대상입니다. 소규모 장비 지원도 있습니다. 등록금과 생활비는 제외됩니다.","links":["https://www.cooperativeai.com/phd-fellowship/2027","https://www.cooperativeai.com/phd-fellowship/2026"],"support":["장학·학생 연구비"],"rounds":[["2026.12.20 마감",12,"2027.01까지",1],["2025.11.16 마감",11,"2026.01",1]],"stats":[["2026년",240,14,"신청 → 선정","https://www.cooperativeai.com/post/announcing-the-2026-cooperative-ai-phd-fellows"]]},
+    {"kind":"인재 지원","title":"Cooperative AI PhD Fellowship","group":"closed","deadline":"2026.12.20 23:59 AoE 종료 · 2027년 선발","amount":"연간 학회·컴퓨팅 $7,000 + 복지·생산성 $600","detail":"다중 에이전트의 협력과 안전을 연구하는 전 세계 공인 대학 박사과정 재학생과 입학 예정자 대상입니다. 소규모 장비 지원도 있습니다. 등록금과 생활비는 제외됩니다.","links":["https://www.cooperativeai.com/phd-fellowship/2027","https://www.cooperativeai.com/phd-fellowship/2026"],"support":["장학·학생 연구비"],"rounds":[["2026.12.20 마감",12,"2027.01까지",1],["2025.11.16 마감",11,"2026.01",1]],"stats":[["2026년",240,14,"신청 → 선정","https://www.cooperativeai.com/post/announcing-the-2026-cooperative-ai-phd-fellows"]],"region":"해외"},
     {"kind":"공동 활용","title":"KIT · KUKA Robot Learning Lab","group":"verify","deadline":"운영 상태 확인 필요","amount":"로봇팔 원격 코드 실행 · 로그와 영상","detail":"학생과 연구자가 온라인으로 실물 로봇에 프로그램을 실행하는 독일 KIT 실험실입니다. 실험 영상과 데이터를 확인할 수 있습니다.","support":["장비 이용"],"rounds":[],"links":["https://rll.ipr.iar.kit.edu/","https://rll-doc.ipr.iar.kit.edu/about.html"],"region":"해외","method":["로봇 원격 실험"],"external":"공공·대학","terms":"확인 시 홈페이지에는 온라인 로봇 0대로 표시됐습니다. 실험 접수와 가동 여부를 먼저 확인하세요."},
     {"kind":"경진대회","title":"KUKA Innovation Award · Circular Packaging 2026","group":"closed","deadline":"2025년 8월 말 접수 종료","amount":"결선팀에 KUKA 로봇 무상 사용 · 우승 €20,000","detail":"전 세계 연구팀의 순환 포장 자동화 아이디어를 받았습니다. 결선팀은 KUKA 로봇을 사용해 구현하고 3D 비전 시스템, 소프트웨어와 전문가 지도를 활용할 수 있었습니다.","support":["장비 이용","상금"],"rounds":[["2025.07 공고~08 말",8,"2026.05 interpack 현장 심사",5]],"links":["https://www.kuka.com/en-us/company/press/news/2025/07/kuka-innovation-award-2026","https://www.kuka.com/en-us/future-production/innovation-and-research/kuka-innovation-award/kuka-innovation-award-2026","https://www.kuka.com/future-production/research-and-development/kuka-innovation-award"],"region":"해외","method":["로봇 대여·기간 사용"],"terms":"제공 장비의 소유권 이전은 확인되지 않았습니다. 다음 회차의 주제와 모델을 확인하세요.","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"글로벌 빅테크·플랫폼"},
     {"kind":"개발 지원","title":"Clearpath Robotics · PartnerBot A300 Edition","group":"closed","deadline":"2024.12.20 접수 종료","amount":"Husky A300 스타터 키트 3세트·A300 AMP 1대 등","detail":"학술·개발자 부문에서 실외 자율주행 연구용 이동로봇을 제공한 회차입니다. 일부 수혜자는 플랫폼·센서·부품 구매 할인을 받았습니다.","support":["장비·키트"],"rounds":[["2024.11.06 공고~12.20",12,"2025.01.15 선정 발표",1]],"links":["https://clearpathrobotics.com/blog/2024/11/clearpath-announces-partnerbot-grant-program-2024/","https://clearpathrobotics.com/blog/2025/01/winners-of-the-2024-partnerbot-grant-program-announced/"],"region":"해외","method":["로봇 실물 지급","구매 할인"],"note":"공고에 적힌 전체 수량입니다. 후속 공모는 별도 확인이 필요합니다."},
@@ -3363,11 +3434,11 @@ const FUNDING_ENTRIES = [
     {"kind":"경진대회","title":"RoboNation · RoboSub 2027 (30th Annual AUV Competition)","group":"dated","until":"2027-04-01","deadline":"2027.04.01 팀 등록 마감 · 본선 2027.08.10~15","amount":"자율수중로봇(AUV) 국제 학생 대회 · 부문별 상금","detail":"RoboNation이 30회째 개최하는 세계 대표 자율수중로봇(AUV) 대회입니다(미국 캘리포니아 어바인). 수중 게이트 통과, 음향 비컨(핑거) 위치 추정, 수중 비전·조작 임무를 수행합니다. 전일제 학생 75% 이상, 최소 3인 팀.","support":["상금"],"rounds":[["2026.12.01~2027.04.01 등록",4,"2027.08.10~15 현장 본선",8]],"links":["https://robosub.org/programs/2027/","https://robosub.org/"],"region":"해외","external":"학회·국제대회","cDomain":"드론·우주·필드로봇","cMode":"현장 실물 로봇","cHost":"국제 로봇 대회·우주기관","note":"문서·영상 제출 마감 2027.06.23. 팀 등록비 $1,750."},
     {"kind":"경진대회","title":"GoAERO Prize (HeroX · NASA / RTX 등 파트너)","group":"dated","until":"2027-05-03","deadline":"2027.05.03 Fly-Off 예선 통과 마감 · 결선 2027.06.03~05","amount":"총상금 $2,000,000+ (종합 1위 $1M · 미션별 $150k×3 · 자율비행상 $100k · RTX상 $100k)","detail":"NASA·RTX·Lockheed Martin·Honeywell 등이 파트너로 참여하는 글로벌 자율 응급구조 비행체(Emergency Response Flyer) 경진대회입니다. Stage 1·2 미참가 팀도 2027.05.03까지 실물 비행 검증을 통과하면 NASA Ames 결선에 직행할 수 있습니다.","support":["상금"],"rounds":[["2026.06.05~2027.05.03 Fly-Off 예선",5,"2027.06.03~05 NASA Ames 결선",6]],"links":["https://www.herox.com/goaero"],"region":"해외","cDomain":"드론·우주·필드로봇","cMode":"현장 실물 로봇","cHost":"국제 로봇 대회·우주기관","terms":"125lb 마네킹 탑재 가능한 대형 기체 제작·항공안전 인증·미국 운송이 필요해 대규모 산학·국제 컨소시엄형에 적합합니다."},
     {"kind":"경진대회","title":"Kaggle · Squares in Squares (Optimal Square Packing)","group":"dated","until":"2027-07-11","end":"2027-07-12T08:59:00+09:00","deadline":"2027.07.11 UTC 참가 마감 · 최종 07.18 UTC","amount":"총상금 $50,000 (3개월·6개월 마일스톤 각 $5,000 포함)","detail":"N개의 단위 정사각형을 감싸는 최소 정사각형을 찾는 9개월 장기 기하 최적화 Kaggle 대회입니다. 2027.01.17과 2027.04.18 중간 컷오프 시점 1위에게 각각 $5,000 마일스톤 상금을 지급합니다.","support":["상금"],"rounds":[["2026.10.21~2027.07.11 UTC 참가 마감",7,"2027.07.18 UTC 최종 마감",7]],"links":["https://www.kaggle.com/competitions/squares-in-squares/overview"],"region":"해외","cDomain":"AI 에이전트·추론·최적화","cMode":"데이터·알고리즘·해커톤","cHost":"글로벌 빅테크·플랫폼"},
-    {"kind":"경진대회","title":"ICRA 2027 서울 · 제12회 Robotic Grasping and Manipulation Competition (RGMC)","group":"rolling","deadline":"참가 신청 접수 중(매주 롤링 심사) · 본선 2027.05.24~28 서울 COEX","amount":"ICRA 2027 공식 경진대회 시상 · 5개 매니퓰레이션 트랙","detail":"ICRA 2027(서울 COEX) 공식 COMP 3. 미지의 물체·혼잡 환경 자율 파지·조작을 평가하며 Pick-in-Clutter, Human-to-Robot Handovers, Cloud, Mobile Manipulation, Simulation-Sorting 등 5개 트랙으로 운영됩니다. 국내 연구실이 해외 운송 부담 없이 참가하기 최적입니다.","support":["여비·학회"],"rounds":[["롤링 접수 중",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/","https://corsmal.github.io/events/rgmc/icra2027/"],"region":"국내","external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"하이브리드(시뮬→실기)","cHost":"학회 공식","note":"70개 이상 팀이 관심 표명. 트랙별 세부 마감과 상금·후원 내역은 RGMC 공식 페이지를 확인하세요."},
+    {"kind":"경진대회","title":"ICRA 2027 서울 · 제12회 Robotic Grasping and Manipulation Competition (RGMC)","group":"rolling","deadline":"참가 신청 접수 중(매주 롤링 심사) · 본선 2027.05.24~28 서울 COEX","amount":"ICRA 2027 공식 경진대회 시상 · 5개 매니퓰레이션 트랙","detail":"ICRA 2027(서울 COEX) 공식 COMP 3. 미지의 물체·혼잡 환경 자율 파지·조작을 평가하며 Pick-in-Clutter, Human-to-Robot Handovers, Cloud, Mobile Manipulation, Simulation-Sorting 등 5개 트랙으로 운영됩니다. 국내 연구실이 해외 운송 부담 없이 참가하기 최적입니다.","support":["여비·학회"],"rounds":[["롤링 접수 중",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/","https://corsmal.github.io/events/rgmc/icra2027/"],"region":"해외","external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"하이브리드(시뮬→실기)","cHost":"학회 공식","note":"70개 이상 팀이 관심 표명. 트랙별 세부 마감과 상금·후원 내역은 RGMC 공식 페이지를 확인하세요."},
     {"kind":"경진대회","title":"RoboNation · SUAS 2027 (Student Unmanned Aerial Systems Competition)","group":"rolling","deadline":"2027 시즌 팀 등록 접수 중 · 본선 2027.10.01~04","amount":"자율무인기(UAS) 국제 학생 대회 · 부문별 상금","detail":"2002년부터 매년 열리는 세계 대표 대학생 자율드론(UAS) 경진대회입니다(미국 오클라호마 Skyway Range). 자율비행·장애물 회피·항공 객체 탐지 및 GPS 위치 추정·화물 투하 임무를 수행합니다.","support":["상금"],"rounds":[["2027 시즌 등록 접수 중",null,"2027.10.01~04 현장 본선",10]],"links":["https://suas-competition.org/"],"region":"해외","external":"학회·국제대회","cDomain":"드론·우주·필드로봇","cMode":"현장 실물 로봇","cHost":"국제 로봇 대회·우주기관"},
-    {"kind":"경진대회","title":"ICRA 2027 서울 · Humanoid Manufacturing Challenge (COMP 1)","group":"verify","deadline":"2027.05.24~28 서울 COEX 개최 · 세부 규정·마감 확인 필요","amount":"ICRA 2027 공식 경진대회 시상 (산업부·KIRIA 주관)","detail":"ICRA 2027 서울 공식 COMP 1. 단일 휴머노이드가 원격조작 및 자율제어로 부품 시각 분류·컨베이어 박스 운반·볼트 순차 조립·휠 장착 및 전동드릴 체결까지 실제 제조 공정을 수행합니다.","support":["여비·학회"],"rounds":[["규정·등록 일정 공지 대기",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/"],"region":"국내","external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"학회 공식","note":"대학 연구실·기업 2~10인 팀 대상(만 19세 이상). 최종 2027 규정 및 시상 내역은 공식 사이트 업데이트 확인 필요."},
-    {"kind":"경진대회","title":"ICRA 2027 서울 · IEEE-RAS Legged Robot Challenges (LRC) & Wearable Robot Systems (WRS)","group":"verify","deadline":"2027.05.24~28 서울 COEX 개최 · 등록 마감 확인 필요","amount":"ICRA 2027 공식 경진대회 시상","detail":"ICRA 2027 서울 공식 COMP 2. 기존 사족보행 챌린지(QRC)를 보행로봇(LRC)과 웨어러블 로봇(WRS)으로 확장했습니다. 재난 대응 표준 지형·장애물 돌파, 검사·조작 자율성을 정량 평가합니다.","support":["여비·학회"],"rounds":[["등록 일정 확인 필요",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/"],"region":"국내","external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"학회 공식"},
-    {"kind":"경진대회","title":"ICRA 2027 서울 · 제32회 RoboRacer Autonomous Racing Competition","group":"verify","deadline":"2027.05.24~28 서울 COEX 개최 · 세부 등록 일정 확인 필요","amount":"ICRA 2027 공식 경진대회 시상","detail":"ICRA 2027 서울 공식 COMP 4. 서울 대회에서는 비평면 오프로드 3D 트랙(3D 비주얼 SLAM·지형 인지·다대다 레이싱) 및 비전 전용(vision-only) 레이스가 새롭게 예고되었습니다. 1인 팀도 참가 가능하며 차량은 직접 준비합니다.","support":["여비·학회"],"rounds":[["세부 등록 일정 확인 필요",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/","https://icra27seoul.roboracer.or.kr/","https://www.roboracer.or.kr/"],"region":"국내","external":"학회·국제대회","cDomain":"자율주행·모빌리티","cMode":"현장 실물 로봇","cHost":"학회 공식"},
+    {"kind":"경진대회","title":"ICRA 2027 서울 · Humanoid Manufacturing Challenge (COMP 1)","group":"verify","deadline":"2027.05.24~28 서울 COEX 개최 · 세부 규정·마감 확인 필요","amount":"ICRA 2027 공식 경진대회 시상 (산업부·KIRIA 주관)","detail":"ICRA 2027 서울 공식 COMP 1. 단일 휴머노이드가 원격조작 및 자율제어로 부품 시각 분류·컨베이어 박스 운반·볼트 순차 조립·휠 장착 및 전동드릴 체결까지 실제 제조 공정을 수행합니다.","support":["여비·학회"],"rounds":[["규정·등록 일정 공지 대기",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/"],"region":"해외","external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"학회 공식","note":"대학 연구실·기업 2~10인 팀 대상(만 19세 이상). 최종 2027 규정 및 시상 내역은 공식 사이트 업데이트 확인 필요."},
+    {"kind":"경진대회","title":"ICRA 2027 서울 · IEEE-RAS Legged Robot Challenges (LRC) & Wearable Robot Systems (WRS)","group":"verify","deadline":"2027.05.24~28 서울 COEX 개최 · 등록 마감 확인 필요","amount":"ICRA 2027 공식 경진대회 시상","detail":"ICRA 2027 서울 공식 COMP 2. 기존 사족보행 챌린지(QRC)를 보행로봇(LRC)과 웨어러블 로봇(WRS)으로 확장했습니다. 재난 대응 표준 지형·장애물 돌파, 검사·조작 자율성을 정량 평가합니다.","support":["여비·학회"],"rounds":[["등록 일정 확인 필요",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/"],"region":"해외","external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"학회 공식"},
+    {"kind":"경진대회","title":"ICRA 2027 서울 · 제32회 RoboRacer Autonomous Racing Competition","group":"verify","deadline":"2027.05.24~28 서울 COEX 개최 · 세부 등록 일정 확인 필요","amount":"ICRA 2027 공식 경진대회 시상","detail":"ICRA 2027 서울 공식 COMP 4. 서울 대회에서는 비평면 오프로드 3D 트랙(3D 비주얼 SLAM·지형 인지·다대다 레이싱) 및 비전 전용(vision-only) 레이스가 새롭게 예고되었습니다. 1인 팀도 참가 가능하며 차량은 직접 준비합니다.","support":["여비·학회"],"rounds":[["세부 등록 일정 확인 필요",null,"2027.05.24~28 ICRA 2027 서울 본선",5]],"links":["https://2027.ieee-icra.org/program/competitions/","https://icra27seoul.roboracer.or.kr/","https://www.roboracer.or.kr/"],"region":"해외","external":"학회·국제대회","cDomain":"자율주행·모빌리티","cMode":"현장 실물 로봇","cHost":"학회 공식"},
     {"kind":"경진대회","title":"RoboCup · ARM Challenge 2027 (MathWorks × Universal Robots)","group":"verify","deadline":"2026년 12월 2027 시즌 등록 개시 예정 · 마감일 확인 필요","amount":"결선 UR5e 실물 로봇 사용 · 해외 상위팀 여비 지원(2026 기준 $1,250) · MATLAB 무료","detail":"RoboCup·MathWorks·Universal Robots 공동 주최 자율 매니퓰레이션 챌린지. 온라인 MATLAB/Simulink 시뮬레이션 예선(참가비 무료) 통과 시 RoboCup 본선 현장에서 실제 UR5e 로봇팔로 결선을 치릅니다. 서울시립대 UOS Robotics가 2022·2023·2026 우승한 바 있습니다.","support":["장비 이용","여비·학회","소프트웨어"],"rounds":[["2026.02~04.24 등록 · 05.08 예선 (2026 기준)",5,"2026.06~07 본선",7]],"links":["https://arm.robocup.org/"],"region":"해외","method":["로봇 현장 사용"],"external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"하이브리드(시뮬→실기)","cHost":"국제 로봇 대회·우주기관","note":"2027 본선은 6월 독일 뉘른베르크 RoboCup 2027 연계 예정."},
     {"kind":"경진대회","title":"NASA · Deep Space Autonomous Robot Challenge (2027.01 개시 예고)","group":"verify","deadline":"2027년 1월 공식 공고 예정","amount":"총상금 최대 $5,000,000 규모 예고","detail":"NASA가 아르테미스 달 기지 건설을 위해 2027년 1월 개시를 예고한 다중 로봇 협업 소프트웨어 경진대회입니다. 기업·대학 연구팀이 물자 운송·전력 케이블·배관 연결을 수행하는 멀티로봇 제어 알고리즘을 개발합니다.","support":["상금"],"rounds":[["2027.01 개시 예고",null,"일정 미공개",null]],"links":["https://www.nasa.gov/prizes-challenges-and-crowdsourcing/","https://www.mk.co.kr/en/it/12224182"],"region":"해외","external":"공공·대학","cDomain":"드론·우주·필드로봇","cMode":"온라인·시뮬레이션","cHost":"국제 로봇 대회·우주기관","terms":"NASA 상금 대회는 America COMPETES Act에 따라 해외 팀의 현금 상금 수령을 제한하는 경우가 많으므로 본공고 시 해외 대학 수상 자격을 반드시 확인하세요."},
     {"kind":"경진대회","title":"ARC Prize 2027 · ARC-AGI-4 (2027 Q1 출시 예고)","group":"verify","deadline":"2027년 1분기(Q1) 출시 목표","amount":"연례 $1M~$2M+ 규모 (2026 ARC-AGI-2 1위 $427,500 · 논문상 1위 $50,000)","detail":"ARC Prize Foundation이 Kaggle과 함께 운영하는 오픈소스 범용 추론(AGI) 경진대회입니다. 2026 시즌에서는 ARC-AGI-2·ARC-AGI-3(인터랙티브 추론)·논문상 트랙에 거액이 수여되었으며 2027 Q1에 ARC-AGI-4 출시를 예고했습니다.","support":["상금"],"rounds":[["2026.03~11 (2026 시즌 참고)",11,"2026.12 결과 발표",12]],"links":["https://arcprize.org/competitions/2026","https://arcprize.org/"],"region":"해외","cDomain":"AI 에이전트·추론·최적화","cMode":"데이터·알고리즘·해커톤","cHost":"글로벌 빅테크·플랫폼","note":"오픈소스 공개 의무. 2026 논문상 1위($50k)는 장기 추론 메모리 연구가 수상해 연구실 논문 트랙 도전 가치도 높습니다."},
@@ -3392,8 +3463,93 @@ const FUNDING_ENTRIES = [
     {"kind":"경진대회","title":"RoboCup@Home 2027 (Nuremberg)","group":"closed","deadline":"2026.12.06 2027 예선(TDP) 마감 · 본선 2027.06 뉘른베르크","amount":"세계 대표 가정용 서비스 로봇 국제 리그","detail":"실제 가정 환경에서 인간-로봇 상호작용·모바일 매니퓰레이션·공간 인지를 종합 검증하는 RoboCup 대표 리그입니다. 2026 인천 대회에 이어 2027년 독일 뉘른베르크에서 본선이 열립니다.","support":["여비·학회"],"rounds":[["2026.10.30 의향서 · 12.06 예선 마감",12,"2027.06 뉘른베르크 본선",6]],"links":["https://athome.robocup.org/call-for-participation-robocuphome-2027/","https://www.robocup.org/"],"region":"해외","external":"학회·국제대회","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"국제 로봇 대회·우주기관"},
     {"kind":"경진대회","title":"Mars Society · University Rover Challenge (URC) 2027","group":"closed","deadline":"2026.12.02 PDR 마감 · SAR 2027.03.05 · 본선 2027.06.02~05","amount":"세계 최고 권위 대학 화성 탐사 로버 국제 대회","detail":"미국 유타 Mars Desert Research Station(MDRS)에서 열리는 대학 화성 로버 경진대회입니다. 자율 주행, 험지 탐사, 장비 정비(조작), 과학 시료 채취 임무를 수행합니다.","support":["여비·학회"],"rounds":[["2026.12.02 PDR · 2027.03.05 SAR",12,"2027.06.02~05 유타 결선",6]],"links":["https://urc.marssociety.org/","https://urc.marssociety.org/home/team-info"],"region":"해외","external":"학회·국제대회","cDomain":"드론·우주·필드로봇","cMode":"현장 실물 로봇","cHost":"국제 로봇 대회·우주기관"},
     {"kind":"경진대회","title":"제21회 국제로봇콘테스트 (IRC · 한국로봇산업진흥원 KIRIA)","group":"closed","deadline":"2026.11.13~14 대구 EXCO 종료 · 연례 가을 개최","amount":"대통령상·국무총리상·장관상 및 종목별 상금 (1위 최대 300만 원 등)","detail":"산업부·한국로봇산업진흥원(KIRIA)이 매년 개최하는 국내 최대 종합 로봇 경진대회입니다. 지능로봇, 마트 환경 휴머노이드, AI 자율주행, 제품 개발·활용 등 12개 세부 종목으로 운영됩니다.","support":["상금"],"rounds":[["연례 여름~초가을 접수",9,"2026.11.13~14 대구 EXCO 본선",11]],"links":["https://irchub.kr/"],"region":"국내","external":"공공·대학","cDomain":"휴머노이드·매니퓰레이션","cMode":"현장 실물 로봇","cHost":"국내 대회"},
-    {"kind":"경진대회","title":"NASA Tournament Lab (DrivenData) · Data to Discovery: Space Crops & Astronaut Health","group":"limited","deadline":"2027.02.23 UTC 1단계 마감 · 미국 시민권/영주권자 상금 제한","amount":"총상금 $380,000 (한국 단독팀 현금 수상 불가)","detail":"NASA Open Science Data Repository(OSDR) 기반 우주 작물·우주인 정밀건강 연구 경진대회입니다. 미국 COMPETES Act 규정에 따라 현금 상금은 미국 시민권자·영주권자 또는 미국 시민권자 팀장이 이끄는 미국 기관 소속 팀에 한정됩니다.","support":["상금"],"rounds":[["~2027.02.23 UTC 1단계 제안서",2,"2027.04 1단계 발표",4]],"links":["https://www.drivendata.org/competitions/314/data-to-discovery-propose/"],"region":"해외","external":"공공·대학","cDomain":"AI 에이전트·추론·최적화","cMode":"데이터·알고리즘·해커톤","cHost":"국제 로봇 대회·우주기관","terms":"외국인은 비금전적 인정만 가능하며 현금 상금 수령 불가. 미국 대학 공동연구 시에도 본인 현금 수령 제외 조건 확인 필요."}
+    {"kind":"경진대회","title":"NASA Tournament Lab (DrivenData) · Data to Discovery: Space Crops & Astronaut Health","group":"limited","deadline":"2027.02.23 UTC 1단계 마감 · 미국 시민권/영주권자 상금 제한","amount":"총상금 $380,000 (한국 단독팀 현금 수상 불가)","detail":"NASA Open Science Data Repository(OSDR) 기반 우주 작물·우주인 정밀건강 연구 경진대회입니다. 미국 COMPETES Act 규정에 따라 현금 상금은 미국 시민권자·영주권자 또는 미국 시민권자 팀장이 이끄는 미국 기관 소속 팀에 한정됩니다.","support":["상금"],"rounds":[["~2027.02.23 UTC 1단계 제안서",2,"2027.04 1단계 발표",4]],"links":["https://www.drivendata.org/competitions/314/data-to-discovery-propose/"],"region":"해외","external":"공공·대학","cDomain":"AI 에이전트·추론·최적화","cMode":"데이터·알고리즘·해커톤","cHost":"국제 로봇 대회·우주기관","terms":"외국인은 비금전적 인정만 가능하며 현금 상금 수령 불가. 미국 대학 공동연구 시에도 본인 현금 수령 제외 조건 확인 필요."},
+    {"kind":"인재 지원","title":"관정이종환교육재단 · 2027학년도 신규 대학원 장학생","group":"dated","until":"2027-02-12","deadline":"2027.02 초~중순 대학별 추천 마감 (예: 서울대 경영대 02.12 · 공대 02.18)","amount":"학기당 600만 원 · 최대 4학기 (총 2,400만 원)","detail":"국내 일반대학원 석·박사·석박통합과정 신입생 및 2026-2 입학생 대상 생활비성 학업장려장학금(B형)입니다. 국가·교내 장학금과 중복 수혜가 가능합니다.","terms":"소속 대학 단과대·학과 추천을 거쳐 재단이 최종 선발하며 대학별 마감일과 추천 정원이 다릅니다. 타 민간재단 장학금과 중복 수혜 불가.","support":["장학·학생 연구비"],"rounds":[["2026.11~2027.02 대학별 추천 접수",2,"2027 상반기 선발 발표",null]],"links":["https://www.ikef.or.kr/page.php?id=/kj/scholar_schedule","https://cba.snu.ac.kr/newsroom/notice?md=v&bbsidx=26760"],"region":"국내"},
+    {"kind":"인재 지원","title":"현대차 정몽구 재단 · CMK 과학기술 스칼러십 (대학원)","group":"closed","deadline":"2026.03.25~04.15 15:00 마감 · 연례 봄 모집","amount":"등록금 전액 + 학기당 700만 원 + 국제학회 연 300만 원 + 우수논문 연 최대 1,000만 원 미만","detail":"국내 일반대학원 이공계 전 분야(AI·로보틱스·미래산업 포함) 석사(4학기)·박사(8학기)·석박통합(10학기) 전일제 대학원생을 지원합니다. BK21·RA/TA 장학금과 중복 수혜가 가능합니다.","terms":"대한민국 국적, 백분위 90점 이상, TOEIC 850 이상, 가구 중위소득 150% 이하 요건이 있으며 타 민간재단·기업 장학금과 중복 불가.","support":["장학·학생 연구비","여비·학회"],"rounds":[["2026.03.25~04.15 접수",4,"2026.06 최종 발표",6]],"links":["https://www.cmkfoundation-scholarship.org/FutureGraduateApply","https://www.hyundaimotorgroup.com/ko/news/hyundai-jung-mong-koo-foundation-next-generation-scholarship"],"region":"국내"},
+    {"kind":"인재 지원","title":"태광그룹 일주학술문화재단 · 해외박사 장학생","group":"closed","deadline":"2026.04.02~04.24 15:00 마감 (34기) · 연례 4월 모집","amount":"총 USD 120,000 (5년 이내 8학기) + 입학·졸업 항공료 + 연구보조금 200만 원","detail":"국내 대학 졸업(예정)자로 해외 대학원 박사·석박통합과정 입학 허가를 받은 대한민국 국적 신입생을 지원합니다. 학교 펠로십·TA·RA 수혜에 따른 감액 규정이 없습니다.","terms":"이중국적자 및 조건부 입학 불가, 대면 면접 필수 참석.","support":["장학·학생 연구비","여비·학회"],"rounds":[["2026.04.02~04.24 서류 접수",4,"2026.07 1주 최종 발표",7]],"links":["https://www.iljufoundation.org/html/scholarship/fs/detail/ussk.do?ssap20Seq=1521"],"region":"국내"},
+    {"kind":"인재 지원","title":"삼성전자 SAIT · 삼성휴먼테크논문대상","group":"closed","deadline":"연례 8~9월 초록 · 11월 본논문 접수 · 익년 2월 시상","amount":"대학부 대상 4,000만 원 · 금상 2,000만 원 등 (부문별 시상)","detail":"삼성전자 SAIT가 주관하는 국내 최대 규모의 이공계 대학·대학원생 논문상입니다. AI·컴퓨터공학·기계·로보틱스·반도체 등 주요 분과로 운영됩니다.","terms":"제32회(2025~2026) 기준 초록 8~9월, 본논문 11월 접수 후 2월 시상했습니다. 차기 회차 상세 요강과 분과 구성을 확인하세요.","support":["상금"],"rounds":[["제32회 2025.08~09 초록 · 11월 논문",11,"2026.02 시상",2]],"links":["https://ai.ewha.ac.kr/deptai/board/notice.do?mode=view&articleNo=758282&title=%5B%ED%95%99%EB%B6%80%5D%5B%ED%99%8D%EB%B3%B4%5D+%EC%A0%9C32%ED%9A%8C+%EC%82%BC%EC%84%B1%ED%9C%B4%EB%A8%BC%ED%85%8C%ED%81%AC%EB%85%BC%EB%AC%B8%EB%8C%80%EC%83%81+%EC%95%88%EB%82%B4","https://www.veritas-a.com/news/articleView.html?idxno=598115"],"region":"국내"},
+    {"kind":"연구비","title":"대웅재단 · 신진의과학자 학술연구지원사업","group":"closed","deadline":"2026.10.23~11.22 마감 · 12월 최종 선정 · 연례 가을 공모","amount":"과제당 최대 5,000만 원 · 1년 (비과세·간접비 포함)","detail":"만 45세 미만 PhD·MD 등 신진 연구자를 지원하는 민간 학술연구비입니다. 2026년 6대 지정 분야에 '임상/멀티오믹스 데이터와 AI 기반 신규 치료표적 발굴 및 치료반응 예측'을 포함했습니다.","terms":"의료·바이오 AI 및 헬스케어 융합 연구실에 적합합니다. 국가 R&D 참여 제한자 및 최근 2년 기수혜자는 제외됩니다.","support":["현금·연구비"],"rounds":[["2026.10.23~11.22 접수",11,"2026.12 최종 선정",12]],"links":["https://www.bioin.or.kr/board.do?num=336026&cmd=view&bid=notice","https://snurnd.snu.ac.kr/?q=board/bd003/view/13687"],"region":"국내"},
+    {"kind":"연구비","title":"서경배과학재단 (SUHF) · 신진과학자 연구지원 프로그램","group":"closed","deadline":"2026년 선정 완료(8월 발표) · 연례 상반기 공모","amount":"3년 9억 원 → 추가 4년 16억 원 → 추가 5년 25억 원 (최대 12년 50억 원)","detail":"국내외 한국인 신진 과학자의 도전적 기초 생명과학·뇌인지 연구를 장기 지원하는 공익재단 사업입니다. 2026년 ABC 3단계 체계로 개편됐으며 KAIST 뇌인지과학과 등 신경·인지·바이오 융합 신진 교원도 선정됐습니다.","terms":"생명과학·뇌인지·뉴로융합 중심이므로 일반 공학·기계로봇 단독 주제는 적합성 확인이 필요합니다.","support":["현금·연구비"],"rounds":[["연례 상반기 제안서 접수",null,"2026.08 최종 선정 발표",8]],"links":["https://www.suhf.org/","https://www.apgroup.com/int/ko/news/2026-08-26-1.html"],"region":"국내"},
+    {"kind":"인재 지원","title":"아산사회복지재단 · 의생명과학분야 대학원 장학생","group":"closed","deadline":"2026.10 공고·접수 완료 (2027년 장학생) · 연례 10월 모집","amount":"국내 연 2,000만 원 (학기당 1,000만 원, 과거 요강 기준 · 최신 첨부파일 확인)","detail":"의생명과학 분야 대학원 석·박사·통합과정 연구 인력을 지원하는 민간 재단 장학사업입니다. 의료 AI, 바이오·수술·재활 로봇 등 의생명 융합 연구실 대학원생이 참고할 수 있습니다.","terms":"매년 10월 재단 공고의 첨부 요강에서 해당 연도 지원 금액과 전공 인정 범위를 확인하세요.","support":["장학·학생 연구비"],"rounds":[["2026.10 2027년 장학생 접수",10,"연말 선발 발표",12]],"links":["https://www.asanfoundation.or.kr/af/foundation/notice/afFoundationNoticeDetail.do?pageIndex=1&idx=11302&noticeTypeClsf=N&searchCondition=&searchKeyword=","https://www.asanfoundation.or.kr/af/foundation/notice/afFoundationNoticeDetail.do?idx=11306&noticeTypeClsf=N"],"region":"국내"},
+    {"kind":"연구비","title":"Anthropic · Economic Futures Research Fund","group":"dated","until":"2026-12-31","deadline":"2026.12.31 마감 (총 $200M 기금)","amount":"대형 과제 $5M~$30M (소형 연구비 트랙 $10,000~$50,000 운영 이력)","detail":"AI가 노동시장·산업·경제에 미치는 영향과 대응 정책·현장 실험을 연구하는 전 세계 대학·연구기관의 외부 연구를 지원하는 $200M 기금입니다.","terms":"개인 단독 지원은 불가하며 소속 대학·연구기관 명의 제안서로 교원이 PI로 신청해야 합니다.","support":["현금·연구비"],"rounds":[["2026.07 공고 ~ 2026.12.31 마감",12,"심사 후 개별 통보",null]],"links":["https://www.anthropic.com/economic-futures","https://www.anthropic.com/news/economic-futures-research-fund-agenda"],"region":"해외"},
+    {"kind":"연구비","title":"Astera Institute · Residency Programme (Spring 2027)","group":"dated","until":"2027-01-07","deadline":"2027.01.07 마감 (Spring 2027 기수)","amount":"연봉 $125,000~$250,000 + 프로젝트 연구비 최대 $2,000,000 + NVIDIA H100/B200/GB300 GPU 클러스터","detail":"12~18개월 풀타임 오픈사이언스·AI·딥테크 레지던시입니다. 공식 주제 예시에 탁상용 로보틱스 벤치마크와 월드모델·플래닝이 포함되며, Voltage Park의 24,000장 H100 및 B200/GB300 연산 자원을 제공합니다.","terms":"미국 캘리포니아 Emeryville 거점 상주 레지던시 형태이며, 안식년·창업 전 연구자·독립 프로젝트 등에 적합합니다. 오픈사이언스 공개 원칙(상업 트랙 별도 협의).","support":["현금·연구비","원격 GPU"],"method":["원격 GPU"],"rounds":[["~2027.01.07 Spring 2027 접수",1,"2027 봄 기수 선발",null]],"links":["https://astera.org/residency/"],"region":"해외"},
+    {"kind":"개발 지원","title":"MassRobotics × AWS × NVIDIA · Physical AI Fellowship (Spring 2027)","group":"dated","until":"2027-01-29","deadline":"2027.01.29 마감 (3기 · 2027.04.05~06.08 온라인 진행)","amount":"AWS 크레딧 최대 $200,000 + AWS 과학자·NVIDIA 로보틱스 1:1 멘토링","detail":"전 세계 로보틱스·Embodied AI·피지컬 AI 스타트업 및 연구실 스핀오프를 대상으로 8주 공동 엔지니어링(파운데이션 모델·시뮬레이션·엣지 배포)과 Robotics Summit & Expo(6월) 쇼케이스를 지원합니다.","terms":"스타트업·창업팀 대상 프로그램입니다. 대학 연구실 단독보다는 교원·학생 창업팀이나 스핀오프 단계에 적합합니다.","support":["클라우드 크레딧","원격 GPU","소프트웨어"],"method":["원격 GPU"],"rounds":[["2026.11.30~2027.01.29 접수",1,"2027.04.05~06.08 코호트 · 06.02~03 쇼케이스",6]],"links":["https://www.massrobotics.org/massrobotics-opens-applications-for-spring-2027-physical-ai-fellowship-with-aws-and-nvidia/"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"Lambda · Research Grant Program","group":"rolling","deadline":"상시 접수","amount":"Lambda GPU 클라우드 크레딧 최대 $5,000","detail":"전 세계 대학 연구실과 독립 AI 연구자에게 온디맨드 GPU 인스턴스 크레딧을 상시 지원합니다. 공식 안내에 로보틱스·AI 에이전트·월드모델 연구가 명시돼 있으며 누적 $1.3M 이상을 배분해 150편 이상의 논문을 지원했습니다.","terms":"인기 GPU(H100·B200 등)는 온디맨드 선착순 대기 상황이 발생할 수 있습니다.","support":["원격 GPU","클라우드 크레딧"],"method":["원격 GPU"],"rounds":[],"note":"상시 접수","links":["https://lambda.ai/research","https://lambda.com/voices-of-ai-research"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"Cohere Labs · Catalyst Grants","group":"rolling","deadline":"상시 접수","amount":"Cohere API 무료 크레딧 (프로젝트 규모별 산정)","detail":"대학·비영리·공익 연구자가 Command·Embed·Rerank·Aya Vision/Expanse 모델을 연구·안전성 평가에 무료로 호출할 수 있도록 API 크레딧을 상시 지원합니다. 신청 국가 목록에 대한민국(South Korea)이 포함됩니다.","terms":"비상업적 학술·공익 연구 전용이며 속도 제한(rate limit)이 적용됩니다.","support":["API·서비스"],"rounds":[],"note":"상시 접수","links":["https://cohere.com/research/grants/application"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"Anthropic · External Researcher Access Program","group":"rolling","deadline":"상시 접수 · 매월 첫째 월요일 정기 심사","amount":"Claude API 크레딧 $1,000 (특수 사례 증액 가능)","detail":"AI 안전성(Safety)과 정렬(Alignment) 연구자를 대상으로 Claude API 크레딧을 지원합니다. 매월 첫째 월요일에 접수 건을 심사하며 한국에서도 지원할 수 있습니다.","terms":"AI 안전·정렬 우선 주제에 한정되며 미선정 시 별도 회신은 제공하지 않습니다.","support":["API·서비스"],"rounds":[],"note":"매월 첫째 월요일 정기 심사","links":["https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program","https://support.claude.com/ko/articles/9125743-external-researcher-access-program%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9E%85%EB%8B%88%EA%B9%8C"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"Thinking Machines Lab · Tinker Research & Teaching Grants","group":"rolling","deadline":"상시 접수 (1주 내 회신 목표)","amount":"연구용 Tinker 크레딧 $5,000 이상 · 수업용 학생 1인당 $250","detail":"오픈웨이트 LLM·VLM 파인튜닝 및 RL 학습 API 인프라 Tinker의 학술·오픈소스 연구 크레딧을 상시 심사합니다. 대학 Deep RL 및 LLM/VLM 정책 학습 수업과 연구실 프로젝트에 활용됩니다.","support":["원격 GPU","API·서비스","클라우드 크레딧"],"method":["원격 GPU"],"rounds":[],"note":"상시 접수","links":["https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/","https://thinkingmachines.ai/tinker/"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"CloudRift · AI Grant","group":"rolling","deadline":"상시 접수 · 격주(2주마다) 심사","amount":"GPU 클라우드 크레딧 $100~$1,000","detail":"독립 연구자·대학원생·오픈소스 개발자에게 RTX 4090/5090·A100·H100·B200 시간당 GPU 임차 크레딧을 상시 지원합니다. ML 컴파일러(Emmy)·모델 파인튜닝·에이전트 프로젝트를 우대합니다.","terms":"공개 배포·논문 발표 시 CloudRift 지원 표기가 권장됩니다.","support":["원격 GPU","클라우드 크레딧"],"method":["원격 GPU"],"rounds":[],"note":"2주마다 정기 심사","links":["https://www.cloudrift.ai/ai-grant"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"Kaggle · Research Grants (Benchmarks Resource & Competitions)","group":"rolling","deadline":"상시 접수","amount":"고용량 평가 연산 할당 + OpenAI·Google·Anthropic 등 모델 평가 접근 + 리더보드 관리 인프라","detail":"대학·연구소·비영리기관이 신규 AI 벤치마크(Benchmarks Resource Grants)나 글로벌 경진대회(Competitions Research Grants)를 구축할 때 연산·모델 API·리더보드 운영과 엔지니어링을 상시 지원합니다.","support":["API·서비스","클라우드 크레딧","원격 GPU"],"method":["원격 GPU"],"rounds":[],"note":"상시 접수","links":["https://www.kaggle.com/blog/introducing-the-benchmarks-resource-grant-program/","https://www.kaggle.com/research-grants"],"region":"해외"},
+    {"kind":"컴퓨팅","title":"AMD University Program · HACC (Heterogeneous Accelerated Compute Cluster)","group":"rolling","deadline":"상시 신청","amount":"AMD Alveo·Versal·Instinct GPU 원격 클러스터 무상 연구 접근 + Vivado/Vitis/ROCm","detail":"CMU·ETH·UIUC·NUS·UCLA 등 전 세계 7개 대학 거점에 구축된 AMD 이종 가속 컴퓨팅 클러스터를 학계·산업계 연구자에게 원격 개방합니다. 신청 폼 국가 목록에 대한민국(South Korea)이 포함됩니다.","support":["원격 GPU","소프트웨어"],"method":["원격 GPU"],"rounds":[],"note":"상시 신청","links":["https://www.amd.com/en/corporate/university-program/aup-hacc.html","https://www.amd-haccs.io/get-started.html"],"region":"해외"},
+    {"kind":"개발 지원","title":"FLOSS/fund (Zerodha) · Open Source Grants","group":"rolling","deadline":"상시 접수","amount":"프로젝트당 연 $10,000~$100,000 (연간 총 $1M 풀)","detail":"전 세계 자유·오픈소스 소프트웨어(FOSS) 프로젝트의 개발자와 유지보수 커뮤니티를 지원하는 민간 기금입니다. 개인·연구실·커뮤니티·기관 모두 상시 신청할 수 있습니다.","support":["현금·연구비"],"rounds":[],"note":"상시 접수 · 연중 트랜치 배분","links":["https://floss.fund/"],"region":"해외"},
+    {"kind":"개발 지원","title":"goose Grant Program (Block / AAIF)","group":"rolling","deadline":"상시 접수","amount":"12개월 $100,000 USD","detail":"오픈소스 에이전트 AI 프레임워크 goose의 핵심 기능과 생태계 확장에 기여하는 전 세계 개인·소규모 연구팀에 12개월 연구·개발비를 상시 심사해 지급합니다.","terms":"고용주나 클라이언트가 이미 자금을 지원하는 업무는 제외되며 마일스톤별 분할 지급 조건을 확인하세요.","support":["현금·연구비"],"rounds":[],"note":"상시 접수","links":["https://github.com/aaif-goose/goose/discussions/3674"],"region":"해외"},
+    {"kind":"연구비","title":"Coefficient Giving (구 Open Philanthropy) · Transformative AI & GCR Grants","group":"rolling","deadline":"상시 접수 및 분야별 RFP","amount":"과제별 개별 산정 (대형 연구·역량강화·커리어 지원)","detail":"구 Open Philanthropy가 개편한 민간 자선 재단으로, 변혁적 AI(Navigating Transformative AI) 역량 강화, 글로벌 위험 저감(GCR) 커리어·대학원·연구 행사, 과학·보건 R&D 제안을 상시 접수합니다.","support":["현금·연구비"],"rounds":[],"note":"상시 접수","links":["https://coefficientgiving.org/apply-for-funding/"],"region":"해외"},
+    {"kind":"연구비","title":"Alfred P. Sloan Foundation · Technology & AI in Science Grants","group":"rolling","deadline":"연중 상시 2페이지 LOI 접수 ($250K 초과 과제는 분기별 승인)","amount":"과제별 산정 (연구비 및 필수 과학장비 구매 포함 가능)","detail":"대학·비영리 연구기관을 대상으로 기술 탐색(AI in Science·연구 자동화), 과학 오픈소스, 과학 협업 분야 연구비를 연중 지원합니다. 먼저 2페이지 이내 Letter of Inquiry(LOI)를 담당 프로그램 디렉터에게 이메일 제출합니다.","terms":"개인 직접 지원 불가(대학·비영리 기관 주관 필수), 영리기업 원칙 제외. LOI 회신까지 최대 8주 소요.","support":["현금·연구비"],"rounds":[],"note":"상시 LOI 접수","links":["https://sloan.org/grants/apply"],"region":"해외"},
+    {"kind":"연구비","title":"Emergent Ventures (Mercatus Center)","group":"rolling","deadline":"상시 접수","amount":"소액~중규모 패스트 그랜트·펠로십 (개별 산정)","detail":"미국 George Mason대 Mercatus Center가 운영하는 초고속 민간 그랜트로, 사회·과학기술 파급력이 큰 'zero-to-one' 아이디어와 AI 연구 프로젝트를 국적·학력 제한 없이 상시 접수합니다.","support":["현금·연구비"],"rounds":[],"note":"상시 접수 · 수일~수주 빠른 심사","links":["https://www.mercatus.org/opportunities","https://www.mercatus.org/announcements/mercatus-center-announces-launch-emergent-ventures-ai"],"region":"해외"},
+    {"kind":"연구비","title":"MathWorks · Call for Research Proposals","group":"closed","deadline":"2026.09.07~11.02 마감 · 2027.02 발표 · 연 2회(봄·가을) 공모","amount":"과제당 최대 $20,000 (1년 무제한 기부금 · IP 양도 없음) + MathWorks 엔지니어 매칭","detail":"전 세계 박사학위 수여 대학 전임교원(PI)을 대상으로 연 2회 공모합니다. 공식 주제에 Physical AI·Agentic AI·로보틱스 및 자율시스템·UAV·디지털트윈이 명시돼 있습니다.","terms":"산업체 협력 파트너의 협력의향서(LOI) 제출과 MATLAB/Simulink 활용 계획이 필수입니다.","support":["현금·연구비","소프트웨어"],"rounds":[["2026.09.07~11.02 가을 접수",11,"2027.02 선정 발표",2]],"links":["https://www.mathworks.com/academia/research/call-for-research-proposals.html"],"region":"해외"},
+    {"kind":"연구비","title":"Thinking Machines Lab · Interactivity & Safety Research Grants","group":"closed","deadline":"2026.06.19(Interactivity) · 09.25(Safety) 마감 · 후속 공모 주시","amount":"Interactivity: 현금 $100,000 + Tinker $25,000 / Safety: Tinker 최대 $50,000","detail":"Thinking Machines Lab이 멀티모달 실시간 인간-AI 상호작용(Interactivity)과 오픈웨이트 모델 안전성(Safety) 테마로 운영한 6개월 연구비 공모입니다.","support":["현금·연구비","원격 GPU","클라우드 크레딧"],"method":["원격 GPU"],"rounds":[["2026.06.19 Interactivity 마감",6,"접수 1주 내 심사",6],["2026.09.25 Safety 마감",9,"접수 1주 내 심사",10]],"links":["https://thinkingmachines.ai/news/interactivity-research-grants/","https://thinkingmachines.ai/news/safety-research-grants/"],"region":"해외"},
+    {"kind":"연구비","title":"Survival and Flourishing Fund (SFF) · S-Process Grant Round","group":"closed","deadline":"2026 메인 라운드 추천 완료 · 연 1~2회 S-Process 정기 공고","amount":"2026 메인 라운드 총 $63.64M 추천 (개별 과제 $10,000~$2M+)","detail":"AI 안전성·형식 검증·위험 평가·변혁적 AI 거버넌스 분야의 전 세계 대학 연구실(Stanford·Cornell·TUM 등)과 비영리 연구기관에 대규모 민간 기부금을 배분합니다.","terms":"대학·비영리·재정후원기관(fiscal sponsor) 수령 구조가 일반적이며, 2027년 차기 S-Process 라운드 공고를 확인하세요.","support":["현금·연구비"],"rounds":[["연 1~2회 S-Process 공고",null,"2026 메인 라운드 추천 발표",null]],"links":["https://survivalandflourishing.fund/"],"region":"해외"},
+    {"kind":"산학","title":"Microsoft Research Asia · StarTrack Scholars Program","group":"closed","deadline":"2026 기수 2025.12.15 마감 · 2026.02 초청 · 연례 가을~겨울 모집","amount":"3개월 풀타임 방문 연구 수당 + 숙박·식비·왕복 항공료 지원","detail":"박사 취득 7년 이내 전 세계 신진교원을 도쿄·싱가포르·베이징·상하이·홍콩·밴쿠버 MSRA 연구소에 3개월 초청하는 공동연구 프로그램입니다. Embodied AI·대형 로보틱스 모델·공간지능·에이전트 AI가 핵심 주제입니다.","terms":"방문 중 창출된 신규 IP는 Microsoft 귀속 조건이며 기존 연구 과제 반입이 불가합니다.","support":["현금·연구비","여비·학회"],"rounds":[["연례 11~12월 접수 (2026기수 12.15 마감)",12,"익년 2~3월 초청 발표",2]],"links":["https://www.microsoft.com/en-us/research/academic-program/microsoft-research-asia-startrack-program/","https://www.microsoft.com/en-us/research/academic-program/microsoft-research-asia-startrack-program/process/"],"region":"해외"},
+    {"kind":"인재 지원","title":"Schmidt Sciences · AI2050 Early Career & Senior Fellowships","group":"closed","deadline":"2026 기수 10월 발표 · 연례 추천·선발","amount":"Early Career 2년 최대 $300,000 (기수 총 $18M+ 규모)","detail":"전 세계 신진·중견 AI 연구자가 안전성·강건성·해석가능성·사회적 유익 AI 난제를 2년간 연구하도록 지원하는 대형 민간 펠로십입니다.","terms":"지명·추천 기반 선발 비중이 높으므로 최신 추천·공모 절차를 공식 페이지에서 확인하세요.","support":["현금·연구비"],"rounds":[["연례 추천·심사",null,"2026.10 펠로우 발표",10]],"links":["https://www.schmidtsciences.org/ai2050/","https://www.schmidtsciences.org/focus-area-science-systems/"],"region":"해외"},
+    {"kind":"인재 지원","title":"IBM · PhD Fellowship / Academic Awards Program","group":"verify","deadline":"2026–2027 일시 중단 · 2027년 1분기 개편 프로그램 발표 예정","amount":"미국 $40,000 · 해외 대학 $6,000~$25,000 (기존 기준)","detail":"전 세계 박사과정(졸업 2년 이내) 학생을 지도교수 추천으로 지원하는 IBM 대표 펠로십입니다. 2026–2027 사이클은 전략 개편을 위해 일시 중단됐으며 2027년 1분기 신규 프로그램이 발표될 예정입니다.","terms":"학생 단독 지원 불가(초청받은 지도교수 추천 필수), 타 기업 동급 펠로십과 중복 수혜 불가.","support":["장학·학생 연구비"],"rounds":[],"note":"2027 Q1 신규 프로그램 공고 예정","links":["https://research.ibm.com/labs/yorktown-heights/ibm-academic-awards-program"],"region":"해외"},
+    {"kind":"산학","title":"Toyota Research Institute (TRI) · University Research Program (URP 3.0)","group":"limited","deadline":"2026.05 URP 3.0 출범 · 주로 북미 대학 전략 파트너십 중심","amount":"과제당 통상 $50,000~$1,000,000+ (URP 누적 $100M+)","detail":"로보틱스, Large Behavior Models(LBM), 자율주행, 인간-AI 협업(Kaizen) 분야의 대형 대학 공동연구 프로그램입니다.","terms":"주로 북미 선도 대학과의 전략적 파트너십 중심으로 운영되어 한국 대학 단독 공개 신청은 제한적입니다. 북미 파트너·TRI 연구진과의 공동 협력 여부를 별도 확인하세요.","support":["현금·연구비"],"rounds":[],"note":"북미 대학 파트너십 중심","links":["https://www.tri.global/","https://pressroom.toyota.com/toyota-research-institute-invests-over-100m-in-collaborative-research-program-with-u-s-universities/"],"region":"해외"}
 ];
+const TAG_META = {
+  '현금·연구비': ['t-cash', '💵'],
+  '장비 구매 지원': ['t-cash', '🛒'],
+  '상금': ['t-prize', '🏆'],
+  'GPU 실물': ['t-gpu', '⚡'],
+  'GPU 실물 지원': ['t-gpu', '⚡'],
+  'GPU 실물 경품': ['t-gpu', '⚡'],
+  '원격 GPU': ['t-gpu', '🖥️'],
+  'GPU 현장 사용': ['t-gpu', '🖥️'],
+  'GPU 요청 가능': ['t-gpu', '🖥️'],
+  'GPU 크레딧 경품': ['t-gpu', '🖥️'],
+  '실습용 GPU': ['t-gpu', '🖥️'],
+  'NPU 실물': ['t-gpu', '🧠'],
+  'NPU 실물 지급': ['t-gpu', '🧠'],
+  '원격 TPU': ['t-gpu', '🧠'],
+  '원격 Trainium': ['t-gpu', '🧠'],
+  '연산 자원': ['t-gpu', '🧠'],
+  '클라우드 크레딧': ['t-cloud', '☁️'],
+  'API·서비스': ['t-api', '🔌'],
+  '장비·키트': ['t-robot', '🤖'],
+  '로봇 실물 지급': ['t-robot', '🤖'],
+  '로봇 대여·기간 사용': ['t-robot', '🤖'],
+  '로봇 장비 지원': ['t-robot', '🤖'],
+  '로봇 현장 사용': ['t-robot', '🤖'],
+  '로봇 원격 실험': ['t-robot', '🤖'],
+  '장비 이용': ['t-robot', '🔧'],
+  '장비 기증': ['t-robot', '🔧'],
+  '구매 할인': ['t-robot', '🏷️'],
+  '장학·학생 연구비': ['t-fellow', '🎓'],
+  '여비·학회': ['t-fellow', '✈️'],
+  '교육 실습': ['t-fellow', '📚'],
+  '소프트웨어': ['t-soft', '💿'],
+  '형태 미확인': ['t-soft', '❓'],
+};
+const tagMeta = t => {
+  const m = TAG_META[t] || ['t-soft', '🏷️'];
+  return {cls: m[0], icon: m[1]};
+};
+const tagBadge = t => {
+  const m = tagMeta(t);
+  return '<span class="tag-pill ' + m.cls + '"><i aria-hidden="true">' + m.icon + '</i>' + esc(t) + '</span>';
+};
+const parseRegion = raw => raw === '국제' ? '해외' : (raw === '국내' || raw === '해외' ? raw : '');
+const regionDisp = r => r === '국내' ? '국내' : (r ? '국제' : '');
+const regionCell = r => '<div class="f-reg-cell"><span class="reg-pill ' + (r === '국내' ? 'reg-kr' : 'reg-global') + '">' + (r === '국내' ? '🇰🇷 국내' : '🌐 국제') + '</span></div>';
+const renderRegionList = (list, cardFn, split, emptyHtml) => {
+  if (!list.length) return emptyHtml;
+  if (!split) return list.map(cardFn).join('');
+  const kr = list.filter(f => f.region === '국내');
+  const gl = list.filter(f => f.region !== '국내');
+  const out = [];
+  if (kr.length) out.push('<div class="f-reg-divider is-kr"><span>🇰🇷 국내 프로그램 · 국내 기관 주관</span><b>' + kr.length + '건</b></div>' + kr.map(cardFn).join(''));
+  if (gl.length) out.push('<div class="f-reg-divider is-global"><span>🌐 국제 프로그램 · 해외 기관 · 국제학회 주관</span><b>' + gl.length + '건</b></div>' + gl.map(cardFn).join(''));
+  return out.join('');
+};
+
 const fundingDirectory = (() => {
   const checked = FUNDING_CHECKED;
   $('fAsOf').textContent=checked.replaceAll('-','.');
@@ -3429,14 +3585,16 @@ const fundingDirectory = (() => {
   const gearCount=entries.filter(f=>f.method?.length).length;
   const gearAsset=$('gAsset');
   const family=f=>f.method.some(t=>t.startsWith('로봇')||t==='장비 구매 지원')?'robot':f.method.some(t=>t.includes('GPU'))?'gpu':'other';
-  const gearRegion=$('gRegion'),gearRoute=$('gRoute'),activeOnly=$('gActive');
+  const gearRoute=$('gRoute'),activeOnly=$('gActive'),regSwitch=$('fRegSwitch'),splitBtn=$('fSplit');
   const route=f=>f.external||'민간·협력';
   let gear=params.get('scope')==='gear';
+  let region=parseRegion(params.get('region'));
+  let splitReg=params.get('fsplit')==='1'&&!region;
   const inScope=f=>gear?Boolean(f.method?.length):!f.external;
   const tagList=f=>gear?(f.method||[]):f.support;
   const readChoice=(el,key)=>{el.value=[...el.options].some(o=>o.value===params.get(key))?params.get(key):''};
   if(gear){
-    readChoice(gearAsset,'asset');readChoice(gearRegion,'region');readChoice(gearRoute,'route');activeOnly.checked=params.get('hide')==='1';
+    readChoice(gearAsset,'asset');readChoice(gearRoute,'route');activeOnly.checked=params.get('hide')==='1';
   }
   let format=(gear?options:supports).includes(params.get('ft'))?params.get('ft'):'';
   const setMenu=()=>{
@@ -3461,13 +3619,14 @@ const fundingDirectory = (() => {
   const inMonth=(f,m)=>!m||f.rounds.some(r=>r[m[0]==='c'?1:3]===Number(m.slice(1)));
   const hasStats=f=>Boolean(f.stats?.length);
   const matches=(f,omit='')=>
-    (!gear||((!gearAsset.value||gearAsset.value===family(f))&&(!gearRegion.value||gearRegion.value===f.region)&&(!gearRoute.value||gearRoute.value===route(f))&&(!activeOnly.checked||!['closed','limited'].includes(f.group)))) &&
+    (omit==='region'||!region||f.region===region) &&
+    (!gear||((!gearAsset.value||gearAsset.value===family(f))&&(!gearRoute.value||gearRoute.value===route(f))&&(!activeOnly.checked||!['closed','limited'].includes(f.group)))) &&
     (omit==='state'||group==='all'||f.group===group) &&
     (!kind.value||kind.value===f.kind) &&
     (omit==='format'||!format||tagList(f).includes(format)) &&
     (omit==='stats'||!only||hasStats(f)) &&
     (omit==='month'||inMonth(f,month)) &&
-    query.value.trim().split(/\s+/).every(t=>normalize([f.title,f.kind,f.detail,f.terms,f.amount,f.deadline,f.note,...(f.method||[]),f.region,route(f),...f.support,...f.rounds.flatMap(r=>[r[0],r[2]])].join(' ')).includes(normalize(t)));
+    query.value.trim().split(/\s+/).every(t=>normalize([f.title,f.kind,f.detail,f.terms,f.amount,f.deadline,f.note,...(f.method||[]),f.region==='국내'?'국내':'국제 해외',route(f),...f.support,...f.rounds.flatMap(r=>[r[0],r[2]])].join(' ')).includes(normalize(t)));
   const select=list=>list.filter(f=>matches(f));
   const source=(url,i)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(i?'자료 '+(i+1):'출처')+' ↗</a>';
   const rate=([,n,k,label])=>(label.includes('대상팀')?'대상 수상률 ':'선정률 ')+(100*k/n).toFixed(2)+'%';
@@ -3476,8 +3635,8 @@ const fundingDirectory = (() => {
   const roundsText=r=>r[0]+' → '+r[2];
   function card(f){
     const stats=(f.stats||[]).map(s=>'<div class="f-stat"><a target="_blank" rel="noopener noreferrer" href="'+esc(s[4])+'">'+esc(s[0])+' ↗</a> · '+esc(s[3])+' '+s[1]+' → '+s[2]+'<b>'+ratio(s)+' · '+rate(s)+'</b></div>').join('');
-    return '<article class="f-row"><div><div class="f-tags"><span class="f-status f-'+f.group+'">'+labels[f.group]+'</span>'+esc(f.kind)+(gear?' · '+esc(f.region)+' · '+esc(route(f)):'')+'</div><h3>'+esc(f.title)+'</h3>'
-      +'<div class="f-badges">'+tagList(f).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>'
+    return '<article class="f-row '+(f.region==='국내'?'is-kr':'is-global')+'">'+regionCell(f.region)+'<div><div class="f-tags"><span class="f-status f-'+f.group+'">'+labels[f.group]+'</span>'+esc(f.kind)+(gear?' · '+esc(route(f)):'')+'</div><h3>'+esc(f.title)+'</h3>'
+      +'<div class="f-badges">'+tagList(f).map(tagBadge).join('')+'</div></div>'
       +'<div><span class="f-when">'+(f.dDay?'<em>'+esc(f.dDay)+'</em> ':'')+esc(f.deadline)+'</span>'
       +(f.amount==='대상 외'?'':'<strong>'+esc(f.amount)+'</strong>')
       +(f.rounds.length?'<div class="f-round"><b>접수·마감 → 결과</b>'+f.rounds.map(r=>'<div>'+esc(roundsText(r))+'</div>').join('')+'</div>':'')
@@ -3490,9 +3649,10 @@ const fundingDirectory = (() => {
   function populateTags(){
   $('fTypes').replaceChildren();
   for(const title of (gear?options:supports.filter(t=>entries.some(f=>!f.external&&f.support.includes(t))))){
-    const btn=document.createElement('button');
+    const btn=document.createElement('button'),m=tagMeta(title);
     btn.type='button';btn.dataset.support=title;
-    btn.innerHTML=esc(title)+'<b></b>';
+    btn.className='tag-chip '+m.cls;
+    btn.innerHTML='<i aria-hidden="true">'+m.icon+'</i>'+esc(title)+'<b></b>';
     btn.onclick=()=>{format=format===title?'':title;draw()};
     $('fTypes').append(btn);
   }
@@ -3557,9 +3717,16 @@ const fundingDirectory = (() => {
       btn.setAttribute('aria-pressed',String(group===key));
       btn.querySelector('b').textContent=all.filter(d=>matches(d,'state')&&(key==='all'||key===d.group)).length;
     }
-    $('fResults').innerHTML=list.map(card).join('')||'<div class="f-empty">조건에 맞는 항목이 없습니다. 검색어나 지원 유형을 바꾸거나 초기화를 눌러 주세요.</div>';
+    for(const btn of regSwitch.querySelectorAll('button')){
+      const key=btn.dataset.reg;
+      btn.setAttribute('aria-pressed',String(region===key));
+      btn.querySelector('b').textContent=all.filter(d=>matches(d,'region')&&(!key||d.region===key)).length;
+    }
+    splitBtn.disabled=Boolean(region);
+    splitBtn.setAttribute('aria-pressed',String(splitReg&&!region));
+    $('fResults').innerHTML=renderRegionList(list,card,splitReg&&!region,'<div class="f-empty">조건에 맞는 항목이 없습니다. 검색어나 지원 유형을 바꾸거나 초기화를 눌러 주세요.</div>');
     $('fCsv').disabled=!list.length;
-    $('fTotal').textContent=[labels[group],kind.value,format,month&&monthName(month),only?'통계 확인':''].filter(Boolean).join(' · ')+' '+list.length+'건';
+    $('fTotal').textContent=[labels[group],region&&regionDisp(region),kind.value,format,month&&monthName(month),only?'통계 확인':''].filter(Boolean).join(' · ')+' '+list.length+'건';
     $('number').textContent=list.length+' / '+all.length+'건';
     $('viewLabel').textContent=(gear?'장비 지원 · ':'민간 펀드 · ')+labels[group];
     syncURL();
@@ -3568,10 +3735,11 @@ const fundingDirectory = (() => {
     if(gear){
       p.set('scope','gear');
       if(gearAsset.value)p.set('asset',gearAsset.value);
-      if(gearRegion.value)p.set('region',gearRegion.value);
       if(gearRoute.value)p.set('route',gearRoute.value);
       if(activeOnly.checked)p.set('hide','1');
     }
+    if(region) p.set('region',region);
+    if(splitReg&&!region) p.set('fsplit','1');
     if(format) p.set('ft',format);
     if(month) p.set('fm',month);
     if(only) p.set('fr','1');
@@ -3580,18 +3748,20 @@ const fundingDirectory = (() => {
     if(query.value.trim()) p.set('fq',query.value.trim());
   }
   query.oninput=kind.onchange=draw;
-  const clearFunding=()=>{query.value=kind.value=gearAsset.value=gearRegion.value=gearRoute.value='';group='all';format=month='';only=activeOnly.checked=false};
+  const clearFunding=()=>{query.value=kind.value=gearAsset.value=gearRoute.value='';region='';splitReg=false;group='all';format=month='';only=activeOnly.checked=false};
   const switchScope=next=>{if(gear===next)return;gear=next;clearFunding();setMenu();draw()};
   $('fReset').onclick=()=>{clearFunding();draw()};
   $('fMain').onclick=()=>switchScope(false);
   $('fGear').onclick=()=>switchScope(true);
-  gearRegion.onchange=gearRoute.onchange=draw;
+  regSwitch.onclick=e=>{const b=e.target.closest('button');if(!b)return;region=b.dataset.reg;if(region)splitReg=false;draw()};
+  splitBtn.onclick=()=>{if(region)return;splitReg=!splitReg;draw()};
+  gearRoute.onchange=draw;
   gearAsset.onchange=()=>{format='';draw()};
   activeOnly.onchange=()=>{if(activeOnly.checked&&['closed','limited'].includes(group))group='all';draw()};
   $('fShare').onclick=()=>$('shareBtn').click();
   $('fCsv').onclick=()=>{
     const records=[['프로그램','유형','상태','일정','지원 규모','대상 및 조건','출처','추가 자료','자료 기준일','지원 형태','접수·마감 → 결과','일정 비고','경쟁률·선정률·수상률','통계 출처','지역','공급 경로','장비 이용 방식'],
-      ...select(rows()).map(f=>[f.title,f.kind,labels[f.group],f.deadline,f.amount,[f.detail,f.terms].filter(Boolean).join(' '),f.links[0],f.links.slice(1).join(' | '),checked,f.support.join(' | '),f.rounds.map(roundsText).join(' | '),f.note||'',(f.stats||[]).map(statsText).join(' | ')||'미확인',(f.stats||[]).map(s=>s[4]).join(' | '),f.region||'',route(f),(f.method||[]).join(' | ')])];
+      ...select(rows()).map(f=>[f.title,f.kind,labels[f.group],f.deadline,f.amount,[f.detail,f.terms].filter(Boolean).join(' '),f.links[0],f.links.slice(1).join(' | '),checked,f.support.join(' | '),f.rounds.map(roundsText).join(' | '),f.note||'',(f.stats||[]).map(statsText).join(' | ')||'미확인',(f.stats||[]).map(s=>s[4]).join(' | '),regionDisp(f.region),route(f),(f.method||[]).join(' | ')])];
     const csv=records.map(r=>r.map(v=>'"'+(/^\s*[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
@@ -3610,14 +3780,15 @@ const challengeDirectory = (() => {
   $('cNavCount').textContent = entries.length + '건';
   const labels = {all:'전체',dated:'마감 예정',rolling:'상시·정기',verify:'확인 필요',closed:'회차 마감',limited:'대상 외'};
   const statuses = Object.keys(labels);
-  const query = $('cQuery'), domain = $('cDomain'), mode = $('cMode'), host = $('cHost'), region = $('cRegion'), activeOnly = $('cActive'), buttons = $('cStates');
+  const query = $('cQuery'), domain = $('cDomain'), mode = $('cMode'), host = $('cHost'), regSwitch = $('cRegSwitch'), splitBtn = $('cSplit'), activeOnly = $('cActive'), buttons = $('cStates');
   const params = new URLSearchParams(location.search);
   const readChoice = (el, key) => { el.value = [...el.options].some(o => o.value === params.get(key)) ? params.get(key) : ''; };
   let group = statuses.includes(params.get('cs')) ? params.get('cs') : 'all';
+  let region = parseRegion(params.get('cr'));
+  let splitReg = params.get('csplit') === '1' && !region;
   readChoice(domain, 'cd');
   readChoice(mode, 'cm');
   readChoice(host, 'ch');
-  readChoice(region, 'cr');
   activeOnly.checked = params.get('chide') === '1';
   if (activeOnly.checked && ['closed','limited'].includes(group)) group = 'all';
   query.value = (params.get('cq') || '').slice(0, 120);
@@ -3644,10 +3815,10 @@ const challengeDirectory = (() => {
     (!domain.value || domain.value===f.cDomain) &&
     (!mode.value || mode.value===f.cMode) &&
     (!host.value || host.value===f.cHost) &&
-    (!region.value || region.value===f.region) &&
+    (omit==='region' || !region || f.region===region) &&
     (omit==='format' || !format || f.support.includes(format)) &&
     (omit==='month' || inMonth(f, month)) &&
-    query.value.trim().split(/\s+/).every(t => normalize([f.title, f.cDomain, f.cMode, f.cHost, f.region, f.detail, f.terms, f.amount, f.deadline, f.note, ...(f.method||[]), ...f.support, ...f.rounds.flatMap(r => [r[0], r[2]])].join(' ')).includes(normalize(t)));
+    query.value.trim().split(/\s+/).every(t => normalize([f.title, f.cDomain, f.cMode, f.cHost, f.region==='국내'?'국내':'국제 해외', f.detail, f.terms, f.amount, f.deadline, f.note, ...(f.method||[]), ...f.support, ...f.rounds.flatMap(r => [r[0], r[2]])].join(' ')).includes(normalize(t)));
   const select = list => list.filter(f => matches(f));
   const source = (url, i) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + (i ? '자료 ' + (i+1) : '출처') + ' ↗</a>';
   const rate = ([,n,k,label]) => (label.includes('대상팀') ? '대상 수상률 ' : '선정률 ') + (100*k/n).toFixed(2) + '%';
@@ -3656,9 +3827,9 @@ const challengeDirectory = (() => {
   const roundsText = r => r[0] + ' → ' + r[2];
   function card(f) {
     const stats = (f.stats || []).map(s => '<div class="f-stat"><a target="_blank" rel="noopener noreferrer" href="' + esc(s[4]) + '">' + esc(s[0]) + ' ↗</a> · ' + esc(s[3]) + ' ' + esc(String(s[1])) + ' → ' + esc(String(s[2])) + '<b>' + ratio(s) + ' · ' + rate(s) + '</b></div>').join('');
-    return '<article class="f-row"><div><div class="f-tags"><span class="f-status f-' + f.group + '">' + labels[f.group] + '</span>' + esc(f.cDomain) + ' · ' + esc(f.region) + ' · ' + esc(f.cHost) + '</div><h3>' + esc(f.title) + '</h3>'
+    return '<article class="f-row ' + (f.region==='국내' ? 'is-kr' : 'is-global') + '">' + regionCell(f.region) + '<div><div class="f-tags"><span class="f-status f-' + f.group + '">' + labels[f.group] + '</span>' + esc(f.cDomain) + ' · ' + esc(f.cHost) + '</div><h3>' + esc(f.title) + '</h3>'
       + '<div><span class="c-mode-pill">' + esc(f.cMode) + '</span></div>'
-      + '<div class="f-badges">' + f.support.map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div>'
+      + '<div class="f-badges">' + f.support.map(tagBadge).join('') + '</div></div>'
       + '<div><span class="f-when">' + (f.dDay ? '<em>' + esc(f.dDay) + '</em> ' : '') + esc(f.deadline) + '</span>'
       + (f.amount==='대상 외' ? '' : '<strong>' + esc(f.amount) + '</strong>')
       + (f.rounds.length ? '<div class="f-round"><b>접수·마감 → 결과</b>' + f.rounds.map(r => '<div>' + esc(roundsText(r)) + '</div>').join('') + '</div>' : '')
@@ -3668,9 +3839,10 @@ const challengeDirectory = (() => {
       + '<div class="f-links">' + f.links.map(source).join('') + '</div></div></article>';
   }
   for (const title of rewards) {
-    const btn = document.createElement('button');
+    const btn = document.createElement('button'), m = tagMeta(title);
     btn.type = 'button'; btn.dataset.support = title;
-    btn.innerHTML = esc(title) + '<b></b>';
+    btn.className = 'tag-chip ' + m.cls;
+    btn.innerHTML = '<i aria-hidden="true">' + m.icon + '</i>' + esc(title) + '<b></b>';
     btn.onclick = () => { format = format===title ? '' : title; draw(); };
     $('cTypes').append(btn);
   }
@@ -3729,9 +3901,16 @@ const challengeDirectory = (() => {
       btn.setAttribute('aria-pressed', String(group===key));
       btn.querySelector('b').textContent = all.filter(d => matches(d, 'state') && (key==='all' || key===d.group)).length;
     }
-    $('cResults').innerHTML = list.map(card).join('') || '<div class="f-empty">조건에 맞는 챌린지가 없습니다. 필터나 검색어를 바꾸거나 초기화를 눌러 주세요.</div>';
+    for (const btn of regSwitch.querySelectorAll('button')) {
+      const key = btn.dataset.reg;
+      btn.setAttribute('aria-pressed', String(region===key));
+      btn.querySelector('b').textContent = all.filter(d => matches(d, 'region') && (!key || d.region===key)).length;
+    }
+    splitBtn.disabled = Boolean(region);
+    splitBtn.setAttribute('aria-pressed', String(splitReg && !region));
+    $('cResults').innerHTML = renderRegionList(list, card, splitReg && !region, '<div class="f-empty">조건에 맞는 챌린지가 없습니다. 필터나 검색어를 바꾸거나 초기화를 눌러 주세요.</div>');
     $('cCsv').disabled = !list.length;
-    $('cTotal').textContent = [labels[group], domain.value, mode.value, host.value, region.value, format, month && monthName(month)].filter(Boolean).join(' · ') + ' ' + list.length + '건';
+    $('cTotal').textContent = [labels[group], region && regionDisp(region), domain.value, mode.value, host.value, format, month && monthName(month)].filter(Boolean).join(' · ') + ' ' + list.length + '건';
     $('number').textContent = list.length + ' / ' + all.length + '건';
     $('viewLabel').textContent = '글로벌 챌린지 · ' + labels[group];
     syncURL();
@@ -3741,20 +3920,23 @@ const challengeDirectory = (() => {
     if (domain.value) p.set('cd', domain.value);
     if (mode.value) p.set('cm', mode.value);
     if (host.value) p.set('ch', host.value);
-    if (region.value) p.set('cr', region.value);
+    if (region) p.set('cr', region);
+    if (splitReg && !region) p.set('csplit', '1');
     if (format) p.set('cf', format);
     if (month) p.set('cmo', month);
     if (query.value.trim()) p.set('cq', query.value.trim());
     if (activeOnly.checked) p.set('chide', '1');
   }
-  const clearChallenges = () => { query.value = domain.value = mode.value = host.value = region.value = ''; group = 'all'; format = month = ''; activeOnly.checked = false; };
-  query.oninput = domain.onchange = mode.onchange = host.onchange = region.onchange = draw;
+  const clearChallenges = () => { query.value = domain.value = mode.value = host.value = ''; region = ''; splitReg = false; group = 'all'; format = month = ''; activeOnly.checked = false; };
+  query.oninput = domain.onchange = mode.onchange = host.onchange = draw;
+  regSwitch.onclick = e => { const b = e.target.closest('button'); if (!b) return; region = b.dataset.reg; if (region) splitReg = false; draw(); };
+  splitBtn.onclick = () => { if (region) return; splitReg = !splitReg; draw(); };
   activeOnly.onchange = () => { if (activeOnly.checked && ['closed','limited'].includes(group)) group = 'all'; draw(); };
   $('cReset').onclick = () => { clearChallenges(); draw(); };
   $('cShare').onclick = () => $('shareBtn').click();
   $('cCsv').onclick = () => {
     const records = [['챌린지','분야','진행 방식','주최 구분','지역','상태','일정','상금·지원 규모','대상 및 조건','출처','추가 자료','자료 기준일','보상 형태','장비 이용 방식','접수·마감 → 결과','일정 비고','경쟁률·수상률','통계 출처'],
-      ...select(rows()).map(f => [f.title, f.cDomain, f.cMode, f.cHost, f.region, labels[f.group], f.deadline, f.amount, [f.detail, f.terms].filter(Boolean).join(' '), f.links[0], f.links.slice(1).join(' | '), checked, f.support.join(' | '), (f.method||[]).join(' | '), f.rounds.map(roundsText).join(' | '), f.note||'', (f.stats||[]).map(statsText).join(' | ')||'미확인', (f.stats||[]).map(s => s[4]).join(' | ')])];
+      ...select(rows()).map(f => [f.title, f.cDomain, f.cMode, f.cHost, regionDisp(f.region), labels[f.group], f.deadline, f.amount, [f.detail, f.terms].filter(Boolean).join(' '), f.links[0], f.links.slice(1).join(' | '), checked, f.support.join(' | '), (f.method||[]).join(' | '), f.rounds.map(roundsText).join(' | '), f.note||'', (f.stats||[]).map(statsText).join(' | ')||'미확인', (f.stats||[]).map(s => s[4]).join(' | ')])];
     const csv = records.map(r => r.map(v => { const s = String(v ?? ''); return '"' + (/^\s*[=+@-]/.test(s) ? "'" : '') + s.replaceAll('"', '""') + '"'; }).join(',')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff', csv], {type:'text/csv;charset=utf-8'}));
