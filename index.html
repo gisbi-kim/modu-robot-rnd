@@ -510,11 +510,11 @@ footer b{color:var(--navy)}
 @media(max-width:540px){.scope-row{flex-direction:column;align-items:stretch}.reg-bar{width:100%}.reg-switch{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.reg-switch button{justify-content:center;padding:8px 4px;font-size:12px}.split-btn{width:100%}.gear-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gear-tools select{width:100%}.gear-tools label{font-size:12px}}
 
 .nav-tabs{max-width:100%;min-width:0}
-.ntab .nav-mini,.fund-only,.chal-only{display:none}
-main.is-funding .gov-only,main.is-funding #kpis,main.is-funding #urgentBar,main.is-funding .nav-hint,main.is-funding footer,main.is-challenges .gov-only,main.is-challenges #kpis,main.is-challenges #urgentBar,main.is-challenges .nav-hint,main.is-challenges footer{display:none}
-main.is-funding .fund-only,main.is-challenges .chal-only{display:block}
-main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first-child{flex:1;min-width:min(100%,340px)}
-#panelFunding,#panelChallenges{overflow-wrap:anywhere;padding-top:20px}
+.ntab .nav-mini,.fund-only,.chal-only,.globe-only{display:none}
+main.is-funding .gov-only,main.is-funding #kpis,main.is-funding #urgentBar,main.is-funding .nav-hint,main.is-funding footer,main.is-challenges .gov-only,main.is-challenges #kpis,main.is-challenges #urgentBar,main.is-challenges .nav-hint,main.is-challenges footer,main.is-globe .gov-only,main.is-globe #kpis,main.is-globe #urgentBar,main.is-globe .nav-hint,main.is-globe footer{display:none}
+main.is-funding .fund-only,main.is-challenges .chal-only,main.is-globe .globe-only{display:block}
+main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first-child,main.is-globe .hero-top>div:first-child{flex:1;min-width:min(100%,340px)}
+#panelFunding,#panelChallenges,#panelGlobe{overflow-wrap:anywhere;padding-top:20px}
 .f-head,.f-actions,.f-tools,.f-meta,.f-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .f-head,.f-meta{justify-content:space-between;gap:10px}
 .f-head h2{font-size:18px;margin:0;color:var(--navy);letter-spacing:-.02em}
@@ -576,7 +576,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
  .f-row:first-of-type{border-top:none}.f-row h3{font-size:16px}
  .f-when{margin:0}.f-tools{gap:6px;padding:9px}#fQuery,#cQuery{flex-basis:100%}
  .f-tools select{flex:1;min-width:0}
- .is-funding .hero-counter,.is-challenges .hero-counter{display:none}
+ .is-funding .hero-counter,.is-challenges .hero-counter,.is-globe .hero-counter{display:none}
  .f-meta{gap:2px}.f-meta span{width:100%;font-size:11.8px}
 }
 @media(max-width:540px){
@@ -650,6 +650,149 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
 @media print{.f-insights{display:none}}
 
 #fPeak,#cPeak{font-weight:700;color:#0f675f;margin-left:auto}@media(max-width:850px){#fPeak,#cPeak{margin-left:0}}
+
+/* ==================== TAB 7: GLOBAL 3D GLOBE ==================== */
+.globe-jump-btn{background:#f0fdfa!important;border-color:#5eead4!important;color:#0f766e!important;font-weight:800}
+.globe-jump-btn:hover{background:#ccfbf1!important;border-color:#0d9488!important}
+.gl-scope-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:14px 0 10px}
+.gl-scope-switch{display:inline-flex;gap:3px;border-radius:11px;background:#e3ebf2;padding:4px;flex-wrap:wrap;max-width:100%}
+.gl-scope-switch button{cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border:0;border-radius:8px;color:#405668;font:inherit;font-size:13.2px;font-weight:750;background:transparent;white-space:nowrap}
+.gl-scope-switch button:hover:not([aria-pressed=true]){background:rgba(255,255,255,.65);color:var(--navy)}
+.gl-scope-switch button b{font-size:12px;color:#0f766e;font-variant-numeric:tabular-nums}
+.gl-scope-switch button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:var(--shadow)}
+.gl-scope-switch button[data-gscope="funding"][aria-pressed=true]{background:#0f766e;color:#fff}
+.gl-scope-switch button[data-gscope="funding"][aria-pressed=true] b{color:#99f6e4}
+.gl-scope-switch button[data-gscope="challenges"][aria-pressed=true]{background:#b45309;color:#fff}
+.gl-scope-switch button[data-gscope="challenges"][aria-pressed=true] b{color:#fde68a}
+.gl-scope-switch button[data-gscope="gear"][aria-pressed=true]{background:#6d28d9;color:#fff}
+.gl-scope-switch button[data-gscope="gear"][aria-pressed=true] b{color:#ddd6fe}
+
+.gl-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:11px 12px;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:14px}
+.gl-filters :is(input,select,button){font-size:13px;height:36px;padding:0 11px}
+.gl-filters input[type=search]{flex:1;min-width:190px;max-width:none}
+.gl-filters label{display:inline-flex;align-items:center;gap:6px;font-size:12.6px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap;padding:0 4px}
+.gl-filters input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:#0f766e}
+
+.gl-layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(350px,0.92fr);gap:16px;align-items:start}
+.gl-stage-card{background:radial-gradient(circle at 38% 34%,#13314d 0%,#0b1e32 58%,#06111e 100%);border:1px solid #1e3a5f;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 14px 36px rgba(7,19,32,.22);color:#e2e8f0;user-select:none}
+.gl-top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 14px;background:rgba(6,17,30,.58);border-bottom:1px solid rgba(148,163,184,.14);backdrop-filter:blur(6px)}
+.gl-regions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.gl-rbtn{border:1px solid rgba(148,163,184,.28);background:rgba(255,255,255,.06);color:#e2e8f0;border-radius:999px;padding:4px 10px;font:inherit;font-size:11.8px;font-weight:700;cursor:pointer;transition:all .14s;white-space:nowrap}
+.gl-rbtn:hover{background:rgba(94,234,212,.16);border-color:#5eead4;color:#fff}
+.gl-rbtn.on{background:#0d9488;border-color:#5eead4;color:#fff}
+.gl-kpi-mini{display:flex;gap:10px;align-items:center;font-size:11.6px;color:#94a3b8;white-space:nowrap}
+.gl-kpi-mini b{color:#5eead4;font-weight:800}
+
+.gl-canvas-wrap{position:relative;width:100%;height:570px;cursor:grab;touch-action:none}
+.gl-canvas-wrap.dragging{cursor:grabbing}
+.gl-canvas-wrap.hovering{cursor:pointer}
+.gl-canvas-wrap canvas{display:block;width:100%;height:100%}
+
+.gl-tooltip{position:absolute;pointer-events:none;z-index:8;background:rgba(9,23,38,.94);border:1px solid rgba(94,234,212,.45);border-radius:11px;padding:10px 12px;color:#f1f5f9;font-size:12px;line-height:1.45;min-width:210px;max-width:290px;box-shadow:0 10px 28px rgba(0,0,0,.42);backdrop-filter:blur(8px);transform:translate(14px,-50%)}
+.gl-tooltip.flip-x{transform:translate(calc(-100% - 14px),-50%)}
+.gl-tooltip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;color:#fff;margin-bottom:4px}
+.gl-tooltip-cnt{background:rgba(94,234,212,.18);color:#5eead4;border-radius:999px;padding:1px 7px;font-size:11px}
+.gl-tooltip-cats{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 6px;font-size:11px}
+.gl-tooltip-cats span{padding:1px 6px;border-radius:5px;font-weight:700}
+.gl-tc-fund{background:rgba(20,184,166,.22);color:#5eead4}
+.gl-tc-chal{background:rgba(245,158,11,.24);color:#fcd34d}
+.gl-tc-gear{background:rgba(139,92,246,.26);color:#ddd6fe}
+.gl-tc-due{background:rgba(244,63,94,.26);color:#fda4af}
+.gl-tooltip-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;color:#cbd5e1;font-size:11.3px}
+.gl-tooltip-list li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-tooltip-hint{margin-top:5px;font-size:10.6px;color:#94a3b8}
+
+.gl-overlay-bl{position:absolute;left:12px;bottom:12px;z-index:5;background:rgba(6,17,30,.72);border:1px solid rgba(148,163,184,.2);border-radius:10px;padding:7px 11px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.3px;color:#cbd5e1;backdrop-filter:blur(6px)}
+.gl-leg-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.gl-leg-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.gl-leg-pulse{width:10px;height:10px;border-radius:50%;border:2px solid #fb7185;display:inline-block;box-shadow:0 0 6px #fb7185}
+
+.gl-overlay-br{position:absolute;right:12px;bottom:12px;z-index:5;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.gl-ctrl-btn{border:1px solid rgba(148,163,184,.28);background:rgba(6,17,30,.78);color:#e2e8f0;border-radius:8px;height:32px;padding:0 10px;font:inherit;font-size:11.8px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;backdrop-filter:blur(6px);transition:all .14s}
+.gl-ctrl-btn:hover{background:rgba(255,255,255,.14);border-color:#5eead4;color:#fff}
+.gl-ctrl-btn.on{background:rgba(13,148,136,.35);border-color:#5eead4;color:#99f6e4}
+.gl-ctrl-btn.sq{width:32px;padding:0;justify-content:center;font-size:15px}
+
+.gl-hub-strip{padding:10px 14px;background:rgba(6,17,30,.48);border-top:1px solid rgba(148,163,184,.14);display:flex;align-items:center;gap:6px;overflow-x:auto}
+.gl-hub-strip-lbl{font-size:11.2px;font-weight:800;color:#94a3b8;white-space:nowrap;margin-right:2px}
+.gl-hchip{border:1px solid rgba(148,163,184,.24);background:rgba(255,255,255,.06);color:#e2e8f0;border-radius:999px;padding:3px 9px;font:inherit;font-size:11.4px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:all .14s}
+.gl-hchip b{color:#5eead4;font-variant-numeric:tabular-nums}
+.gl-hchip:hover{background:rgba(94,234,212,.16);border-color:#5eead4;color:#fff}
+.gl-hchip.on{background:#0d9488;border-color:#5eead4;color:#fff}
+.gl-hchip.on b{color:#fff}
+
+/* Inspector side panel */
+.gl-side{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:668px;overflow:hidden}
+.gl-side-head{padding:14px 16px;border-bottom:1px solid var(--line);background:#f8fafc;display:flex;flex-direction:column;gap:8px}
+.gl-side-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.gl-side-title{margin:0;font-size:16px;font-weight:800;color:var(--navy);line-height:1.3}
+.gl-side-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.gl-clear-sel{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:4px 9px;font:inherit;font-size:11.8px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gl-clear-sel:hover{background:#f1f5f9;border-color:var(--navy);color:var(--navy)}
+.gl-side-stats{display:flex;gap:6px;flex-wrap:wrap;font-size:11.6px}
+.gl-sbadge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-weight:750}
+.gl-sbadge.s-fund{background:#ccfbf1;color:#0f766e}
+.gl-sbadge.s-chal{background:#fef3c7;color:#92400e}
+.gl-sbadge.s-gear{background:#ede9fe;color:#5b21b6}
+.gl-sbadge.s-due{background:#ffe4e6;color:#be123c}
+
+.gl-side-list{overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.gl-card{border:1px solid var(--line);border-left:4px solid #0d9488;border-radius:11px;padding:12px 13px;background:#fff;transition:all .14s;display:flex;flex-direction:column;gap:6px}
+.gl-card:hover{border-color:#94a3b8;box-shadow:var(--shadow);background:#fbfefd}
+.gl-card.is-chal{border-left-color:#d97706}
+.gl-card.is-gear-only{border-left-color:#7c3aed}
+.gl-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.gl-card-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;font-weight:750}
+.gl-cat-pill{padding:2px 7px;border-radius:5px;font-weight:800;font-size:10.8px}
+.gl-cat-pill.c-fund{background:#ccfbf1;color:#0f766e}
+.gl-cat-pill.c-chal{background:#fef3c7;color:#92400e}
+.gl-cat-pill.c-gear{background:#ede9fe;color:#5b21b6}
+.gl-loc-pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#475569;background:#f1f5f9;border-radius:5px;padding:2px 7px;font-weight:700}
+.gl-loc-pill.venue{background:#e0f2fe;color:#075985}
+.gl-card h3{margin:0;font-size:14.2px;font-weight:800;color:var(--navy);line-height:1.38}
+.gl-card-meta{display:flex;flex-direction:column;gap:2px;font-size:12.2px}
+.gl-card-amt{font-weight:800;color:#0f2537}
+.gl-card-due{color:#475569;font-weight:650}
+.gl-card-due em{font-style:normal;color:#be123c;font-weight:800;background:#ffe4e6;padding:1px 6px;border-radius:4px;margin-right:5px;font-size:11px}
+.gl-card-desc{margin:0;font-size:12.2px;color:var(--ink-2);line-height:1.5}
+.gl-card-terms{margin:0;font-size:11.6px;color:#92400e;line-height:1.45}
+.gl-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed #e2e8f0;margin-top:2px}
+.gl-card-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gl-card-links a{color:#0f766e;font-weight:750;font-size:12px;text-decoration:none}
+.gl-card-links a:hover{text-decoration:underline}
+.gl-card-btns{display:flex;gap:5px;align-items:center}
+.gl-mini-btn{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:6px;padding:3px 8px;font:inherit;font-size:11.2px;font-weight:700;cursor:pointer}
+.gl-mini-btn:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+
+/* Country breakdown grid below globe */
+.gl-country-sec{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.gl-country-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.gl-country-head h3{margin:0;font-size:14.5px;font-weight:800;color:var(--navy)}
+.gl-country-head span{font-size:12px;color:var(--muted)}
+.gl-country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}
+.gl-ccard{border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:9px 11px;cursor:pointer;text-align:left;font:inherit;transition:all .14s;display:flex;flex-direction:column;gap:4px}
+.gl-ccard:hover{border-color:#0d9488;background:#f0fdfa;transform:translateY(-1px)}
+.gl-ccard.on{border-color:#0f766e;background:#0f2537;color:#fff}
+.gl-ccard-top{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:13px}
+.gl-ccard.on .gl-ccard-top b{color:#5eead4}
+.gl-ccard-top b{color:#0f766e;font-variant-numeric:tabular-nums}
+.gl-ccard-sub{font-size:11px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.gl-ccard.on .gl-ccard-sub{color:#cbd5e1}
+
+@media(max-width:1120px){
+  .gl-layout{grid-template-columns:1fr}
+  .gl-canvas-wrap{height:470px}
+  .gl-side{max-height:560px}
+}
+@media(max-width:640px){
+  .gl-canvas-wrap{height:380px}
+  .gl-scope-switch{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .gl-scope-switch button{justify-content:center;font-size:12.2px;padding:8px 6px}
+  .gl-overlay-bl{left:8px;bottom:8px;right:8px;justify-content:center;padding:5px 8px;font-size:10.5px}
+  .gl-overlay-br{right:8px;bottom:48px}
+  .gl-kpi-mini{display:none}
+}
+@media print{.gl-stage-card,.gl-filters,.gl-scope-bar{display:none}}
 </style>
 </head>
 <body>
@@ -666,6 +809,8 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
         <p class="hero-sub fund-only">국내외 연구비와 학생 프로그램, 로봇과 GPU를 지급하거나 빌려주는 기관을 찾을 수 있습니다.</p>
         <h1 class="chal-only">모두의 로봇 R&amp;D — 글로벌 챌린지</h1>
         <p class="hero-sub chal-only">로봇·피지컬 AI·자율주행·GPU 커널·에이전트 분야의 전 세계 경진대회와 상금·GPU·로봇 지원 일정을 한곳에서 탐색합니다.</p>
+        <h1 class="globe-only">모두의 로봇 R&amp;D — 글로벌 지구본</h1>
+        <p class="hero-sub globe-only">민간 펀드(129건)·로봇·GPU 장비(78건)·글로벌 챌린지(61건) 총 170건을 3D 인터랙티브 지구본 위에서 국가·도시·현장 개최지별로 한눈에 탐색합니다.</p>
         <h1 class="gov-only">모두의 로봇 R&amp;D — 2027 정부 연구과제 캘린더 &amp; 예산 분석</h1>
         <p class="hero-sub gov-only">25개 사업군 248건(로봇·AI 핵심 131건)을 원문 공고문·국회 확정예산 기준으로 검증하고, <b>산단 D-3 마감 · 타 부처 블루오션 · 로봇·AI 7대 세부 전공 · 39.4조 예산 및 심층 EDA</b>까지 통합한 로봇·AI 교수·연구자 공유 플랫폼입니다.</p>
       </div>
@@ -687,6 +832,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
       <button type="button" class="ntab" data-tab="strategy"><span class="nav-full">🎯 전공별 수주 전략 · 탐색기</span><span class="nav-mini">전공 전략</span> <span class="ntab-sub">7대 연구트랙</span></button>
       <button type="button" class="ntab" data-tab="funding"><span class="nav-full">🤝 민간 펀드</span><span class="nav-mini">민간 펀드</span> <span class="ntab-sub" id="fNavCount">129건</span></button>
       <button type="button" class="ntab" data-tab="challenges"><span class="nav-full">🏆 글로벌 챌린지</span><span class="nav-mini">챌린지</span> <span class="ntab-sub" id="cNavCount">61건</span></button>
+      <button type="button" class="ntab" data-tab="globe"><span class="nav-full">🌍 글로벌 지구본</span><span class="nav-mini">🌍 지구본</span> <span class="ntab-sub" id="gNavCount">170건</span></button>
     </div>
     <div class="nav-hint">분석 차트·ID를 클릭하면 <b>캘린더 해당 조건</b>으로 즉시 연동됩니다.</div>
   </nav>
@@ -837,6 +983,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
         <p>공개 자료 기준 <span id="fAsOf"></span> · <span id="fScopeInfo"></span></p>
       </div>
       <div class="f-actions">
+        <button class="btn-sec globe-jump-btn" type="button" id="fToGlobe">🌍 지구본으로 보기</button>
         <button class="btn-sec" type="button" id="fShare">링크 복사</button>
         <button class="btn-sec" type="button" id="fCsv">결과 CSV ↓</button>
       </div>
@@ -891,6 +1038,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
         <p>공개 자료 기준 <span id="cAsOf"></span> · 전 세계 로봇·피지컬 AI·GPU·에이전트 경진대회(현금 상금·GPU·로봇 지원 포함)</p>
       </div>
       <div class="f-actions">
+        <button class="btn-sec globe-jump-btn" type="button" id="cToGlobe">🌍 지구본으로 보기</button>
         <button class="btn-sec" type="button" id="cShare">링크 복사</button>
         <button class="btn-sec" type="button" id="cCsv">결과 CSV ↓</button>
       </div>
@@ -951,6 +1099,122 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
     <div class="f-note">ICRA 2027 공식 챌린지, RoboCup, Kaggle, Devpost, GPU MODE, ESA, NASA, 국내 주요 로봇·AI 경진대회 등 공개 자료를 기준으로 정리했습니다. 대회 일정, 상금, 하드웨어 제공 조건, 국적·소속 제한은 예고 없이 변경될 수 있으므로 참가 전 반드시 각 공식 안내 페이지를 확인하세요.</div>
   </section>
 
+  <!-- ==================== TAB 7: GLOBAL 3D GLOBE ==================== -->
+  <section id="panelGlobe" class="ana-wrap" aria-labelledby="gTitle" hidden>
+    <div class="f-head">
+      <div>
+        <h2 id="gTitle">글로벌 챌린지 · 민간 펀드 3D 지구본</h2>
+        <p>공개 자료 기준 <span id="gAsOf"></span> · 드래그로 지구본을 회전하고, 도시 핀이나 국가를 클릭해 해당 거점의 챌린지·민간 펀드·장비 지원을 탐색하세요.</p>
+      </div>
+      <div class="f-actions">
+        <button class="btn-sec" type="button" id="gShare">링크 복사</button>
+        <button class="btn-sec" type="button" id="gResetAll">초기화</button>
+      </div>
+    </div>
+
+    <div class="gl-scope-bar">
+      <div class="gl-scope-switch" id="gScopeSwitch" role="group" aria-label="지구본 표시 대상">
+        <button type="button" data-gscope="all" aria-pressed="true">🌐 전체 <b>170</b></button>
+        <button type="button" data-gscope="funding" aria-pressed="false">🤝 민간 펀드 <b>129</b></button>
+        <button type="button" data-gscope="challenges" aria-pressed="false">🏆 글로벌 챌린지 <b>61</b></button>
+        <button type="button" data-gscope="gear" aria-pressed="false">🤖 로봇·GPU 장비 <b>78</b></button>
+      </div>
+      <div class="reg-switch" id="gRegSwitch" role="group" aria-label="권역 필터">
+        <button type="button" data-reg="" aria-pressed="true">전체 <b></b></button>
+        <button type="button" data-reg="국내" aria-pressed="false">🇰🇷 국내 <b></b></button>
+        <button type="button" data-reg="해외" aria-pressed="false">🌐 국제 <b></b></button>
+      </div>
+    </div>
+
+    <div class="gl-filters" role="search" aria-label="지구본 필터">
+      <input type="search" id="gQuery" aria-label="도시, 국가, 기관, 키워드 검색" placeholder="도시, 국가, 기관, 키워드 검색 (예: 서울, ICRA, NVIDIA, 뉘른베르크, GPU)" maxlength="120">
+      <select id="gStatus" aria-label="모집 상태">
+        <option value="all">상태 전체</option>
+        <option value="dated">🔥 마감 예정</option>
+        <option value="rolling">🔄 상시·정기</option>
+        <option value="verify">🔍 확인 필요</option>
+        <option value="closed">회차 마감</option>
+        <option value="limited">대상 외</option>
+      </select>
+      <select id="gTag" aria-label="지원·보상 유형">
+        <option value="">지원·보상 전체</option>
+        <option value="cash">💵 현금·연구비</option>
+        <option value="prize">🏆 상금</option>
+        <option value="gpu">⚡ GPU·NPU·TPU</option>
+        <option value="cloud">☁️ 클라우드·API</option>
+        <option value="robot">🤖 로봇·장비·키트</option>
+        <option value="fellow">🎓 장학·여비</option>
+      </select>
+      <select id="gLocType" aria-label="위치 기준">
+        <option value="">위치 기준 전체</option>
+        <option value="venue">📍 현장 개최·실물 시설</option>
+        <option value="hq">🏢 주관 거점·온라인</option>
+      </select>
+      <label><input type="checkbox" id="gActiveOnly">마감·대상 외 숨기기</label>
+    </div>
+
+    <div class="gl-layout">
+      <div class="gl-stage-card">
+        <div class="gl-top-bar">
+          <div class="gl-regions" id="gRegionJumps" role="group" aria-label="권역 빠른 이동">
+            <button type="button" class="gl-rbtn on" data-jump="global">🌐 글로벌</button>
+            <button type="button" class="gl-rbtn" data-jump="korea">🇰🇷 한국</button>
+            <button type="button" class="gl-rbtn" data-jump="na">🇺🇸 북미</button>
+            <button type="button" class="gl-rbtn" data-jump="eu">🇪🇺 유럽</button>
+            <button type="button" class="gl-rbtn" data-jump="asia">🌏 아시아·중동</button>
+          </div>
+          <div class="gl-kpi-mini" id="gStageKpi"></div>
+        </div>
+
+        <div class="gl-canvas-wrap" id="gCanvasWrap">
+          <canvas id="globeCanvas" aria-label="전 세계 챌린지 및 민간 펀드 3D 지구본"></canvas>
+          <div class="gl-tooltip" id="gTooltip" hidden></div>
+
+          <div class="gl-overlay-bl" aria-hidden="true">
+            <span class="gl-leg-item"><i class="gl-leg-dot" style="background:#14b8a6"></i>민간 펀드</span>
+            <span class="gl-leg-item"><i class="gl-leg-dot" style="background:#f59e0b"></i>챌린지</span>
+            <span class="gl-leg-item"><i class="gl-leg-dot" style="background:#a78bfa"></i>장비·GPU</span>
+            <span class="gl-leg-item"><i class="gl-leg-pulse"></i>마감 예정 포함</span>
+          </div>
+
+          <div class="gl-overlay-br">
+            <button type="button" class="gl-ctrl-btn sq" id="gZoomIn" title="확대">+</button>
+            <button type="button" class="gl-ctrl-btn sq" id="gZoomOut" title="축소">−</button>
+            <button type="button" class="gl-ctrl-btn on" id="gArcToggle" title="한국(서울)에서 선택·주요 거점으로 연결 아크 표시">✈️ 한국발 아크</button>
+            <button type="button" class="gl-ctrl-btn" id="gSpinToggle" title="자동 회전 켜기/끄기">↻ 자동회전</button>
+            <button type="button" class="gl-ctrl-btn" id="gViewReset" title="기본 시점으로 리셋">↺ 리셋</button>
+          </div>
+        </div>
+
+        <div class="gl-hub-strip" id="gHubStrip" aria-label="주요 도시 거점 바로가기"></div>
+      </div>
+
+      <aside class="gl-side" aria-label="선택 거점 프로그램 목록">
+        <div class="gl-side-head">
+          <div class="gl-side-top">
+            <div>
+              <h3 class="gl-side-title" id="gSideTitle">전 세계 전체 보기</h3>
+              <div class="gl-side-sub" id="gSideSub"></div>
+            </div>
+            <button type="button" class="gl-clear-sel" id="gClearSel" hidden>전체 보기 ✕</button>
+          </div>
+          <div class="gl-side-stats" id="gSideStats"></div>
+        </div>
+        <div class="gl-side-list" id="gSideList"></div>
+      </aside>
+    </div>
+
+    <div class="gl-country-sec">
+      <div class="gl-country-head">
+        <h3>국가별 분포 · 클릭하면 해당 국가로 지구본 이동</h3>
+        <span id="gCountryMeta"></span>
+      </div>
+      <div class="gl-country-grid" id="gCountryGrid"></div>
+    </div>
+
+    <div class="f-note">지구본 핀 위치는 현장 결선·개최지(예: ICRA 2027 서울 COEX, RoboCup 2027 독일 뉘른베르크, Alpine Rover 스위스 다보스, A2RL 아부다비 등)가 명시된 경우 개최지 기준으로, 온라인·상시 프로그램은 주관 기관·플랫폼 본사 거점 기준으로 배치했습니다. 각 카드의 위치 배지(<code>📍 현장 개최</code> vs <code>🏢 주관 거점</code>)에서 기준을 확인할 수 있습니다.</div>
+  </section>
+
   <footer>
     <div class="disclaimer">
       <b>비공식 참고자료 안내 (Disclaimer)</b> — <b>모두의 로봇 R&amp;D (`modu-robot-rnd`)</b>는 공개된 정부 부처·전문기관의 공고문, 사업설명회 자료, 국회 확정예산·예산안 및 공개 보도를 바탕으로 로봇·AI 연구자 커뮤니티를 위해 정리한 비공식 참고자료입니다. 실제 과제 지원 시 최종 신청 자격(주관·참여 조건, 3책5공, 기관별 제한 여부 등), 접수 마감 시각, 연구비 규모는 반드시 <a href="https://www.iris.go.kr/" target="_blank" rel="noopener">범부처통합연구지원시스템(IRIS) ↗</a> 및 각 전담기관의 최신 본공고문을 직접 확인해 주시기 바랍니다.
@@ -970,6 +1234,7 @@ main.is-funding .hero-top>div:first-child,main.is-challenges .hero-top>div:first
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="world-110m.js"></script>
 <script>
 function getTodayKST() {
   try {
@@ -1624,6 +1889,11 @@ function syncURL() {
       history.replaceState(null,'',location.pathname+'?'+p.toString());
       return;
     }
+    if (state.tab === 'globe') {
+      globeDirectory.setParams(p);
+      history.replaceState(null,'',location.pathname+'?'+p.toString());
+      return;
+    }
     if (state.groupBy !== 'g') p.set('gb', state.groupBy);
     if (state.preset !== 'all') p.set('preset', state.preset);
     if (state.month) p.set('m', state.month);
@@ -1645,7 +1915,7 @@ function syncURL() {
 function restoreFromURL() {
   try {
     const p = new URLSearchParams(location.search);
-    if (p.has('tab') && ['calendar','budget','eda','strategy','funding','challenges'].includes(p.get('tab'))) state.tab = p.get('tab');
+    if (p.has('tab') && ['calendar','budget','eda','strategy','funding','challenges','globe'].includes(p.get('tab'))) state.tab = p.get('tab');
     if (p.has('gb') && ['g','flat','lead','sizeBand','durBand'].includes(p.get('gb'))) state.groupBy = p.get('gb');
     if (p.has('preset')) state.preset = p.get('preset');
     if (p.has('m')) state.month = p.get('m');
@@ -2098,7 +2368,8 @@ function exportICS(items, filename) {
 /* ==================== DEEP LINKING & TAB SWITCHING ==================== */
 let analysisBuilt = false;
 function switchTab(tabName, shouldScroll=false) {
-  const leavingSpecial = (state.tab === 'funding' || state.tab === 'challenges') && !['funding','challenges'].includes(tabName);
+  const specialTabs = ['funding','challenges','globe'];
+  const leavingSpecial = specialTabs.includes(state.tab) && !specialTabs.includes(tabName);
   state.tab = tabName;
   document.querySelectorAll('.ntab').forEach(b => b.classList.toggle('on', b.dataset.tab === tabName));
   $('panelCalendar').hidden = (tabName !== 'calendar');
@@ -2107,9 +2378,11 @@ function switchTab(tabName, shouldScroll=false) {
   $('panelStrategy').hidden = (tabName !== 'strategy');
   $('panelFunding').hidden = (tabName !== 'funding');
   $('panelChallenges').hidden = (tabName !== 'challenges');
-  document.title = tabName==='funding' ? '민간 펀드 · 모두의 로봇 R&D' : tabName==='challenges' ? '글로벌 챌린지 · 모두의 로봇 R&D' : originalSiteTitle;
+  $('panelGlobe').hidden = (tabName !== 'globe');
+  document.title = tabName==='funding' ? '민간 펀드 · 모두의 로봇 R&D' : tabName==='challenges' ? '글로벌 챌린지 · 모두의 로봇 R&D' : tabName==='globe' ? '글로벌 지구본 · 모두의 로봇 R&D' : originalSiteTitle;
   document.querySelector('main').classList.toggle('is-funding', tabName === 'funding');
   document.querySelector('main').classList.toggle('is-challenges', tabName === 'challenges');
+  document.querySelector('main').classList.toggle('is-globe', tabName === 'globe');
   for(const b of $('mainTabs').children) b.setAttribute('aria-pressed',String(b.dataset.tab===tabName));
   if (tabName === 'funding') {
     fundingDirectory.draw();
@@ -2121,13 +2394,18 @@ function switchTab(tabName, shouldScroll=false) {
     if (shouldScroll) document.querySelector('.workspace-nav').scrollIntoView({block:'start'});
     return;
   }
+  if (tabName === 'globe') {
+    globeDirectory.draw();
+    if (shouldScroll) document.querySelector('.workspace-nav').scrollIntoView({block:'start'});
+    return;
+  }
   if (leavingSpecial && tabName !== 'calendar') render();
   if (tabName !== 'calendar' && !analysisBuilt) {
     buildAnalysisPanels();
     analysisBuilt = true;
   }
   syncURL();
-  const tabLabels = {calendar:'캘린더', budget:'정부예산 분석', eda:'심층 EDA', strategy:'전공별 수주전략', funding:'민간 펀드', challenges:'글로벌 챌린지'};
+  const tabLabels = {calendar:'캘린더', budget:'정부예산 분석', eda:'심층 EDA', strategy:'전공별 수주전략', funding:'민간 펀드', challenges:'글로벌 챌린지', globe:'글로벌 지구본'};
   if (tabName !== 'calendar') {
     $('viewLabel').textContent = `${tabLabels[tabName]} 보기 중`;
   } else {
@@ -3758,6 +4036,7 @@ const fundingDirectory = (() => {
   gearRoute.onchange=draw;
   gearAsset.onchange=()=>{format='';draw()};
   activeOnly.onchange=()=>{if(activeOnly.checked&&['closed','limited'].includes(group))group='all';draw()};
+  $('fToGlobe').onclick=()=>{globeDirectory.openWith({scope:gear?'gear':'funding', region});};
   $('fShare').onclick=()=>$('shareBtn').click();
   $('fCsv').onclick=()=>{
     const records=[['프로그램','유형','상태','일정','지원 규모','대상 및 조건','출처','추가 자료','자료 기준일','지원 형태','접수·마감 → 결과','일정 비고','경쟁률·선정률·수상률','통계 출처','지역','공급 경로','장비 이용 방식'],
@@ -3770,7 +4049,14 @@ const fundingDirectory = (() => {
     setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   };
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
-  return {draw,setParams};
+  function focusEntry(title, wantGear){
+    gear=Boolean(wantGear);
+    clearFunding();
+    setMenu();
+    query.value=title;
+    switchTab('funding', true);
+  }
+  return {draw,setParams,focusEntry};
 })();
 
 const challengeDirectory = (() => {
@@ -3933,6 +4219,7 @@ const challengeDirectory = (() => {
   splitBtn.onclick = () => { if (region) return; splitReg = !splitReg; draw(); };
   activeOnly.onchange = () => { if (activeOnly.checked && ['closed','limited'].includes(group)) group = 'all'; draw(); };
   $('cReset').onclick = () => { clearChallenges(); draw(); };
+  $('cToGlobe').onclick = () => { globeDirectory.openWith({scope: 'challenges', region}); };
   $('cShare').onclick = () => $('shareBtn').click();
   $('cCsv').onclick = () => {
     const records = [['챌린지','분야','진행 방식','주최 구분','지역','상태','일정','상금·지원 규모','대상 및 조건','출처','추가 자료','자료 기준일','보상 형태','장비 이용 방식','접수·마감 → 결과','일정 비고','경쟁률·수상률','통계 출처'],
@@ -3945,7 +4232,1283 @@ const challengeDirectory = (() => {
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
-  return {draw, setParams};
+  function focusEntry(title) {
+    clearChallenges();
+    query.value = title;
+    switchTab('challenges', true);
+  }
+  return {draw, setParams, focusEntry};
+})();
+
+const globeDirectory = (() => {
+  const checked = FUNDING_CHECKED;
+  $('gAsOf').textContent = checked.replaceAll('-', '.');
+  $('gNavCount').textContent = FUNDING_ENTRIES.length + '건';
+
+  const HUBS = {
+    seoul:     {id:'seoul',     city:'서울',           country:'대한민국',   flag:'🇰🇷', iso:'410', lat:37.5665,  lng:126.9780},
+    suwon:     {id:'suwon',     city:'수원·화성',      country:'대한민국',   flag:'🇰🇷', iso:'410', lat:37.2636,  lng:127.0286},
+    daegu:     {id:'daegu',     city:'대구',           country:'대한민국',   flag:'🇰🇷', iso:'410', lat:35.8714,  lng:128.6014},
+    gwangju:   {id:'gwangju',   city:'광주',           country:'대한민국',   flag:'🇰🇷', iso:'410', lat:35.1595,  lng:126.8526},
+    busan:     {id:'busan',     city:'부산',           country:'대한민국',   flag:'🇰🇷', iso:'410', lat:35.1796,  lng:129.0756},
+    sejong:    {id:'sejong',    city:'세종·진천',      country:'대한민국',   flag:'🇰🇷', iso:'410', lat:36.8554,  lng:127.4355},
+    sf:        {id:'sf',        city:'샌프란시스코',   country:'미국',       flag:'🇺🇸', iso:'840', lat:37.7749,  lng:-122.4194},
+    sv:        {id:'sv',        city:'실리콘밸리',     country:'미국',       flag:'🇺🇸', iso:'840', lat:37.3861,  lng:-122.0839},
+    stanford:  {id:'stanford',  city:'스탠퍼드·팔로알토', country:'미국',    flag:'🇺🇸', iso:'840', lat:37.4275,  lng:-122.1697},
+    davis:     {id:'davis',     city:'데이비스(CA)',   country:'미국',       flag:'🇺🇸', iso:'840', lat:38.5449,  lng:-121.7405},
+    la:        {id:'la',        city:'로스앤젤레스·어바인', country:'미국',  flag:'🇺🇸', iso:'840', lat:33.6846,  lng:-117.8265},
+    sb:        {id:'sb',        city:'산타바바라(CA)', country:'미국',       flag:'🇺🇸', iso:'840', lat:34.4208,  lng:-119.6982},
+    seattle:   {id:'seattle',   city:'시애틀·레드먼드', country:'미국',      flag:'🇺🇸', iso:'840', lat:47.6062,  lng:-122.3321},
+    utah:      {id:'utah',      city:'유타 MDRS',      country:'미국',       flag:'🇺🇸', iso:'840', lat:38.4064,  lng:-110.7919},
+    oklahoma:  {id:'oklahoma',  city:'오클라호마',     country:'미국',       flag:'🇺🇸', iso:'840', lat:36.1540,  lng:-95.9928},
+    austin:    {id:'austin',    city:'오스틴(TX)',     country:'미국',       flag:'🇺🇸', iso:'840', lat:30.2672,  lng:-97.7431},
+    chicago:   {id:'chicago',   city:'시카고(IL)',     country:'미국',       flag:'🇺🇸', iso:'840', lat:41.8781,  lng:-87.6298},
+    nyc:       {id:'nyc',       city:'뉴욕',           country:'미국',       flag:'🇺🇸', iso:'840', lat:40.7128,  lng:-74.0060},
+    boston:    {id:'boston',    city:'보스턴(MA)',     country:'미국',       flag:'🇺🇸', iso:'840', lat:42.3601,  lng:-71.0589},
+    dc:        {id:'dc',        city:'워싱턴 D.C.',    country:'미국',       flag:'🇺🇸', iso:'840', lat:38.9072,  lng:-77.0369},
+    nc:        {id:'nc',        city:'노스캐롤라이나', country:'미국',       flag:'🇺🇸', iso:'840', lat:35.7915,  lng:-78.7811},
+    atlanta:   {id:'atlanta',   city:'애틀랜타(GA)',   country:'미국',       flag:'🇺🇸', iso:'840', lat:33.7756,  lng:-84.3963},
+    toronto:   {id:'toronto',   city:'토론토·워털루',  country:'캐나다',     flag:'🇨🇦', iso:'124', lat:43.6532,  lng:-79.3832},
+    london:    {id:'london',    city:'런던·옥스퍼드',  country:'영국',       flag:'🇬🇧', iso:'826', lat:51.5072,  lng:-0.1276},
+    amsterdam: {id:'amsterdam', city:'암스테르담·노르드베이크', country:'네덜란드', flag:'🇳🇱', iso:'528', lat:52.3676, lng:4.9041},
+    nuremberg: {id:'nuremberg', city:'뉘른베르크',     country:'독일',       flag:'🇩🇪', iso:'276', lat:49.4521,  lng:11.0767},
+    munich:    {id:'munich',    city:'뮌헨·아우크스부르크', country:'독일',  flag:'🇩🇪', iso:'276', lat:48.3705,  lng:10.8978},
+    karlsruhe: {id:'karlsruhe', city:'카를스루에',     country:'독일',       flag:'🇩🇪', iso:'276', lat:49.0069,  lng:8.4037},
+    davos:     {id:'davos',     city:'다보스·취리히',  country:'스위스',     flag:'🇨🇭', iso:'756', lat:46.8027,  lng:9.8360},
+    lausanne:  {id:'lausanne',  city:'로잔',           country:'스위스',     flag:'🇨🇭', iso:'756', lat:46.5197,  lng:6.6323},
+    milan:     {id:'milan',     city:'밀라노',         country:'이탈리아',   flag:'🇮🇹', iso:'380', lat:45.4642,  lng:9.1900},
+    prague:    {id:'prague',    city:'프라하',         country:'체코',       flag:'🇨🇿', iso:'203', lat:50.0755,  lng:14.4378},
+    tokyo:     {id:'tokyo',     city:'도쿄',           country:'일본',       flag:'🇯🇵', iso:'392', lat:35.6762,  lng:139.6503},
+    beijing:   {id:'beijing',   city:'베이징',         country:'중국',       flag:'🇨🇳', iso:'156', lat:39.9042,  lng:116.4074},
+    shanghai:  {id:'shanghai',  city:'상하이',         country:'중국',       flag:'🇨🇳', iso:'156', lat:31.2304,  lng:121.4737},
+    shenzhen:  {id:'shenzhen',  city:'선전',           country:'중국',       flag:'🇨🇳', iso:'156', lat:22.5431,  lng:114.0579},
+    singapore: {id:'singapore', city:'싱가포르',       country:'싱가포르',   flag:'🇸🇬', iso:'702', lat:1.3521,   lng:103.8198},
+    penang:    {id:'penang',    city:'페낭',           country:'말레이시아', flag:'🇲🇾', iso:'458', lat:5.4164,   lng:100.3327},
+    bengaluru: {id:'bengaluru', city:'벵갈루루',       country:'인도',       flag:'🇮🇳', iso:'356', lat:12.9716,  lng:77.5946},
+    abudhabi:  {id:'abudhabi',  city:'아부다비',       country:'아랍에미리트', flag:'🇦🇪', iso:'784', lat:24.4539, lng:54.3773},
+    capetown:  {id:'capetown',  city:'케이프타운',     country:'남아프리카공화국', flag:'🇿🇦', iso:'710', lat:-33.9249, lng:18.4241}
+  };
+
+  function resolveGeo(f) {
+    const t = f.title;
+    const isChal = f.kind === '경진대회';
+    const rules = [
+      [/ICRA 2027/, 'seoul', '현장 개최 · 서울 COEX', true],
+      [/NVIDIA AI Day Seoul/, 'seoul', '현장 행사 · 서울', true],
+      [/ROSCon 2026/, 'toronto', '현장 행사 · 토론토', true],
+      [/RoboSG!/, 'singapore', '현장 결선 · 싱가포르', true],
+      [/RoboColosseum/, 'singapore', '실물 평가 · NUS·싱가포르 거점', true],
+      [/Cytron/, 'penang', '주관 거점 · 말레이시아 페낭', false],
+      [/LUMOS Robotics/, 'shenzhen', '주관 거점 · 중국 선전', false],
+      [/Cyberwave/, 'milan', '주관 거점 · 이탈리아 밀라노', false],
+      [/Georgia Tech/, 'atlanta', '원격 테스트베드 · 애틀랜타', true],
+      [/딥엑스|DEEPX/, 'seoul', '현장 심사 · 서울·판교', true],
+      [/대구 PAC|국제로봇콘테스트/, 'daegu', '현장 개최 · 대구', true],
+      [/KIRIA/, 'daegu', '주관 거점 · 대구 KIRIA', false],
+      [/부산AI실증지원센터/, 'busan', '현장 이용 · 부산', true],
+      [/인공지능산업융합사업단/, 'gwangju', 'AI 데이터센터 · 광주', true],
+      [/과기정통부·NIPA/, 'sejong', '주관 거점 · 충북 진천·세종', false],
+      [/한국교통안전공단|미래자동차 컨소시엄/, 'suwon', '현장 개최 · 화성 K-City·수원', true],
+      [/삼성전자 SAIT|Samsung SAIT/, 'suwon', '주관 거점 · 수원·기흥', false],
+      [/로보티즈/, 'seoul', '현장 인턴십 · 서울 마곡', true],
+      [/현대모비스|KSME–LG/, 'seoul', '국내 개최 · 서울·수도권', true],
+      [/현대자동차그룹 · 자율주행챌린지|CJ대한통운/, 'seoul', '국내 개최 · 서울', false],
+      [/현대자동차그룹|삼성미래기술|포스코청암|LG연암|Qualcomm Innovation Fellowship Korea|AIEEV|관정이종환|정몽구|일주학술|대웅재단|서경배|아산사회복지/, 'seoul', '주관 거점 · 서울', false],
+      [/RoboCup@Home 2027|Healthcare Challenge@RoboCup 2027|ARM Challenge 2027/, 'nuremberg', '현장 결선 · 독일 뉘른베르크', true],
+      [/KIT · KUKA/, 'karlsruhe', '원격 실험실 · 독일 카를스루에', true],
+      [/KUKA Innovation|NEURA Robotics Challenge/, 'munich', '현장·유럽 거점 · 독일 남부', true],
+      [/NEURA/, 'munich', '주관 거점 · 독일 메칭겐', false],
+      [/Alpine Rover/, 'davos', '현장 개최 · 스위스 다보스', true],
+      [/RoboCup Federation/, 'davos', '주관 연맹 · 스위스', false],
+      [/White-Box Estimation/, 'lausanne', '플랫폼 거점 · 스위스 로잔', false],
+      [/Nebius|HOSTKEY/, 'amsterdam', '주관 거점 · 암스테르담', false],
+      [/ESA Kelvins/, 'amsterdam', '주관 거점 · ESA ESTEC', false],
+      [/Google DeepMind|Cooperative AI|EA Funds/, 'london', '주관 거점 · 영국 런던·옥스퍼드', false],
+      [/BOP Challenge/, 'prague', '주관 거점 · 체코 프라하', false],
+      [/Clearpath|Cohere/, 'toronto', '주관 거점 · 캐나다 온타리오', false],
+      [/A2RL/, 'abudhabi', '현장 개최 · 아부다비 야스마리나', true],
+      [/FLOSS\/fund/, 'bengaluru', '주관 거점 · 인도 벵갈루루', false],
+      [/Zindi/, 'capetown', '플랫폼 거점 · 남아공 케이프타운', false],
+      [/World Humanoid Robot Games/, 'beijing', '현장 개최 · 중국 베이징', true],
+      [/RoboChallenge GigaBrain/, 'beijing', '원격 실물평가 · 중국 베이징', true],
+      [/Microsoft Research Asia/, 'beijing', '방문 연구 · 베이징·도쿄·싱가포르', true],
+      [/AGIBOT WORLD|OpenDriveLab/, 'shanghai', '주관 거점 · 중국 상하이', false],
+      [/ManipArena/, 'shenzhen', '원격 실물평가 · 중국 선전', true],
+      [/Sony Research|Google PhD Fellowship · East Asia/, 'tokyo', '주관 거점 · 일본 도쿄', false],
+      [/RoboSub 2027/, 'la', '현장 개최 · 캘리포니아 어바인', true],
+      [/Hanzo/, 'la', '주관 거점 · 로스앤젤레스', false],
+      [/SUAS 2027/, 'oklahoma', '현장 개최 · 미국 오클라호마', true],
+      [/University Rover Challenge/, 'utah', '현장 개최 · 유타 MDRS', true],
+      [/Farm Robotics Challenge/, 'davis', '주관 거점 · UC Davis', false],
+      [/Google Quantum AI/, 'sb', '주관 거점 · 산타바바라', false],
+      [/GoAERO/, 'sv', '현장 결선 · NASA Ames', true],
+      [/Oracle for Research/, 'austin', '주관 거점 · 텍사스 오스틴', false],
+      [/Chameleon/, 'chicago', '테스트베드 · 시카고·텍사스', true],
+      [/Epic MegaGrants/, 'nc', '주관 거점 · 노스캐롤라이나', false],
+      [/MassRobotics|MathWorks|Hack-Nation/, 'boston', '주관 거점 · 보스턴(MA)', false],
+      [/NASA|Emergent Ventures/, 'dc', '주관 거점 · 워싱턴 D.C.', false],
+      [/Amazon|AWS|Microsoft|Yotta Labs|CloudRift|NeurIPS 2026 Smart Buildings/, 'seattle', '주관 거점 · 시애틀·레드먼드', false],
+      [/Modal|Hugging Face|Trace Labs|Alfred P\. Sloan|Schmidt Sciences|Research Software Catalyst|IBM|DEV ·|Lightning AI|Saturn Cloud|NFL Big Data Bowl/, 'nyc', '주관 거점 · 뉴욕', false],
+      [/Stanford|Robotics Center|OpenCV|Toyota Research Institute/, 'stanford', '주관 거점 · 스탠퍼드·팔로알토', false],
+      [/Astera Institute/, 'sf', '상주 레지던시 · 캘리포니아 에머리빌', true],
+      [/NVIDIA|AMD|Google|Apple|Cisco|Cerebras|Honda Research Institute USA|Intrinsic|MLSys 2026/, 'sv', isChal ? '주관 거점 · 실리콘밸리' : '주관 거점 · 실리콘밸리', false],
+      [/Anthropic|OpenAI|GitHub|Kaggle|Lambda|Together AI|Thinking Machines|Coefficient Giving|Survival and Flourishing|Center for AI Safety|Foresight Institute|fal Research|Inference\.net|goose Grant|ARC Prize|GARC/, 'sf', '주관 거점 · 샌프란시스코 베이', false]
+    ];
+    for (const [re, hubId, locBasis, isVenue] of rules) {
+      if (re.test(t)) return { ...HUBS[hubId], locBasis, isVenue };
+    }
+    return { ...HUBS.sf, locBasis: '주관 거점', isVenue: false };
+  }
+
+  const enrichedBase = FUNDING_ENTRIES.map((f, idx) => ({
+    ...f,
+    _idx: idx,
+    _geo: resolveGeo(f),
+    _isFund: !f.external,
+    _isChal: f.kind === '경진대회',
+    _isGear: Boolean(f.method && f.method.length)
+  }));
+
+  const statusLabels = {all:'전체',dated:'마감 예정',rolling:'상시·정기',verify:'확인 필요',closed:'회차 마감',limited:'대상 외'};
+  const statusOrder = ['dated','rolling','verify','closed','limited'];
+  const tagBucket = f => {
+    const allTags = [...f.support, ...(f.method || [])];
+    const out = new Set();
+    for (const t of allTags) {
+      const cls = tagMeta(t).cls;
+      if (cls === 't-cash') out.add('cash');
+      else if (cls === 't-prize') out.add('prize');
+      else if (cls === 't-gpu') out.add('gpu');
+      else if (cls === 't-cloud' || cls === 't-api') out.add('cloud');
+      else if (cls === 't-robot') out.add('robot');
+      else if (cls === 't-fellow') out.add('fellow');
+    }
+    return out;
+  };
+  for (const e of enrichedBase) e._buckets = tagBucket(e);
+
+  const params = new URLSearchParams(location.search);
+  let gScope = ['all','funding','challenges','gear'].includes(params.get('gs')) ? params.get('gs') : 'all';
+  let gRegion = parseRegion(params.get('gr'));
+  let gStatus = Object.keys(statusLabels).includes(params.get('gstat')) ? params.get('gstat') : 'all';
+  let gTag = ['','cash','prize','gpu','cloud','robot','fellow'].includes(params.get('gtag') || '') ? (params.get('gtag') || '') : '';
+  let gLocType = ['','venue','hq'].includes(params.get('gloc') || '') ? (params.get('gloc') || '') : '';
+  let gActiveOnly = params.get('ghide') === '1';
+  let gQuery = (params.get('gq') || '').slice(0, 120);
+  let selHubId = params.get('ghub') && HUBS[params.get('ghub')] ? params.get('ghub') : '';
+  let selCountry = !selHubId ? (params.get('gcountry') || '') : '';
+
+  $('gStatus').value = gStatus;
+  $('gTag').value = gTag;
+  $('gLocType').value = gLocType;
+  $('gActiveOnly').checked = gActiveOnly;
+  $('gQuery').value = gQuery;
+
+  const normalize = x => String(x || '').toLowerCase().replace(/[\s.·-]/g, '');
+
+  function computeRows() {
+    const today = params.has('today') ? TODAY_ISO : getTodayKST();
+    return enrichedBase.map(f => {
+      if (!f.until) return f;
+      const expired = today > f.until || (today === f.until && !params.has('today') && f.end && Date.now() >= Date.parse(f.end));
+      const upcoming = f.from && today < f.from;
+      const days = Math.round((Date.parse(f.until) - Date.parse(today)) / 86400000);
+      return {
+        ...f,
+        group: expired ? 'closed' : 'dated',
+        dDay: expired ? '' : upcoming ? ('접수 전 · ' + f.from.slice(5).replace('-', '.') + ' 시작') : (days ? 'D-' + days : '오늘 마감')
+      };
+    }).sort((a, b) => statusOrder.indexOf(a.group) - statusOrder.indexOf(b.group) || (a.group === 'dated' ? a.until.localeCompare(b.until) : 0));
+  }
+
+  function inScope(f, sc = gScope) {
+    if (sc === 'funding') return f._isFund;
+    if (sc === 'challenges') return f._isChal;
+    if (sc === 'gear') return f._isGear;
+    return true;
+  }
+
+  function matches(f, omit = '') {
+    if (omit !== 'scope' && !inScope(f)) return false;
+    if (omit !== 'region' && gRegion && f.region !== gRegion) return false;
+    if (gActiveOnly && ['closed','limited'].includes(f.group)) return false;
+    if (gStatus !== 'all' && f.group !== gStatus) return false;
+    if (gTag && !f._buckets.has(gTag)) return false;
+    if (gLocType === 'venue' && !f._geo.isVenue) return false;
+    if (gLocType === 'hq' && f._geo.isVenue) return false;
+    const q = gQuery.trim();
+    if (q) {
+      const hay = normalize([
+        f.title, f.kind, f.cDomain || '', f.cHost || '', f.detail, f.amount, f.deadline,
+        f._geo.city, f._geo.country, f._geo.locBasis,
+        f.region === '국내' ? '국내 한국' : '국제 해외',
+        ...f.support, ...(f.method || [])
+      ].join(' '));
+      if (!q.split(/\s+/).every(tok => hay.includes(normalize(tok)))) return false;
+    }
+    return true;
+  }
+
+  // Decode Natural Earth 110m TopoJSON into spherical polygons once
+  const DEG = Math.PI / 180;
+  const countriesGeo = (() => {
+    const topo = window.WORLD_110M;
+    if (!topo || !topo.arcs) return [];
+    const sx = topo.transform.scale[0], sy = topo.transform.scale[1];
+    const tx = topo.transform.translate[0], ty = topo.transform.translate[1];
+    const decodedArcs = topo.arcs.map(arc => {
+      let x = 0, y = 0;
+      return arc.map(pt => {
+        x += pt[0]; y += pt[1];
+        const lon = x * sx + tx;
+        const lat = y * sy + ty;
+        const lam = lon * DEG, phi = lat * DEG;
+        const c = Math.cos(phi);
+        return [lon, lat, lam, phi, c, Math.sin(phi)];
+      });
+    });
+    const stitchRing = idxList => {
+      const pts = [];
+      for (const rawIdx of idxList) {
+        const rev = rawIdx < 0;
+        const arc = decodedArcs[rev ? ~rawIdx : rawIdx];
+        if (!arc) continue;
+        const start = pts.length ? 1 : 0;
+        if (rev) {
+          for (let i = arc.length - 1 - start; i >= 0; i--) pts.push(arc[i]);
+        } else {
+          for (let i = start; i < arc.length; i++) pts.push(arc[i]);
+        }
+      }
+      return pts;
+    };
+    return topo.geometries.map(g => {
+      const rings = [];
+      if (g.t === 1) {
+        for (const poly of g.a) if (poly[0]) rings.push(stitchRing(poly[0]));
+      } else {
+        if (g.a[0]) rings.push(stitchRing(g.a[0]));
+      }
+      // Compute rough bounding box in lon/lat for fast hit-testing
+      let minLon = 180, maxLon = -180, minLat = 90, maxLat = -90;
+      for (const r of rings) for (const p of r) {
+        if (p[0] < minLon) minLon = p[0];
+        if (p[0] > maxLon) maxLon = p[0];
+        if (p[1] < minLat) minLat = p[1];
+        if (p[1] > maxLat) maxLat = p[1];
+      }
+      return { id: String(g.id), name: g.n, rings, bbox: [minLon, maxLon, minLat, maxLat] };
+    });
+  })();
+
+  // Precompute deterministic starfield
+  const stars = Array.from({length: 95}, (_, i) => {
+    const s1 = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    const s2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
+    const s3 = Math.sin(i * 419.2 + 71.9) * 43758.5453;
+    return [s1 - Math.floor(s1), s2 - Math.floor(s2), 0.5 + (s3 - Math.floor(s3)) * 1.4, 0.18 + (s3 - Math.floor(s3)) * 0.45];
+  });
+
+  // Camera & interactive state
+  const REGION_PRESETS = {
+    global: { lon: 145, lat: 24, zoom: 1.04 },
+    korea:  { lon: 127.6, lat: 36.4, zoom: 3.9 },
+    na:     { lon: -99, lat: 38, zoom: 1.9 },
+    eu:     { lon: 9, lat: 49, zoom: 2.45 },
+    asia:   { lon: 102, lat: 24, zoom: 1.75 }
+  };
+
+  const cam = {
+    lon: selHubId && HUBS[selHubId] ? HUBS[selHubId].lng : 145,
+    lat: selHubId && HUBS[selHubId] ? HUBS[selHubId].lat : 24,
+    zoom: selHubId ? 2.05 : 1.04,
+    vx: 0, vy: 0,
+    anim: null,
+    autoSpin: false,
+    showArcs: true,
+    activePreset: selHubId ? '' : 'global'
+  };
+
+  let visibleEntries = [];
+  let hubAgg = [];
+  let countryIsoMap = new Map();
+  let countryStats = [];
+  let hoveredHub = null;
+  let hoveredIso = '';
+  let projectedHubs = [];
+  let canvasW = 700, canvasH = 570, dpr = 1;
+  let rafId = 0;
+
+  const canvas = $('globeCanvas');
+  const ctx = canvas.getContext('2d');
+  const wrap = $('gCanvasWrap');
+  const tooltip = $('gTooltip');
+
+  function normLon(l) {
+    while (l > 180) l -= 360;
+    while (l < -180) l += 360;
+    return l;
+  }
+
+  function flyTo(lon, lat, zoom, presetKey = '') {
+    cam.autoSpin = false;
+    $('gSpinToggle').classList.remove('on');
+    cam.vx = 0; cam.vy = 0;
+    const startLon = cam.lon, startLat = cam.lat, startZoom = cam.zoom;
+    let dLon = normLon(lon - startLon);
+    cam.anim = {
+      t0: performance.now(),
+      dur: 680,
+      sLon: startLon, sLat: startLat, sZoom: startZoom,
+      dLon, dLat: Math.max(-68, Math.min(68, lat)) - startLat, dZoom: zoom - startZoom
+    };
+    cam.activePreset = presetKey;
+    for (const b of $('gRegionJumps').children) b.classList.toggle('on', b.dataset.jump === presetKey);
+  }
+
+  function resizeCanvas() {
+    const rect = wrap.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvasW = Math.round(rect.width);
+    canvasH = Math.round(rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvasW * dpr);
+    canvas.height = Math.round(canvasH * dpr);
+  }
+
+  function projectPoint(lam, phi, cosPhi, sinPhi, lam0, cosPhi0, sinPhi0, cx, cy, R) {
+    const dl = lam - lam0;
+    const cosd = Math.cos(dl), sind = Math.sin(dl);
+    const sz = sinPhi0 * sinPhi + cosPhi0 * cosPhi * cosd;
+    const px = cosPhi * sind;
+    const py = -(cosPhi0 * sinPhi - sinPhi0 * cosPhi * cosd);
+    return [cx + px * R, cy + py * R, sz, px, py];
+  }
+
+  // Draw a spherical ring smoothly clipped to the visible hemisphere (sz >= 0)
+  function traceHemisphereRing(ring, lam0, cosPhi0, sinPhi0, cx, cy, R) {
+    const n = ring.length;
+    if (n < 3) return false;
+    let anyFront = false;
+    const proj = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const p = ring[i];
+      const dl = p[2] - lam0;
+      const cosd = Math.cos(dl), sind = Math.sin(dl);
+      const sz = sinPhi0 * p[5] + cosPhi0 * p[4] * cosd;
+      if (sz >= 0) anyFront = true;
+      const px = p[4] * sind;
+      const py = -(cosPhi0 * p[5] - sinPhi0 * p[4] * cosd);
+      proj[i] = [px, py, sz];
+    }
+    if (!anyFront) return false;
+
+    // Build clipped polygon vertices along hemisphere + rim arcs
+    const out = [];
+    const horizonPoint = (a, b) => {
+      const t = a[2] / (a[2] - b[2]);
+      let hx = a[0] + (b[0] - a[0]) * t;
+      let hy = a[1] + (b[1] - a[1]) * t;
+      const len = Math.hypot(hx, hy) || 1;
+      return [hx / len, hy / len];
+    };
+
+    // Find first front vertex to start cleanly
+    let startIdx = 0;
+    for (let i = 0; i < n; i++) if (proj[i][2] >= 0) { startIdx = i; break; }
+
+    let exitPt = null;
+    for (let step = 0; step < n; step++) {
+      const a = proj[(startIdx + step) % n];
+      const b = proj[(startIdx + step + 1) % n];
+      const aIn = a[2] >= 0, bIn = b[2] >= 0;
+      if (aIn && bIn) {
+        if (!out.length) out.push([a[0], a[1]]);
+        out.push([b[0], b[1]]);
+      } else if (aIn && !bIn) {
+        if (!out.length) out.push([a[0], a[1]]);
+        exitPt = horizonPoint(a, b);
+        out.push(exitPt);
+      } else if (!aIn && bIn) {
+        const entryPt = horizonPoint(a, b);
+        if (exitPt) {
+          const a1 = Math.atan2(exitPt[1], exitPt[0]);
+          const a2 = Math.atan2(entryPt[1], entryPt[0]);
+          let da = a2 - a1;
+          while (da > Math.PI) da -= 2 * Math.PI;
+          while (da < -Math.PI) da += 2 * Math.PI;
+          const segs = Math.max(2, Math.ceil(Math.abs(da) / 0.18));
+          for (let s = 1; s < segs; s++) {
+            const ang = a1 + da * (s / segs);
+            out.push([Math.cos(ang), Math.sin(ang)]);
+          }
+          exitPt = null;
+        }
+        out.push(entryPt);
+        out.push([b[0], b[1]]);
+      }
+    }
+    if (out.length < 3) return false;
+    ctx.moveTo(cx + out[0][0] * R, cy + out[0][1] * R);
+    for (let i = 1; i < out.length; i++) {
+      ctx.lineTo(cx + out[i][0] * R, cy + out[i][1] * R);
+    }
+    ctx.closePath();
+    return true;
+  }
+
+  function pointInRingLonLat(lon, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1];
+      const xj = ring[j][0], yj = ring[j][1];
+      if (Math.abs(xi - xj) > 180) continue;
+      const intersect = ((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function pickCountryAt(mx, my) {
+    const cx = canvasW / 2, cy = canvasH / 2;
+    const R = Math.min(canvasW, canvasH) * 0.43 * cam.zoom;
+    const nx = (mx - cx) / R, ny = -(my - cy) / R;
+    const rho = Math.hypot(nx, ny);
+    if (rho > 1) return '';
+    const c = Math.asin(Math.min(1, rho));
+    const phi0 = cam.lat * DEG, lam0 = cam.lon * DEG;
+    const sinC = Math.sin(c), cosC = Math.cos(c);
+    const phi = rho < 1e-6 ? phi0 : Math.asin(Math.max(-1, Math.min(1, cosC * Math.sin(phi0) + (ny * sinC * Math.cos(phi0)) / rho)));
+    const lam = rho < 1e-6 ? lam0 : lam0 + Math.atan2(nx * sinC, rho * Math.cos(phi0) * cosC - ny * Math.sin(phi0) * sinC);
+    const lon = normLon(lam / DEG), lat = phi / DEG;
+    for (const cg of countriesGeo) {
+      if (!countryIsoMap.has(cg.id)) continue;
+      const b = cg.bbox;
+      if (lat < b[2] || lat > b[3]) continue;
+      if (b[1] - b[0] < 300 && (lon < b[0] || lon > b[1])) continue;
+      for (const r of cg.rings) {
+        if (pointInRingLonLat(lon, lat, r)) return cg.id;
+      }
+    }
+    return '';
+  }
+
+  function drawGlobeFrame(now) {
+    if (state.tab !== 'globe') { rafId = 0; return; }
+    // Camera updates
+    if (cam.anim) {
+      const p = Math.min(1, (now - cam.anim.t0) / cam.anim.dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      cam.lon = normLon(cam.anim.sLon + cam.anim.dLon * ease);
+      cam.lat = cam.anim.sLat + cam.anim.dLat * ease;
+      cam.zoom = cam.anim.sZoom + cam.anim.dZoom * ease;
+      if (p >= 1) cam.anim = null;
+    } else if (!drag.active) {
+      if (Math.abs(cam.vx) > 0.005 || Math.abs(cam.vy) > 0.005) {
+        cam.lon = normLon(cam.lon + cam.vx);
+        cam.lat = Math.max(-70, Math.min(70, cam.lat + cam.vy));
+        cam.vx *= 0.91;
+        cam.vy *= 0.91;
+      } else if (cam.autoSpin && !hoveredHub) {
+        cam.lon = normLon(cam.lon + 0.14 / Math.sqrt(cam.zoom));
+      }
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, canvasW, canvasH);
+
+    // Subtle stars
+    for (const st of stars) {
+      ctx.fillStyle = `rgba(226,232,240,${st[3]})`;
+      ctx.beginPath();
+      ctx.arc(st[0] * canvasW, st[1] * canvasH, st[2], 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const cx = canvasW / 2, cy = canvasH / 2;
+    const R = Math.min(canvasW, canvasH) * 0.43 * cam.zoom;
+    const lam0 = cam.lon * DEG, phi0 = cam.lat * DEG;
+    const cosPhi0 = Math.cos(phi0), sinPhi0 = Math.sin(phi0);
+
+    // Outer atmosphere halo
+    const halo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.18);
+    halo.addColorStop(0, 'rgba(45, 212, 191, 0.22)');
+    halo.addColorStop(0.5, 'rgba(56, 189, 248, 0.08)');
+    halo.addColorStop(1, 'rgba(6, 17, 30, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ocean sphere with 3D lighting
+    const ocean = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.3, R * 0.08, cx, cy, R * 1.04);
+    ocean.addColorStop(0, '#184267');
+    ocean.addColorStop(0.55, '#0e2943');
+    ocean.addColorStop(1, '#071728');
+    ctx.fillStyle = ocean;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clip sphere interior for graticule & landmass
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Graticule (every 30 deg)
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
+    ctx.lineWidth = 0.8;
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const phi = lat * DEG, cp = Math.cos(phi), sp = Math.sin(phi);
+      ctx.beginPath();
+      let pen = false;
+      for (let lon = -180; lon <= 180; lon += 5) {
+        const pt = projectPoint(lon * DEG, phi, cp, sp, lam0, cosPhi0, sinPhi0, cx, cy, R);
+        if (pt[2] >= 0) {
+          if (!pen) { ctx.moveTo(pt[0], pt[1]); pen = true; } else ctx.lineTo(pt[0], pt[1]);
+        } else pen = false;
+      }
+      ctx.stroke();
+    }
+    for (let lon = -180; lon < 180; lon += 30) {
+      const lam = lon * DEG;
+      ctx.beginPath();
+      let pen = false;
+      for (let lat = -85; lat <= 85; lat += 5) {
+        const phi = lat * DEG;
+        const pt = projectPoint(lam, phi, Math.cos(phi), Math.sin(phi), lam0, cosPhi0, sinPhi0, cx, cy, R);
+        if (pt[2] >= 0) {
+          if (!pen) { ctx.moveTo(pt[0], pt[1]); pen = true; } else ctx.lineTo(pt[0], pt[1]);
+        } else pen = false;
+      }
+      ctx.stroke();
+    }
+
+    // Countries
+    const maxCountryCnt = Math.max(1, ...Array.from(countryIsoMap.values()).map(v => v.count));
+    for (const cg of countriesGeo) {
+      const stat = countryIsoMap.get(cg.id);
+      const isSelCountry = selCountry && stat && stat.country === selCountry;
+      const isHovCountry = hoveredIso && cg.id === hoveredIso;
+      ctx.beginPath();
+      let drawn = false;
+      for (const ring of cg.rings) {
+        if (traceHemisphereRing(ring, lam0, cosPhi0, sinPhi0, cx, cy, R)) drawn = true;
+      }
+      if (!drawn) continue;
+      if (isSelCountry) {
+        ctx.fillStyle = 'rgba(20, 184, 166, 0.48)';
+        ctx.strokeStyle = '#5eead4';
+        ctx.lineWidth = 1.4;
+      } else if (isHovCountry && stat) {
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.38)';
+        ctx.strokeStyle = '#99f6e4';
+        ctx.lineWidth = 1.2;
+      } else if (stat) {
+        const ratio = Math.sqrt(stat.count / maxCountryCnt);
+        const alpha = 0.18 + ratio * 0.28;
+        ctx.fillStyle = `rgba(20, 184, 166, ${alpha.toFixed(2)})`;
+        ctx.strokeStyle = 'rgba(94, 234, 212, 0.42)';
+        ctx.lineWidth = 0.9;
+      } else {
+        ctx.fillStyle = '#19354f';
+        ctx.strokeStyle = 'rgba(71, 113, 148, 0.42)';
+        ctx.lineWidth = 0.65;
+      }
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Inner limb shading for 3D depth
+    const rim = ctx.createRadialGradient(cx, cy, R * 0.78, cx, cy, R);
+    rim.addColorStop(0, 'rgba(6, 17, 30, 0)');
+    rim.addColorStop(1, 'rgba(2, 10, 20, 0.44)');
+    ctx.fillStyle = rim;
+    ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+
+    // Crisp outer horizon ring
+    ctx.strokeStyle = 'rgba(94, 234, 212, 0.34)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Geodesic arcs from Seoul to target hubs
+    if (cam.showArcs && hubAgg.length) {
+      const origin = HUBS.seoul;
+      const oLat = origin.lat * DEG, oLon = origin.lng * DEG;
+      const ox = Math.cos(oLat) * Math.cos(oLon), oy = Math.sin(oLat), oz = Math.cos(oLat) * Math.sin(oLon);
+      const targets = selHubId
+        ? hubAgg.filter(h => h.id === selHubId && h.id !== 'seoul')
+        : selCountry
+          ? hubAgg.filter(h => h.country === selCountry && h.id !== 'seoul')
+          : hubAgg.filter(h => h.country !== '대한민국').slice(0, 12);
+
+      const phase = (now * 0.00042) % 1;
+      for (let ti = 0; ti < targets.length; ti++) {
+        const h = targets[ti];
+        const tLat = h.lat * DEG, tLon = h.lng * DEG;
+        const tx = Math.cos(tLat) * Math.cos(tLon), ty = Math.sin(tLat), tz = Math.cos(tLat) * Math.sin(tLon);
+        const dot = Math.max(-1, Math.min(1, ox * tx + oy * ty + oz * tz));
+        const omega = Math.acos(dot);
+        if (omega < 0.04) continue;
+        const sinO = Math.sin(omega);
+        const maxLift = 0.06 + Math.min(0.22, omega * 0.11);
+        const steps = 36;
+        const isFocus = selHubId === h.id || (hoveredHub && hoveredHub.id === h.id);
+        const arcColor = h.chalCount > h.fundCount ? '245,158,11' : h.gearOnly ? '167,139,250' : '94,234,212';
+
+        ctx.beginPath();
+        let pen = false;
+        let pulsePt = null;
+        const pulseT = (phase + ti * 0.13) % 1;
+        for (let s = 0; s <= steps; s++) {
+          const u = s / steps;
+          const w1 = Math.sin((1 - u) * omega) / sinO;
+          const w2 = Math.sin(u * omega) / sinO;
+          const vx = w1 * ox + w2 * tx, vy = w1 * oy + w2 * ty, vz = w1 * oz + w2 * tz;
+          const lat = Math.asin(Math.max(-1, Math.min(1, vy)));
+          const lon = Math.atan2(vz, vx);
+          const lift = 1 + Math.sin(u * Math.PI) * maxLift;
+          const dl = lon - lam0;
+          const cp = Math.cos(lat), sp = Math.sin(lat);
+          const sz = sinPhi0 * sp + cosPhi0 * cp * Math.cos(dl);
+          const sx = cx + cp * Math.sin(dl) * R * lift;
+          const sy = cy - (cosPhi0 * sp - sinPhi0 * cp * Math.cos(dl)) * R * lift;
+          const visible = sz >= -0.08 && (sz >= 0 || Math.hypot(sx - cx, sy - cy) >= R);
+          if (visible) {
+            if (!pen) { ctx.moveTo(sx, sy); pen = true; } else ctx.lineTo(sx, sy);
+            if (Math.abs(u - pulseT) < 0.03) pulsePt = [sx, sy];
+          } else pen = false;
+        }
+        ctx.strokeStyle = `rgba(${arcColor},${isFocus ? 0.85 : 0.34})`;
+        ctx.lineWidth = isFocus ? 2.1 : 1.15;
+        ctx.stroke();
+
+        if (pulsePt) {
+          ctx.fillStyle = `rgba(${arcColor},0.95)`;
+          ctx.beginPath();
+          ctx.arc(pulsePt[0], pulsePt[1], isFocus ? 3.2 : 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Project & de-overlap hub pins cleanly in screen space
+    projectedHubs = [];
+    for (const h of hubAgg) {
+      const phi = h.lat * DEG, lam = h.lng * DEG;
+      const pt = projectPoint(lam, phi, Math.cos(phi), Math.sin(phi), lam0, cosPhi0, sinPhi0, cx, cy, R);
+      if (pt[2] < 0.02) continue;
+      const baseRad = Math.min(18, 5.8 + Math.sqrt(h.count) * 2.5);
+      projectedHubs.push({ ...h, ox: pt[0], oy: pt[1], sx: pt[0], sy: pt[1], sz: pt[2], rad: baseRad });
+    }
+    // Gentle deterministic collision relaxation so nearby hubs (Seoul/Suwon, SF/SV/Stanford, Munich/Nuremberg) never overlap
+    for (let iter = 0; iter < 6; iter++) {
+      for (let i = 0; i < projectedHubs.length; i++) {
+        for (let j = i + 1; j < projectedHubs.length; j++) {
+          const a = projectedHubs[i], b = projectedHubs[j];
+          const minDist = a.rad + b.rad + 4.5;
+          let dx = b.sx - a.sx, dy = b.sy - a.sy;
+          let d = Math.hypot(dx, dy);
+          if (d < minDist) {
+            if (d < 0.01) {
+              const ang = ((i * 7 + j * 13) % 12) * (Math.PI / 6);
+              dx = Math.cos(ang); dy = Math.sin(ang); d = 1;
+            }
+            const push = (minDist - d) * 0.62;
+            const wa = b.count / (a.count + b.count);
+            const wb = a.count / (a.count + b.count);
+            a.sx -= (dx / d) * push * wa;
+            a.sy -= (dy / d) * push * wa;
+            b.sx += (dx / d) * push * wb;
+            b.sy += (dy / d) * push * wb;
+          }
+        }
+      }
+    }
+    // Draw smaller hubs underneath larger/selected/hovered hubs so primary hubs are never obscured
+    projectedHubs.sort((a, b) => {
+      const pa = a.count + (hoveredHub && hoveredHub.id === a.id ? 500 : 0) + (selHubId === a.id ? 1000 : 0);
+      const pb = b.count + (hoveredHub && hoveredHub.id === b.id ? 500 : 0) + (selHubId === b.id ? 1000 : 0);
+      return pa - pb || a.sz - b.sz;
+    });
+
+    const pulseWave = (now % 2200) / 2200;
+    const labelBoxes = [];
+
+    // Draw subtle leader tethers for displaced pins first
+    for (const h of projectedHubs) {
+      if (Math.hypot(h.sx - h.ox, h.sy - h.oy) > 4.5) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(h.ox, h.oy);
+        ctx.lineTo(h.sx, h.sy);
+        ctx.stroke();
+        ctx.fillStyle = '#5eead4';
+        ctx.beginPath();
+        ctx.arc(h.ox, h.oy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (const h of projectedHubs) {
+      const isSelected = selHubId === h.id;
+      const isHovered = hoveredHub && hoveredHub.id === h.id;
+      const r = h.rad + (isSelected ? 2.5 : isHovered ? 1.8 : 0);
+
+      // Pulsing radar ring for hubs with active 마감 예정 items
+      if (h.datedCount > 0) {
+        const pr = r + 3 + pulseWave * 11;
+        const pa = (1 - pulseWave) * 0.65;
+        ctx.strokeStyle = `rgba(251, 113, 133, ${pa.toFixed(2)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(h.sx, h.sy, pr, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Selection halo
+      if (isSelected || isHovered) {
+        ctx.strokeStyle = isSelected ? '#ffffff' : 'rgba(94,234,212,0.85)';
+        ctx.lineWidth = isSelected ? 2.5 : 1.6;
+        ctx.beginPath();
+        ctx.arc(h.sx, h.sy, r + 4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Dark core disc
+      ctx.fillStyle = isSelected ? '#0f766e' : 'rgba(7, 19, 32, 0.9)';
+      ctx.beginPath();
+      ctx.arc(h.sx, h.sy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Segmented category ring (Fund: teal, Challenge: amber, Gear-only: violet)
+      const segs = [];
+      if (h.fundOnlyCnt > 0) segs.push(['#14b8a6', h.fundOnlyCnt]);
+      if (h.chalCnt > 0) segs.push(['#f59e0b', h.chalCnt]);
+      if (h.gearOnlyCnt > 0) segs.push(['#a78bfa', h.gearOnlyCnt]);
+      const segTotal = segs.reduce((s, x) => s + x[1], 0) || 1;
+      let startAng = -Math.PI / 2;
+      ctx.lineWidth = Math.max(2.4, Math.min(3.8, r * 0.26));
+      for (const [col, val] of segs) {
+        const span = (val / segTotal) * Math.PI * 2;
+        ctx.strokeStyle = col;
+        ctx.beginPath();
+        ctx.arc(h.sx, h.sy, r, startAng, startAng + span);
+        ctx.stroke();
+        startAng += span;
+      }
+
+      // Count number inside marker
+      if (r >= 7.8) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${r >= 13 ? 11 : 9.5}px Pretendard, system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(h.count), h.sx, h.sy + 0.5);
+      }
+    }
+
+    // Smart 4-direction de-collided city labels (avoids BOTH other labels AND pin circles)
+    const pinBoxes = projectedHubs.map(h => [h.sx - h.rad - 2, h.sy - h.rad - 2, h.sx + h.rad + 2, h.sy + h.rad + 2]);
+    const labelQueue = [...projectedHubs].sort((a, b) => {
+      const pa = (selHubId === a.id ? 1000 : 0) + (hoveredHub && hoveredHub.id === a.id ? 500 : 0) + a.count;
+      const pb = (selHubId === b.id ? 1000 : 0) + (hoveredHub && hoveredHub.id === b.id ? 500 : 0) + b.count;
+      return pb - pa;
+    });
+    const boxOverlaps = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+    ctx.font = '700 11px Pretendard, system-ui, sans-serif';
+    for (const h of labelQueue) {
+      const isForce = selHubId === h.id || (hoveredHub && hoveredHub.id === h.id);
+      if (h.sz < 0.16 && !isForce) continue;
+      if (cam.zoom < 1.35 && h.count < 2 && !isForce) continue;
+      const text = h.city.split('·')[0];
+      const tw = ctx.measureText(text).width + 10;
+      const th = 17;
+      const candidates = [
+        [h.sx - tw / 2, h.sy + h.rad + 5],
+        [h.sx - tw / 2, h.sy - h.rad - th - 5],
+        [h.sx + h.rad + 5, h.sy - th / 2],
+        [h.sx - h.rad - tw - 5, h.sy - th / 2]
+      ];
+      let chosen = null;
+      for (const [cx0, cy0] of candidates) {
+        const b = [cx0, cy0, cx0 + tw, cy0 + th];
+        if (!labelBoxes.some(o => boxOverlaps(b, o)) && !pinBoxes.some(o => boxOverlaps(b, o))) {
+          chosen = b;
+          break;
+        }
+      }
+      if (!chosen) {
+        if (!isForce) continue;
+        chosen = [candidates[1][0], candidates[1][1], candidates[1][0] + tw, candidates[1][1] + th];
+      }
+      labelBoxes.push(chosen);
+      ctx.fillStyle = selHubId === h.id ? 'rgba(13,148,136,0.92)' : 'rgba(6,17,30,0.82)';
+      ctx.strokeStyle = selHubId === h.id ? '#5eead4' : 'rgba(148,163,184,0.32)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.roundRect(chosen[0], chosen[1], tw, th, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, chosen[0] + tw / 2, chosen[1] + th / 2 + 0.5);
+    }
+
+    ctx.restore();
+    rafId = requestAnimationFrame(drawGlobeFrame);
+  }
+
+  function startLoop() {
+    if (!rafId && state.tab === 'globe') {
+      resizeCanvas();
+      rafId = requestAnimationFrame(drawGlobeFrame);
+    }
+  }
+
+  // Pointer drag, hover, click, wheel zoom
+  const drag = { active: false, moved: false, x: 0, y: 0, lastT: 0 };
+
+  function hitTestHub(mx, my) {
+    for (let i = projectedHubs.length - 1; i >= 0; i--) {
+      const h = projectedHubs[i];
+      const hitR = Math.max(h.rad + 6, 15);
+      if (Math.hypot(mx - h.sx, my - h.sy) <= hitR) return h;
+    }
+    return null;
+  }
+
+  function updateTooltip(mx, my) {
+    if (hoveredHub) {
+      const h = hoveredHub;
+      const cats = [
+        h.fundCount ? `<span class="gl-tc-fund">🤝 펀드 ${h.fundCount}</span>` : '',
+        h.chalCount ? `<span class="gl-tc-chal">🏆 챌린지 ${h.chalCount}</span>` : '',
+        h.gearCount ? `<span class="gl-tc-gear">🤖 장비 ${h.gearCount}</span>` : '',
+        h.datedCount ? `<span class="gl-tc-due">🔥 마감예정 ${h.datedCount}</span>` : ''
+      ].filter(Boolean).join('');
+      const topTitles = h.items.slice(0, 3).map(it => `<li>• ${esc(it.title)}</li>`).join('');
+      tooltip.innerHTML = `<div class="gl-tooltip-head"><span>${h.flag} ${esc(h.city)}, ${esc(h.country)}</span><span class="gl-tooltip-cnt">${h.count}건</span></div>`
+        + `<div class="gl-tooltip-cats">${cats}</div>`
+        + `<ul class="gl-tooltip-list">${topTitles}</ul>`
+        + `<div class="gl-tooltip-hint">클릭하면 우측 목록에서 ${h.count}건 전체 보기</div>`;
+      tooltip.hidden = false;
+      tooltip.style.left = mx + 'px';
+      tooltip.style.top = Math.max(55, Math.min(canvasH - 55, my)) + 'px';
+      tooltip.classList.toggle('flip-x', mx > canvasW * 0.62);
+      return;
+    }
+    if (hoveredIso && countryIsoMap.has(hoveredIso)) {
+      const st = countryIsoMap.get(hoveredIso);
+      tooltip.innerHTML = `<div class="gl-tooltip-head"><span>${st.flag} ${esc(st.country)}</span><span class="gl-tooltip-cnt">${st.count}건</span></div>`
+        + `<div class="gl-tooltip-cats">`
+        + (st.fundCount ? `<span class="gl-tc-fund">🤝 펀드 ${st.fundCount}</span>` : '')
+        + (st.chalCount ? `<span class="gl-tc-chal">🏆 챌린지 ${st.chalCount}</span>` : '')
+        + (st.gearCount ? `<span class="gl-tc-gear">🤖 장비 ${st.gearCount}</span>` : '')
+        + `</div><div class="gl-tooltip-hint">클릭하면 ${esc(st.country)} 전체 항목 필터링</div>`;
+      tooltip.hidden = false;
+      tooltip.style.left = mx + 'px';
+      tooltip.style.top = Math.max(55, Math.min(canvasH - 55, my)) + 'px';
+      tooltip.classList.toggle('flip-x', mx > canvasW * 0.62);
+      return;
+    }
+    tooltip.hidden = true;
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    drag.active = true;
+    drag.moved = false;
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    drag.lastT = performance.now();
+    cam.anim = null;
+    cam.vx = 0; cam.vy = 0;
+    wrap.classList.add('dragging');
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (drag.active) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) drag.moved = true;
+      const sens = 0.28 / Math.sqrt(cam.zoom);
+      cam.lon = normLon(cam.lon - dx * sens);
+      cam.lat = Math.max(-70, Math.min(70, cam.lat + dy * sens));
+      cam.vx = -dx * sens * 0.55;
+      cam.vy = dy * sens * 0.55;
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      cam.activePreset = '';
+      for (const b of $('gRegionJumps').children) b.classList.remove('on');
+      tooltip.hidden = true;
+      return;
+    }
+    hoveredHub = hitTestHub(mx, my);
+    hoveredIso = hoveredHub ? '' : pickCountryAt(mx, my);
+    wrap.classList.toggle('hovering', Boolean(hoveredHub || hoveredIso));
+    updateTooltip(mx, my);
+  });
+
+  canvas.addEventListener('pointerup', e => {
+    if (!drag.active) return;
+    drag.active = false;
+    wrap.classList.remove('dragging');
+    if (!drag.moved) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const hub = hitTestHub(mx, my);
+      if (hub) {
+        selHubId = hub.id;
+        selCountry = '';
+        flyTo(hub.lng, hub.lat, Math.max(cam.zoom, 1.95));
+        renderSideAndMeta();
+        syncURL();
+      } else {
+        const iso = pickCountryAt(mx, my);
+        if (iso && countryIsoMap.has(iso)) {
+          const st = countryIsoMap.get(iso);
+          selHubId = '';
+          selCountry = st.country;
+          flyTo(st.avgLng, st.avgLat, Math.max(cam.zoom, 1.75));
+          renderSideAndMeta();
+          syncURL();
+        }
+      }
+    }
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    if (!drag.active) {
+      hoveredHub = null;
+      hoveredIso = '';
+      tooltip.hidden = true;
+      wrap.classList.remove('hovering');
+    }
+  });
+
+  wrap.addEventListener('wheel', e => {
+    e.preventDefault();
+    cam.anim = null;
+    const factor = e.deltaY < 0 ? 1.14 : 0.88;
+    cam.zoom = Math.max(0.92, Math.min(4.5, cam.zoom * factor));
+  }, { passive: false });
+
+  window.addEventListener('resize', () => { if (state.tab === 'globe') resizeCanvas(); });
+
+  function renderSideAndMeta() {
+    let list = visibleEntries;
+    let titleHtml = '전 세계 전체 보기';
+    let subText = `필터된 ${visibleEntries.length}건 · ${hubAgg.length}개 도시 거점 · ${countryStats.length}개국`;
+
+    if (selHubId) {
+      const h = hubAgg.find(x => x.id === selHubId);
+      if (h) {
+        list = h.items;
+        titleHtml = `${h.flag} ${esc(h.city)}, ${esc(h.country)}`;
+        subText = `선택 도시 거점 ${list.length}건 · 위도 ${h.lat.toFixed(1)}°, 경도 ${h.lng.toFixed(1)}°`;
+      } else {
+        selHubId = '';
+      }
+    } else if (selCountry) {
+      const st = countryStats.find(x => x.country === selCountry);
+      if (st) {
+        list = st.items;
+        titleHtml = `${st.flag} ${esc(st.country)} 전체 거점`;
+        subText = `${st.hubCount}개 도시 거점 · 총 ${list.length}건`;
+      } else {
+        selCountry = '';
+      }
+    }
+
+    $('gSideTitle').innerHTML = titleHtml;
+    $('gSideSub').textContent = subText;
+    $('gClearSel').hidden = !(selHubId || selCountry);
+    $('gSideList').scrollTop = 0;
+
+    const fCnt = list.filter(x => x._isFund).length;
+    const cCnt = list.filter(x => x._isChal).length;
+    const gCnt = list.filter(x => x._isGear).length;
+    const dCnt = list.filter(x => x.group === 'dated').length;
+    $('gSideStats').innerHTML = [
+      fCnt ? `<span class="gl-sbadge s-fund">🤝 민간 펀드 ${fCnt}</span>` : '',
+      cCnt ? `<span class="gl-sbadge s-chal">🏆 챌린지 ${cCnt}</span>` : '',
+      gCnt ? `<span class="gl-sbadge s-gear">🤖 장비·GPU ${gCnt}</span>` : '',
+      dCnt ? `<span class="gl-sbadge s-due">🔥 마감 예정 ${dCnt}</span>` : ''
+    ].filter(Boolean).join('');
+
+    // Highlight active hub chip & country card
+    for (const b of $('gHubStrip').querySelectorAll('.gl-hchip')) {
+      b.classList.toggle('on', b.dataset.hub === selHubId);
+    }
+    for (const b of $('gCountryGrid').querySelectorAll('.gl-ccard')) {
+      b.classList.toggle('on', b.dataset.country === selCountry);
+    }
+
+    if (!list.length) {
+      $('gSideList').innerHTML = '<div class="f-empty">현재 필터 조건에 맞는 항목이 없습니다. 필터를 완화하거나 초기화를 눌러 주세요.</div>';
+      return;
+    }
+
+    $('gSideList').innerHTML = list.map(f => {
+      const cls = f._isChal ? 'is-chal' : (!f._isFund && f._isGear ? 'is-gear-only' : '');
+      const catPills = [
+        f._isChal ? '<span class="gl-cat-pill c-chal">🏆 챌린지</span>' : '',
+        f._isFund ? '<span class="gl-cat-pill c-fund">🤝 민간 펀드</span>' : '',
+        f._isGear ? '<span class="gl-cat-pill c-gear">🤖 장비·GPU</span>' : ''
+      ].filter(Boolean).join('');
+      const regBadge = `<span class="reg-pill ${f.region === '국내' ? 'reg-kr' : 'reg-global'}" style="padding:2px 6px;font-size:10.8px">${f.region === '국내' ? '🇰🇷 국내' : '🌐 국제'}</span>`;
+      const locBadge = `<span class="gl-loc-pill ${f._geo.isVenue ? 'venue' : ''}">${f._geo.isVenue ? '📍' : '🏢'} ${esc(f._geo.locBasis)}</span>`;
+      const badges = (f.support || []).slice(0, 5).map(tagBadge).join('');
+      const links = (f.links || []).slice(0, 2).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i ? '자료 ' + (i + 1) : '공식 출처'} ↗</a>`).join('');
+      const tabTarget = f._isChal ? 'challenges' : (f._isFund ? 'funding' : 'gear');
+      const tabLabel = f._isChal ? '챌린지 탭 →' : (f._isFund ? '펀드 탭 →' : '장비 탭 →');
+      return `<article class="gl-card ${cls}">
+        <div class="gl-card-top">
+          <div class="gl-card-badges">${regBadge}${catPills}<span class="f-status f-${f.group}">${statusLabels[f.group]}</span></div>
+          ${locBadge}
+        </div>
+        <h3>${esc(f.title)}</h3>
+        <div class="gl-card-meta">
+          <div class="gl-card-due">${f.dDay ? '<em>' + esc(f.dDay) + '</em>' : ''}${esc(f.deadline)}</div>
+          ${f.amount && f.amount !== '대상 외' ? '<div class="gl-card-amt">' + esc(f.amount) + '</div>' : ''}
+        </div>
+        <div class="f-badges" style="margin-top:2px">${badges}</div>
+        <p class="gl-card-desc">${esc(f.detail)}</p>
+        ${f.terms ? '<p class="gl-card-terms">' + esc(f.terms) + '</p>' : ''}
+        <div class="gl-card-foot">
+          <div class="gl-card-links">${links}</div>
+          <div class="gl-card-btns">
+            <button type="button" class="gl-mini-btn" data-fly-hub="${f._geo.id}">🎯 지구본 이동</button>
+            <button type="button" class="gl-mini-btn" data-jump-dir="${tabTarget}" data-jump-title="${esc(f.title)}">${tabLabel}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function draw() {
+    if (state.tab !== 'globe') return;
+    const all = computeRows();
+    visibleEntries = all.filter(f => matches(f));
+
+    // Update scope switch counts
+    const baseScope = all.filter(f => matches(f, 'scope'));
+    for (const btn of $('gScopeSwitch').querySelectorAll('button')) {
+      const sc = btn.dataset.gscope;
+      btn.setAttribute('aria-pressed', String(gScope === sc));
+      btn.querySelector('b').textContent = baseScope.filter(f => inScope(f, sc)).length;
+    }
+    const baseReg = all.filter(f => matches(f, 'region'));
+    for (const btn of $('gRegSwitch').querySelectorAll('button')) {
+      const r = btn.dataset.reg;
+      btn.setAttribute('aria-pressed', String(gRegion === r));
+      btn.querySelector('b').textContent = baseReg.filter(f => !r || f.region === r).length;
+    }
+
+    // Aggregate hubs & countries
+    const hMap = new Map();
+    const cMap = new Map();
+    countryIsoMap = new Map();
+
+    for (const f of visibleEntries) {
+      const g = f._geo;
+      if (!hMap.has(g.id)) {
+        hMap.set(g.id, {
+          ...g, items: [], count: 0,
+          fundCount: 0, chalCount: 0, gearCount: 0, datedCount: 0,
+          fundOnlyCnt: 0, chalCnt: 0, gearOnlyCnt: 0
+        });
+      }
+      const h = hMap.get(g.id);
+      h.items.push(f);
+      h.count++;
+      if (f._isFund) h.fundCount++;
+      if (f._isChal) h.chalCount++;
+      if (f._isGear) h.gearCount++;
+      if (f.group === 'dated') h.datedCount++;
+      if (f._isChal) h.chalCnt++;
+      else if (f._isFund) h.fundOnlyCnt++;
+      else h.gearOnlyCnt++;
+
+      if (!cMap.has(g.country)) {
+        cMap.set(g.country, {
+          country: g.country, flag: g.flag, iso: g.iso,
+          items: [], count: 0, fundCount: 0, chalCount: 0, gearCount: 0, datedCount: 0,
+          hubs: new Set(), sumLat: 0, sumLng: 0
+        });
+      }
+      const cs = cMap.get(g.country);
+      cs.items.push(f);
+      cs.count++;
+      if (f._isFund) cs.fundCount++;
+      if (f._isChal) cs.chalCount++;
+      if (f._isGear) cs.gearCount++;
+      if (f.group === 'dated') cs.datedCount++;
+      cs.hubs.add(g.id);
+      cs.sumLat += g.lat;
+      cs.sumLng += g.lng;
+    }
+
+    hubAgg = Array.from(hMap.values()).map(h => ({ ...h, gearOnly: h.chalCnt === 0 && h.fundOnlyCnt === 0 })).sort((a, b) => b.count - a.count || b.datedCount - a.datedCount);
+    countryStats = Array.from(cMap.values()).map(c => ({
+      ...c,
+      hubCount: c.hubs.size,
+      avgLat: c.sumLat / c.count,
+      avgLng: c.sumLng / c.count
+    })).sort((a, b) => b.count - a.count);
+
+    for (const cs of countryStats) countryIsoMap.set(cs.iso, cs);
+
+    // Stage KPI & hub chips
+    $('gStageKpi').innerHTML = `표시 <b>${visibleEntries.length}건</b> · <b>${hubAgg.length}개 도시</b> · <b>${countryStats.length}개국</b>`;
+    $('gHubStrip').innerHTML = '<span class="gl-hub-strip-lbl">주요 거점</span>' + hubAgg.slice(0, 14).map(h =>
+      `<button type="button" class="gl-hchip ${selHubId === h.id ? 'on' : ''}" data-hub="${h.id}">${h.flag} ${esc(h.city.split('·')[0])} <b>${h.count}</b></button>`
+    ).join('');
+
+    // Country breakdown cards
+    $('gCountryMeta').textContent = `총 ${countryStats.length}개국 · ${hubAgg.length}개 도시 · ${visibleEntries.length}건`;
+    $('gCountryGrid').innerHTML = countryStats.map(c => {
+      const parts = [
+        c.fundCount ? `펀드 ${c.fundCount}` : '',
+        c.chalCount ? `챌린지 ${c.chalCount}` : '',
+        c.gearCount ? `장비 ${c.gearCount}` : ''
+      ].filter(Boolean).join(' · ');
+      return `<button type="button" class="gl-ccard ${selCountry === c.country ? 'on' : ''}" data-country="${esc(c.country)}">
+        <div class="gl-ccard-top"><span>${c.flag} ${esc(c.country)}</span><b>${c.count}건</b></div>
+        <div class="gl-ccard-sub"><span>${parts}</span></div>
+      </button>`;
+    }).join('');
+
+    renderSideAndMeta();
+
+    const scopeNames = {all:'전체', funding:'민간 펀드', challenges:'글로벌 챌린지', gear:'로봇·GPU 장비'};
+    $('number').textContent = visibleEntries.length + ' / ' + all.length + '건';
+    $('viewLabel').textContent = '글로벌 지구본 · ' + scopeNames[gScope];
+    syncURL();
+    startLoop();
+  }
+
+  function setParams(p) {
+    if (gScope !== 'all') p.set('gs', gScope);
+    if (gRegion) p.set('gr', gRegion);
+    if (gStatus !== 'all') p.set('gstat', gStatus);
+    if (gTag) p.set('gtag', gTag);
+    if (gLocType) p.set('gloc', gLocType);
+    if (gActiveOnly) p.set('ghide', '1');
+    if (gQuery.trim()) p.set('gq', gQuery.trim());
+    if (selHubId) p.set('ghub', selHubId);
+    else if (selCountry) p.set('gcountry', selCountry);
+  }
+
+  function openWith(opts = {}) {
+    if (opts.scope && ['all','funding','challenges','gear'].includes(opts.scope)) gScope = opts.scope;
+    if (opts.region !== undefined) gRegion = parseRegion(opts.region);
+    selHubId = '';
+    selCountry = '';
+    switchTab('globe', true);
+    if (gRegion === '국내') flyTo(REGION_PRESETS.korea.lon, REGION_PRESETS.korea.lat, REGION_PRESETS.korea.zoom, 'korea');
+  }
+
+  // Event bindings
+  $('gScopeSwitch').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    gScope = b.dataset.gscope;
+    draw();
+  };
+  $('gRegSwitch').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    gRegion = b.dataset.reg;
+    if (gRegion === '국내') { selHubId = ''; selCountry = ''; flyTo(REGION_PRESETS.korea.lon, REGION_PRESETS.korea.lat, REGION_PRESETS.korea.zoom, 'korea'); }
+    else if (gRegion === '해외') { selHubId = ''; selCountry = ''; flyTo(REGION_PRESETS.global.lon, REGION_PRESETS.global.lat, REGION_PRESETS.global.zoom, 'global'); }
+    draw();
+  };
+  $('gQuery').oninput = () => { gQuery = $('gQuery').value; draw(); };
+  $('gStatus').onchange = () => { gStatus = $('gStatus').value; draw(); };
+  $('gTag').onchange = () => { gTag = $('gTag').value; draw(); };
+  $('gLocType').onchange = () => { gLocType = $('gLocType').value; draw(); };
+  $('gActiveOnly').onchange = () => { gActiveOnly = $('gActiveOnly').checked; if (gActiveOnly && ['closed','limited'].includes(gStatus)) { gStatus = 'all'; $('gStatus').value = 'all'; } draw(); };
+
+  $('gRegionJumps').onclick = e => {
+    const b = e.target.closest('.gl-rbtn'); if (!b) return;
+    const key = b.dataset.jump, pr = REGION_PRESETS[key];
+    if (!pr) return;
+    flyTo(pr.lon, pr.lat, pr.zoom, key);
+  };
+  $('gZoomIn').onclick = () => { cam.anim = null; cam.zoom = Math.min(4.5, cam.zoom * 1.32); };
+  $('gZoomOut').onclick = () => { cam.anim = null; cam.zoom = Math.max(0.92, cam.zoom / 1.32); };
+  $('gArcToggle').onclick = () => { cam.showArcs = !cam.showArcs; $('gArcToggle').classList.toggle('on', cam.showArcs); };
+  $('gSpinToggle').onclick = () => { cam.autoSpin = !cam.autoSpin; $('gSpinToggle').classList.toggle('on', cam.autoSpin); };
+  $('gViewReset').onclick = () => {
+    selHubId = ''; selCountry = '';
+    flyTo(REGION_PRESETS.global.lon, REGION_PRESETS.global.lat, REGION_PRESETS.global.zoom, 'global');
+    renderSideAndMeta();
+    syncURL();
+  };
+  $('gClearSel').onclick = () => {
+    selHubId = ''; selCountry = '';
+    renderSideAndMeta();
+    syncURL();
+  };
+  $('gHubStrip').onclick = e => {
+    const b = e.target.closest('.gl-hchip'); if (!b) return;
+    const id = b.dataset.hub, h = HUBS[id];
+    if (!h) return;
+    if (selHubId === id) { selHubId = ''; renderSideAndMeta(); syncURL(); return; }
+    selHubId = id; selCountry = '';
+    flyTo(h.lng, h.lat, Math.max(cam.zoom, 2.05));
+    renderSideAndMeta();
+    syncURL();
+  };
+  $('gCountryGrid').onclick = e => {
+    const b = e.target.closest('.gl-ccard'); if (!b) return;
+    const cname = b.dataset.country;
+    const st = countryStats.find(x => x.country === cname);
+    if (!st) return;
+    if (selCountry === cname) { selCountry = ''; renderSideAndMeta(); syncURL(); return; }
+    selHubId = ''; selCountry = cname;
+    flyTo(st.avgLng, st.avgLat, cname === '대한민국' ? 3.2 : 1.85);
+    renderSideAndMeta();
+    syncURL();
+  };
+  $('gSideList').onclick = e => {
+    const fb = e.target.closest('[data-fly-hub]');
+    if (fb) {
+      const h = HUBS[fb.dataset.flyHub];
+      if (h) {
+        selHubId = h.id; selCountry = '';
+        flyTo(h.lng, h.lat, Math.max(cam.zoom, 2.2));
+        renderSideAndMeta();
+        syncURL();
+      }
+      return;
+    }
+    const jb = e.target.closest('[data-jump-dir]');
+    if (jb) {
+      const target = jb.dataset.jumpDir, title = jb.dataset.jumpTitle;
+      if (target === 'challenges') challengeDirectory.focusEntry(title);
+      else fundingDirectory.focusEntry(title, target === 'gear');
+    }
+  };
+  $('gShare').onclick = () => $('shareBtn').click();
+  $('gResetAll').onclick = () => {
+    gScope = 'all'; gRegion = ''; gStatus = 'all'; gTag = ''; gLocType = ''; gActiveOnly = false; gQuery = '';
+    selHubId = ''; selCountry = '';
+    $('gStatus').value = 'all'; $('gTag').value = ''; $('gLocType').value = ''; $('gActiveOnly').checked = false; $('gQuery').value = '';
+    flyTo(REGION_PRESETS.global.lon, REGION_PRESETS.global.lat, REGION_PRESETS.global.zoom, 'global');
+    draw();
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.tab === 'globe') draw(); });
+
+  return { draw, setParams, openWith };
 })();
 
 buildStaticUI();
@@ -3956,9 +5519,10 @@ booting = false;
 $('mainTabs').onclick = e => {
   const b = e.target.closest('.ntab');
   if (!b) return;
-  const wasSpecial = state.tab === 'funding' || state.tab === 'challenges';
+  const specialTabs = ['funding','challenges','globe'];
+  const wasSpecial = specialTabs.includes(state.tab);
   switchTab(b.dataset.tab, false);
-  if (wasSpecial && !['funding','challenges'].includes(state.tab) && document.querySelector('.workspace-nav').getBoundingClientRect().bottom > innerHeight) {
+  if (wasSpecial && !specialTabs.includes(state.tab) && document.querySelector('.workspace-nav').getBoundingClientRect().bottom > innerHeight) {
     document.querySelector('.workspace-nav').scrollIntoView({block:'start'});
   }
 };
